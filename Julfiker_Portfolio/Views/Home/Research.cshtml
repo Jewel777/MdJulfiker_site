@@ -1,113 +1,146 @@
 @{
     ViewData["Title"] = "Research Experience";
+    var additionalResearch = new[]
+    {
+        new { Area = "MULTIMODAL AI", Icon = "bi-cpu", Title = "Multimodal Large Language Models", Description = "Exploring the integration of text, audio, and visual modalities for richer contextual understanding in AI systems.", Tags = new[] { "LLMs", "Multimodal Learning", "AI" } },
+        new { Area = "CYBERSECURITY", Icon = "bi-shield-lock", Title = "Cybersecurity in Critical Infrastructure", Description = "Investigated human-induced security risks and defensive mechanisms, including phishing and ransomware, using deep neural networks.", Tags = new[] { "Threat Detection", "Deep Learning", "Critical Infrastructure" } },
+        new { Area = "ENVIRONMENTAL INTELLIGENCE", Icon = "bi-water", Title = "Intelligent Flood Forecasting for Kanawha River Basin", Description = "Developed a long-term, feedback-enabled flood prediction system using deep learning and statistical forecasting models.", Tags = new[] { "LSTM", "BiLSTM", "GRU", "ARIMA" } },
+        new { Area = "EMBEDDED AI", Icon = "bi-robot", Title = "AI-Driven Robotic Prosthetic Limbs", Description = "Designed upper-limb prosthetic systems using 1D CNNs on Coral Accelerator hardware, with GPU-accelerated PyTorch training.", Tags = new[] { "EMG", "1D CNN", "PyTorch", "Edge AI" } },
+        new { Area = "PREDICTIVE MODELING", Icon = "bi-graph-up", Title = "Groundwater Level Prediction", Description = "Developed multivariate forecasting models to analyze and predict groundwater-level trends.", Tags = new[] { "LSTM", "BiLSTM", "GRU", "ARIMA" } }
+    };
+    var projectCount = additionalResearch.Length + 3;
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="section-title text-warning border-bottom pb-2 mb-4">Research Experience</h2>
+<div class="container mt-5 mb-5 research-portfolio">
+    <header class="rp-intro">
+        <div class="rp-eyebrow">RESEARCH &amp; INNOVATION</div>
+        <h2 class="rp-heading">Research Experience</h2>
+        <p>Exploring trustworthy artificial intelligence, cybersecurity, and intelligent data-driven systems.</p>
+        <div class="rp-overview">
+            <div class="rp-overview-count"><strong>@projectCount</strong><span>Research projects</span></div>
+            <div class="rp-overview-focus"><span>RESEARCH FOCUS</span><strong>Artificial Intelligence · Cybersecurity · Data Science</strong></div>
+        </div>
+    </header>
 
-    <ul class="research-list ps-4">
-        <li class="research-item">
-            <strong>AI-Powered Intrusion Detection & Prevention (IDS/IPS)</strong>
-            <span class="badge bg-warning text-dark ms-2">Ongoing</span><br />
-            Developing real-time defensive models using ML/DL (Random Forest, LSTM, CNN) with SHAP-based explainability and Optuna hyperparameter tuning.
-        </li>
-   <li class="research-item">
-  <strong>AI Security for Public-Health Surveillance: Robust Detection & Defense on CDC Case Surveillance</strong>
-  <span class="badge bg-warning text-dark ms-2">Ongoing</span>
-  <div class="mt-1 small text-light">
-    Policy-simple, auditable pipeline on monthly CDC state×month counts:
-    <span class="badge bg-secondary ms-1">Per-state 5–95% winsorization</span>
-    <span class="badge bg-secondary ms-1">Rolling MAD</span>
-    <span class="badge bg-secondary ms-1">YoY Residual-MAD</span>
-    <span class="badge bg-secondary ms-1">EWMA</span>.
-    Produces baseline / attacked / defended streams, heatmaps, |z| distributions, and
-    sensitivity sweeps over <em>W∈{4,6,8}</em>, <em>k∈{2.0,2.5,3.0}</em>.
-    Results (W=6, k=2.5): <strong>−24.5% alert load</strong> (220→166) with
-    <strong>74.1% sensitivity retention</strong> and <strong>p95(|z|) 3.665/3.688→3.031</strong>.
-    FOIA-compatible run manifests; no PHI/PII (server-side aggregation via CDC Open Data).
-  </div>
-</li>
+    <div class="rp-section-label">FEATURED RESEARCH</div>
+    <article class="rp-card rp-feature rp-teal">
+        <div class="rp-card-top">
+            <div class="rp-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+            <span class="rp-area">EXPLAINABLE AI / IoT SECURITY</span>
+            <span class="rp-status">Research manuscript</span>
+        </div>
+        <h3>An Explainable CatBoost-Based Intrusion Detection Framework for IoT Networks with Validation-Driven Threshold Optimization</h3>
+        <p>Investigates validation-driven decision threshold selection and SHAP-based explainability for intrusion detection in imbalanced IoT network traffic. Uses mutually exclusive training, validation, and test sets with a decision threshold selected on validation data.</p>
+        <div class="rp-metrics" aria-label="IoT intrusion detection experimental results">
+            <div><strong>96.87%</strong><span>Accuracy</span></div>
+            <div><strong>81.87%</strong><span>Macro F1</span></div>
+            <div><strong>97.99%</strong><span>ROC-AUC</span></div>
+            <div><strong>700,148</strong><span>Dataset subset records</span></div>
+        </div>
+        <p class="rp-note">CICIoT2023 analytical subset · Threshold = 0.10 · MCC = 0.6384</p>
+        <div class="rp-tags"><span>CatBoost</span><span>SHAP</span><span>CICIoT2023</span><span>Threshold Optimization</span></div>
+    </article>
 
-
-        <li class="research-item">
-            <strong>Multimodal Large Language Model (LLM) Research</strong>
-            <span class="text-muted ms-2"></span><br />
-            Exploring fusion of text, audio, and visual modalities for richer contextual understanding in AI systems.
-        </li>
-
-        <li class="research-item">
-            <strong>Cybersecurity in Critical Infrastructure</strong><br />
-            Investigated human-induced risks and defense mechanisms (e.g., phishing, ransomware) using deep neural networks within critical infrastructure domains.
-        </li>
-
-        <li class="research-item">
-            <strong>Intelligent Flood Forecasting for Kanawha River Basin</strong><br />
-            Built a long-term, feedback-enabled flood prediction system using LSTM, BiLSTM, GRU, and ARIMA models.
-        </li>
-
-        <li class="research-item">
-            <strong>AI-Driven Robotic Prosthetic Limbs</strong><br />
-            Designed upper-limb prosthetics using 1D CNNs on embedded Coral Accelerator hardware; accelerated training with PyTorch and GPU.
-        </li>
-
-        <li class="research-item">
-            <strong>Groundwater Level Prediction</strong><br />
-            Developed multivariate forecasting models for groundwater trends using LSTM, BiLSTM, GRU, and ARIMA.
-        </li>
-    </ul>
-
-    <div class="text-center mt-4">
-        <a href="https://www.researchgate.net/profile/Md-Julfiker-Ali-Jewel" target="_blank" rel="noopener noreferrer" class="btn btn-outline-warning btn-lg custom-rg-btn">
-            <i class="bi bi-box-arrow-up-right me-2"></i> Visit My ResearchGate Profile
-        </a>
+    <div class="rp-grid rp-feature-grid">
+        <article class="rp-card rp-indigo">
+            <div class="rp-card-top"><div class="rp-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><span class="rp-area">NETWORK SECURITY</span><span class="rp-status">Ongoing</span></div>
+            <h3>AI-Powered Intrusion Detection &amp; Prevention (IDS/IPS)</h3>
+            <p>Evaluates machine learning and deep learning models for network intrusion detection, combining hyperparameter optimization and explainable AI to support defensive systems.</p>
+            <div class="rp-metrics rp-metrics-single"><div><strong>91.76%</strong><span>Peak reported classification accuracy</span></div></div>
+            <p class="rp-note">CICIDS2018 · Optuna-tuned Random Forest</p>
+            <div class="rp-tags"><span>Random Forest</span><span>LightGBM</span><span>CNN-LSTM</span><span>Optuna</span><span>SHAP</span></div>
+        </article>
+        <article class="rp-card rp-blue">
+            <div class="rp-card-top"><div class="rp-icon"><i class="bi bi-activity" aria-hidden="true"></i></div><span class="rp-area">DATA INTEGRITY / PUBLIC HEALTH</span><span class="rp-status">Research manuscript</span></div>
+            <h3>Robustness of Public Health Surveillance to Aggregate Data Poisoning</h3>
+            <p>Evaluates rolling MAD detection and bounded-influence preprocessing against simulated aggregate data poisoning using monthly CDC case-surveillance data.</p>
+            <div class="rp-metrics rp-metrics-double"><div><strong>0.971</strong><span>Alert-set Jaccard similarity</span></div><div><strong>2,832</strong><span>Jurisdiction-months</span></div></div>
+            <p class="rp-note">Strongest evaluated attack: 16 alert-set changes; clean baseline: 537 alerts. Rolling window = 6, k = 2.5.</p>
+            <div class="rp-tags"><span>Rolling MAD</span><span>Data Poisoning</span><span>CDC Open Data</span><span>Robust Statistics</span></div>
+        </article>
     </div>
+
+    <div class="rp-section-label rp-additional-label">ADDITIONAL RESEARCH</div>
+    <div class="rp-grid">
+        @foreach (var research in additionalResearch)
+        {
+            <article class="rp-card rp-secondary">
+                <div class="rp-card-top"><div class="rp-icon"><i class="bi @research.Icon" aria-hidden="true"></i></div><span class="rp-area">@research.Area</span></div>
+                <h3>@research.Title</h3>
+                <p>@research.Description</p>
+                <div class="rp-tags">
+                    @foreach (var tag in research.Tags)
+                    {
+                        <span>@tag</span>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+
+    <footer class="rp-profiles">
+        <div><div class="rp-eyebrow">ACADEMIC NETWORK</div><strong>Explore my research profiles</strong></div>
+        <nav aria-label="Academic profiles" class="rp-profile-links">
+            <a href="https://www.researchgate.net/profile/Md-Julfiker-Ali-Jewel" target="_blank" rel="noopener noreferrer">ResearchGate <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="https://orcid.org/0009-0004-8799-8957" target="_blank" rel="noopener noreferrer">ORCID <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer">GitHub <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </nav>
+    </footer>
 </div>
 
-<style media="not all">
-    .section-title {
-        font-size: 2rem;
-        font-weight: bold;
-        border-bottom: 2px solid #ff6a00;
-        color: #ff6a00;
+<style>
+    .research-portfolio { --rp-border: rgba(125,125,155,.25); --rp-soft: rgba(125,125,155,.075); color: inherit; }
+    .research-portfolio .rp-intro { margin-bottom: 28px; }
+    .research-portfolio .rp-eyebrow, .research-portfolio .rp-section-label { font-size: .72rem; font-weight: 800; letter-spacing: .13em; color: inherit; opacity: .78; }
+    .research-portfolio .rp-heading { color: inherit; font-size: clamp(1.8rem,3vw,2.65rem); font-weight: 850; letter-spacing: -.045em; margin: 5px 0 9px; }
+    .research-portfolio p { color: inherit; opacity: .86; line-height: 1.7; margin: 0 0 15px; }
+    .research-portfolio .rp-overview { display: flex; align-items: center; gap: 25px; padding: 18px 22px; border: 1px solid var(--rp-border); border-radius: 16px; background: linear-gradient(110deg,rgba(99,102,241,.12),rgba(13,148,136,.06)); }
+    .research-portfolio .rp-overview-count { display: flex; align-items: center; gap: 12px; padding-right: 25px; border-right: 1px solid var(--rp-border); }
+    .research-portfolio .rp-overview-count strong { font-size: 2.5rem; line-height: 1; font-weight: 850; }
+    .research-portfolio .rp-overview-count span { font-size: .85rem; font-weight: 650; }
+    .research-portfolio .rp-overview-focus { display: grid; gap: 5px; }
+    .research-portfolio .rp-overview-focus span { font-size: .66rem; letter-spacing: .1em; opacity: .75; font-weight: 750; }
+    .research-portfolio .rp-overview-focus strong { font-size: .95rem; }
+    .research-portfolio .rp-section-label { margin: 0 0 12px; }
+    .research-portfolio .rp-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .research-portfolio .rp-feature-grid { margin-top: 18px; }
+    .research-portfolio .rp-card { --rp-accent: #8173d8; --rp-glow: rgba(129,115,216,.10); display: flex; flex-direction: column; min-width: 0; position: relative; padding: clamp(18px,2.4vw,28px); border: 1px solid var(--rp-border); border-left: 4px solid var(--rp-accent); border-radius: 18px; background: linear-gradient(135deg,var(--rp-glow),transparent 70%),var(--rp-soft); box-shadow: 0 7px 24px rgba(25,35,65,.055); transition: transform .2s ease, box-shadow .2s ease; }
+    .research-portfolio .rp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(25,35,65,.12); }
+    .research-portfolio .rp-teal { --rp-accent: #0d9488; --rp-glow: rgba(13,148,136,.13); }
+    .research-portfolio .rp-blue { --rp-accent: #3786cf; --rp-glow: rgba(55,134,207,.11); }
+    .research-portfolio .rp-feature { border-left-width: 5px; }
+    .research-portfolio .rp-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+    .research-portfolio .rp-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--rp-border); border-radius: 12px; background: var(--rp-glow); font-size: 1.25rem; color: inherit; }
+    .research-portfolio .rp-area { font-size: .68rem; font-weight: 800; letter-spacing: .075em; opacity: .8; }
+    .research-portfolio .rp-status { margin-left: auto; font-size: .7rem; font-weight: 650; border: 1px solid var(--rp-border); border-radius: 99px; padding: 5px 10px; background: var(--rp-soft); }
+    .research-portfolio .rp-card h3 { font-size: 1.15rem; line-height: 1.4; letter-spacing: -.02em; font-weight: 780; color: inherit; margin: 0 0 10px; overflow-wrap: anywhere; }
+    .research-portfolio .rp-feature h3 { font-size: clamp(1.25rem,2.25vw,1.85rem); max-width: 1050px; }
+    .research-portfolio .rp-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 8px 0 12px; }
+    .research-portfolio .rp-metrics-single { grid-template-columns: 1fr; }
+    .research-portfolio .rp-metrics-double { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .research-portfolio .rp-metrics > div { display: flex; flex-direction: column; gap: 7px; padding: 15px 12px; border: 1px solid var(--rp-border); border-radius: 12px; background: var(--rp-soft); }
+    .research-portfolio .rp-metrics strong { font-size: clamp(1.3rem,2.4vw,2rem); line-height: 1.1; font-weight: 850; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .research-portfolio .rp-metrics span { font-size: .78rem; opacity: .8; line-height: 1.35; }
+    .research-portfolio .rp-note { font-size: .78rem; margin-bottom: 16px; }
+    .research-portfolio .rp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .research-portfolio .rp-tags span { border: 1px solid var(--rp-border); background: var(--rp-glow); padding: 5px 9px; border-radius: 7px; font-size: .72rem; font-weight: 650; }
+    .research-portfolio .rp-additional-label { margin-top: 30px; }
+    .research-portfolio .rp-secondary:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .research-portfolio .rp-profiles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 20px; border: 1px solid var(--rp-border); background: var(--rp-soft); border-radius: 16px; }
+    .research-portfolio .rp-profiles strong { display: block; margin-top: 5px; }
+    .research-portfolio .rp-profile-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .research-portfolio .rp-profile-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--rp-border); border-radius: 9px; font-size: .82rem; font-weight: 700; color: inherit; text-decoration: none; }
+    .research-portfolio .rp-profile-links a:hover { background: rgba(129,115,216,.15); text-decoration: underline; }
+    .research-portfolio .rp-profile-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    @@media (max-width: 767px) {
+        .research-portfolio .rp-grid { grid-template-columns: 1fr; }
+        .research-portfolio .rp-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .research-portfolio .rp-metrics-single { grid-template-columns: 1fr; }
+        .research-portfolio .rp-overview { flex-direction: column; align-items: flex-start; gap: 12px; }
+        .research-portfolio .rp-overview-count { border-right: 0; padding-right: 0; }
+        .research-portfolio .rp-status { margin-left: 0; }
     }
-
-    .research-list {
-        list-style-type: disc;
-        padding-left: 20px;
-    }
-
-    .research-item {
-        background-color: #1a1a1a;
-        color: #f1f1f1;
-        padding: 15px 20px;
-        margin-bottom: 12px;
-        border-radius: 12px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        box-shadow: 0 4px 8px rgba(255, 106, 0, 0.1);
-        font-size: 1.05rem;
-    }
-
-    .research-item:hover {
-        transform: scale(1.03) rotateX(5deg) rotateY(5deg);
-        box-shadow: 0 12px 25px rgba(255, 106, 0, 0.3);
-        z-index: 1;
-        position: relative;
-    }
-
-    .custom-rg-btn {
-        border-radius: 50px;
-        padding: 10px 30px;
-        font-weight: 600;
-        font-size: 1.1rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 8px rgba(255, 193, 7, 0.2);
-        color: #ffc107;
-    }
-
-    .custom-rg-btn:hover {
-        background-color: #ffc107;
-        color: #121212;
-        box-shadow: 0 8px 18px rgba(255, 193, 7, 0.4);
-        transform: scale(1.05);
-    }
+    @@media (max-width: 360px) { .research-portfolio .rp-metrics { grid-template-columns: 1fr; } }
+    @@media (prefers-reduced-motion: reduce) { .research-portfolio .rp-card { transition: none; } .research-portfolio .rp-card:hover { transform: none; } }
 </style>
