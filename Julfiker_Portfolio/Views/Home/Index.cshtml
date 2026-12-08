@@ -1,370 +1,90 @@
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
-    ViewData["Title"] = "Home";
-    var pdfPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
+    ViewData["Title"] = "Skills";
+    var groups = new[] {
+        new { Title = "Full-Stack & Web Development", Icon = "bi-window-stack", Accent = "#8173d8", Description = "Enterprise applications, responsive interfaces and backend services.", Items = new[] { "ASP.NET Core MVC", ".NET", "Razor", "HTML", "CSS", "JavaScript", "TypeScript", "Next.js", "Ruby on Rails", "PHP", "REST APIs", "UI/UX" } },
+        new { Title = "Programming Languages", Icon = "bi-code-slash", Accent = "#3989cf", Description = "Application development, automation and scientific computing.", Items = new[] { "C#", "C++", "Java", "Python", "Visual Basic (VB)", "VBA" } },
+        new { Title = "AI & Machine Learning", Icon = "bi-cpu", Accent = "#15998a", Description = "Predictive modeling, deep learning and explainable AI research.", Items = new[] { "PyTorch", "TensorFlow", "NumPy", "scikit-learn", "CatBoost", "Random Forest", "LightGBM", "CNN", "LSTM", "SHAP", "Optuna" } },
+        new { Title = "Cybersecurity", Icon = "bi-shield-lock", Accent = "#d18a36", Description = "Threat analysis, defensive systems and security research.", Items = new[] { "IDS/IPS", "Vulnerability Scanning", "Network Traffic Analysis", "Incident Response", "Threat Detection" } },
+        new { Title = "Mainframe & Legacy Systems", Icon = "bi-terminal", Accent = "#8173d8", Description = "Enterprise business logic, batch processing and legacy modernization.", Items = new[] { "COBOL", "JCL", "Natural (Software AG)", "Adabas", "DB2" } },
+        new { Title = "Databases & Data Management", Icon = "bi-server", Accent = "#15998a", Description = "Relational data, application integration and analysis.", Items = new[] { "SQL", "SQL Server", "MySQL", "MS Access" } },
+        new { Title = "Development Tools & Platforms", Icon = "bi-tools", Accent = "#3989cf", Description = "Version control, development environments and deployment workflows.", Items = new[] { "Git", "GitHub", "Visual Studio", "Docker", "Azure", "Render", "Jupyter Notebook", "CodeQL" } },
+        new { Title = "Operating Systems & Productivity", Icon = "bi-laptop", Accent = "#d18a36", Description = "Cross-platform environments and professional productivity tools.", Items = new[] { "Windows", "Linux", "iOS", "Microsoft Word", "Excel", "PowerPoint" } }
+    };
+    var languages = new[] {
+        new { Name = "Bengali (Bangla)", Level = "Advanced" },
+        new { Name = "English", Level = "Advanced" },
+        new { Name = "Hindi", Level = "Moderate" },
+        new { Name = "Urdu", Level = "Moderate" },
+        new { Name = "Arabic", Level = "Reading" }
+    };
 }
 
-<!-- ===================== HOME ===================== -->
-<section id="home" class="page-section home-section">
-    <div class="container py-5">
-
-        <!-- ===== HERO GLASS CARD ===== -->
-        <div class="glass p-4 p-md-5 rounded-4 hero-glass">
-            <div class="row align-items-center g-4">
-
-                <!-- ✅ Profile COL (FIXED) -->
-                <div class="col-12 col-md-4 text-center hero-photo-col">
-
-                    <!-- ✅ PNG cutout only (no box) -->
-                    <div class="profile-pic profile-tall">
-                        <img src="~/images/Julfiker-portrait-v2.png"
-                             alt="Md Julfiker Ali Jewel" />
-                    </div>
-
-                    <div class="social-icons mt-4 d-flex gap-3 justify-content-center flex-wrap">
-                        <a href="https://www.linkedin.com/in/md-julfiker-ali-jewel-7b1442a9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn" style="color:#0077b5"><i class="fab fa-linkedin fa-2x" aria-hidden="true"></i></a>
-                        <a href="https://www.researchgate.net/profile/Md-Julfiker-Ali-Jewel?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile" title="ResearchGate" style="color:#00CCBB"><i class="fab fa-researchgate fa-2x" aria-hidden="true"></i></a>
-                        <a href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub" style="color:#ffffff"><i class="fab fa-github fa-2x" aria-hidden="true"></i></a>
-                        <a href="https://www.youtube.com/%40nongor3694" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel" title="YouTube" style="color:#FF0000"><i class="fab fa-youtube fa-2x" aria-hidden="true"></i></a>
-                        <a href="https://scholar.google.com/citations?user=KYHGDlgAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile" title="Google Scholar" style="color:#4285F4"><i class="fas fa-graduation-cap fa-2x" aria-hidden="true"></i></a>
-                        <a href="https://orcid.org/0009-0004-8799-8957" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile" title="ORCID" style="color:#A6CE39"><i class="fas fa-id-card fa-2x" aria-hidden="true"></i></a>
-                    </div>
+<div class="container mt-5 mb-5" id="portfolio-skills">
+    <header class="sk-hero">
+        <div class="sk-kicker">TECHNICAL EXPERTISE</div>
+        <h2>Technical Skills</h2>
+        <p>Enterprise software engineering, full-stack development, artificial intelligence and cybersecurity.</p>
+        <div class="sk-focus">
+            <span><i class="bi bi-window-stack" aria-hidden="true"></i> Full-Stack Development</span>
+            <span><i class="bi bi-cpu" aria-hidden="true"></i> AI / ML</span>
+            <span><i class="bi bi-shield-lock" aria-hidden="true"></i> Cybersecurity</span>
+            <span><i class="bi bi-terminal" aria-hidden="true"></i> Mainframe Systems</span>
+        </div>
+    </header>
+    <div class="sk-section-head"><h3>Technology &amp; Engineering</h3><span>@groups.Length skill domains</span></div>
+    <div class="sk-grid">
+        @foreach (var group in groups)
+        {
+            <article class="sk-card" style="--sk-accent: @(group.Accent)">
+                <div class="sk-card-head">
+                    <span class="sk-icon"><i class="bi @group.Icon" aria-hidden="true"></i></span>
+                    <h4>@group.Title</h4>
                 </div>
-
-                <!-- ✅ About COL -->
-                <div class="col-12 col-md-8 text-light text-md-start text-center hero-text-col">
-                    <div class="hero-status" role="status">
-                        <span class="hero-status-dot" aria-hidden="true"></span>
-                        Open to research collaboration and high-impact engineering
-                    </div>
-                    <h1 class="display-4 fw-bold text-warning mb-4 hero-title">
-                        <span id="typed"></span>
-                    </h1>
-
-                    <p class="lead">
-                        I’m <span class="text-info fw-bold">Md Julfiker Ali Jewel</span>, a
-                        <strong>Software Programmer Analyst</strong> at the
-                        <strong>West Virginia Department of Health and Human Resources (DHHR)</strong>.
-                        I build <strong>secure, mission-critical .NET systems</strong> for public-sector platforms—focused on
-                        <strong>reliability, performance,</strong> and <strong>cybersecurity</strong>.
-                    </p>
-
-                    <ul class="hero-highlights mb-4">
-                        <li><strong>Engineering:</strong> C# / ASP.NET Core, enterprise modernization, clean architecture</li>
-                        <li><strong>Data:</strong> SQL Server tuning, optimization, reliability at scale</li>
-                        <li><strong>Security + AI:</strong> risk-aware design, applied research in AI/ML security</li>
-                    </ul>
-
-                    <p class="lead mb-0">
-                        Previously: <strong>WV DOT</strong> (State Highway Crash Database) + <strong>WVSU</strong> (Graduate Research &amp; Teaching Assistant).
-                        Education: <strong>M.S. CS</strong> (WVSU, USA), <strong>B.S. CSE</strong> (DIU, Bangladesh), exchange at <strong>SIAS</strong> (China).
-                    </p>
-
-                    <div class="hero-actions mt-4 mt-md-5">
-                        <a class="btn btn-warning btn-lg px-4 py-3" href="/#contact" role="button"><i class="bi bi-send me-2" aria-hidden="true"></i>Start a conversation</a>
-                        <a class="btn btn-outline-light btn-lg px-4 py-3" href="/#projects"><i class="bi bi-grid-1x2 me-2" aria-hidden="true"></i>Explore my work</a>
-                    </div>
-
-                    <div class="hero-proof" aria-label="Professional focus areas">
-                        <span><i class="bi bi-shield-check" aria-hidden="true"></i> Secure by design</span>
-                        <span><i class="bi bi-building-check" aria-hidden="true"></i> Public-sector systems</span>
-                        <span><i class="bi bi-cpu" aria-hidden="true"></i> Applied AI research</span>
-                    </div>
-                </div>
-
-            </div><!-- /row -->
-        </div><!-- ✅ END HERO CARD -->
-
-        <!-- ===== COUNTERS (outside hero card) ===== -->
-        <div class="stats-section text-center mt-4">
-            <div class="row g-3 stats-grid">
-                <div class="col-4 stat-item">
-                    <h2 class="counter display-5 fw-bold text-warning mb-1" data-target="5">0</h2>
-                    <p class="text-light mb-0">Years of Experience</p>
-                </div>
-                <div class="col-4 stat-item">
-                    <h2 class="counter display-5 fw-bold text-warning mb-1" data-target="17">0</h2>
-                    <p class="text-light mb-0">Projects Completed</p>
-                </div>
-                <div class="col-4 stat-item">
-                    <h2 class="counter display-5 fw-bold text-warning mb-1" data-target="6">0</h2>
-                    <p class="text-light mb-0">Research Publications</p>
-                </div>
-            </div>
-        </div>
-
+                <p>@group.Description</p>
+                <ul class="sk-tags">
+                    @foreach (var item in group.Items)
+                    {
+                        <li>@item</li>
+                    }
+                </ul>
+            </article>
+        }
     </div>
-</section>
-
-<!-- ===================== SKILLS ===================== -->
-<section id="skills" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Skills.cshtml")
+    <div class="sk-section-head"><h3>Language Proficiency</h3><span>Communication</span></div>
+    <section class="sk-card sk-language-card" aria-label="Spoken and reading languages">
+        <div class="sk-languages">
+            @foreach (var language in languages)
+            {
+                <div class="sk-language"><strong>@language.Name</strong><span>@language.Level</span></div>
+            }
         </div>
-    </div>
-</section>
-
-<!-- ===================== EDUCATION ===================== -->
-<section id="education" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Education.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== EXPERIENCE ===================== -->
-<section id="experience" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Experience.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== PUBLICATIONS ===================== -->
-<section id="publications" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Publications.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== ACCOMPLISHMENTS ===================== -->
-<section id="accomplishments" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Accomplishments.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== PROJECTS ===================== -->
-<section id="projects" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Projects.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== RESEARCH ===================== -->
-<section id="research" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Research.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== RESUME (Summary + Modal Preview) ===================== -->
-<section id="resume" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            <h2 class="section-title">Resume</h2>
-
-            <div class="row g-3 g-lg-4 mb-3">
-                <div class="col-12 col-lg-4">
-                    <div class="summary-card h-100">
-                        <div class="d-flex align-items-center mb-2">
-                            <i class="bi bi-mortarboard-fill me-2 fs-4 text-warning"></i>
-                            <h5 class="mb-0 text-light">Education</h5>
-                        </div>
-                        <ul class="mb-0 text-light-75">
-                            <li><strong>MS, Computer Science</strong> — West Virginia State University, Dec 2024</li>
-                            <li><strong>BS, CSE</strong> — Daffodil International University</li>
-                            <li>Academic Exchange — SIAS International University (China)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    <div class="summary-card h-100">
-                        <div class="d-flex align-items-center mb-2">
-                            <i class="bi bi-briefcase-fill me-2 fs-4 text-warning"></i>
-                            <h5 class="mb-0 text-light">Experience</h5>
-                        </div>
-                        <ul class="mb-0 text-light-75">
-                            <li><strong>Software Programmer</strong> — WV DHHR (May 2024–Present)</li>
-                            <li><strong>Graduate Assistant (RA &amp; TA)</strong> — WVSU (Jan 2023–Dec 2024)</li>
-                            <li><strong>IT Analyst Intern</strong> — WV DOT (May–Aug 2023)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    <div class="summary-card h-100">
-                        <div class="d-flex align-items-center mb-2">
-                            <i class="bi bi-cpu-fill me-2 fs-4 text-warning"></i>
-                            <h5 class="mb-0 text-light">Skills</h5>
-                        </div>
-                        <div class="text-light-75">
-                            <div class="mb-1"><strong>.NET &amp; DB:</strong> C#, ASP.NET Core, EF, SQL Server</div>
-                            <div class="mb-1"><strong>Python/ML:</strong> TensorFlow, PyTorch, Optuna, SHAP</div>
-                            <div class="mb-0"><strong>Security:</strong> IDS/IPS, Zero Trust, OAuth/OIDC, OWASP</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-2 mb-4 d-flex flex-wrap gap-2">
-                <span class="tag">C#/.NET</span>
-                <span class="tag">SQL Server</span>
-                <span class="tag">Python</span>
-                <span class="tag">ML/DL</span>
-                <span class="tag">Cybersecurity</span>
-                <span class="tag">Cloud-ready</span>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-warning" href="@pdfPath" target="_blank" rel="noopener">Open in new tab</a>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#resumePreview">Preview here</button>
-                <a class="btn btn-outline-secondary" href="@pdfPath" download>Download PDF</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== Resume Preview Modal ===== -->
-<div class="modal fade" id="resumePreview" tabindex="-1" aria-labelledby="resumePreviewLabel" aria-hidden="true"
-     data-bs-backdrop="true" data-bs-keyboard="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-md-down">
-        <div class="modal-content resume-modal-content border-0">
-            <div class="modal-header resume-modal-header border-0">
-                <h5 class="modal-title" id="resumePreviewLabel">Resume Preview</h5>
-                <button id="resumePreviewClose" type="button" class="resume-close" data-bs-dismiss="modal" aria-label="Close resume preview">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body resume-modal-body p-0">
-                <iframe class="resume-iframe"
-                        src="about:blank"
-                        data-src="@($"{pdfPath}#view=FitH&toolbar=1&navpanes=0")"
-                        title="Resume PDF."
-                        loading="lazy"
-                        referrerpolicy="no-referrer"></iframe>
-            </div>
-            <div class="modal-footer resume-modal-footer border-0">
-                <a class="btn btn-warning" href="@pdfPath" target="_blank" rel="noopener">Open in new tab</a>
-                <button id="resumePreviewCloseFooter" type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close preview</button>
-            </div>
-        </div>
-    </div>
+    </section>
 </div>
 
-<!-- ===================== CONTACT ===================== -->
-<section id="contact" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            @await Html.PartialAsync("~/Views/Home/Contact.cshtml")
-        </div>
-    </div>
-</section>
-
-<!-- ===================== PRIVACY ===================== -->
-<section id="privacy" class="page-section">
-    <div class="container py-5">
-        <div class="glass p-4 rounded-4">
-            <h2 class="section-title">Privacy</h2>
-            <p>This site uses a first-party analytics cookie to measure page views and sessions. Analytics records the requested page, referrer, browser user agent, response status, load time, a random session identifier, and a keyed one-way hash of the visitor’s IP address.</p>
-            <p class="mb-0">The analytics cookie lasts up to six months. Raw IP addresses are not stored and analytics data is not sold or used for advertising. Contact-form information is transmitted securely to FormSubmit for email delivery, may be retained there for up to 30 days, and is used only to respond to the submitted message.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ==== Page-local styles (escaped @@media for Razor) ==== -->
-<style media="not all">
-  .hero-title{ min-height:2.8em; }
-  #typed{ font-weight:800; line-height:1.15; font-size:clamp(22px,6.2vw,44px); letter-spacing:.3px; }
-  .typed-cursor{ font-size:.9em; vertical-align:-.06em; }
-  #home .lead{ font-size:clamp(14px,3.6vw,18px); line-height:1.65; }
-  @@media (max-width:768px){ #typed{ font-size:clamp(20px,7vw,36px);} }
-  @@media (max-width:576px){ #typed{ font-size:clamp(18px,7.8vw,32px);} }
-
-  /* ✅ Hero highlights */
-  .hero-highlights{
-    list-style:none;
-    padding-left:0;
-    margin: 14px 0 0;
-  }
-  .hero-highlights li{
-    padding:10px 12px;
-    margin: 10px 0;
-    border-radius: 14px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.10);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-  }
-
-  /* =========================================================
-     ✅ FINAL: Tall PNG portrait, NO box, blends with background
-     ========================================================= */
-  .hero-glass{ overflow: visible !important; }
-  .hero-text-col{ min-width:0; }
-  .hero-photo-col{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .profile-pic.profile-tall{
-    display:inline-block;
-    width: 340px;
-    max-width: 100%;
-    background: transparent !important;
-    border: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-  .profile-pic.profile-tall img{
-    display:block;
-    width:100%;
-    height:auto;
-    border-radius:0 !important;
-    object-fit:contain;
-    object-position:center top;
-    filter:
-      drop-shadow(0 26px 60px rgba(0,0,0,.70))
-      drop-shadow(0 0 28px rgba(0,255,153,.16))
-      drop-shadow(0 0 22px rgba(0,204,255,.12));
-  }
-
-  /* ✅ Counters spacing */
-  .stats-section{ margin-top:18px !important; }
-
-  @@media(max-width:992px){
-    .profile-pic.profile-tall{ width: 300px; }
-  }
-  @@media(max-width:576px){
-    .profile-pic.profile-tall{ width: 230px; }
-    .stats-section .row{ row-gap:1rem; }
-    .stats-section .col-4{ width:100%; }
-    .stats-section .text-light{ overflow-wrap:anywhere; }
-  }
-
-  /* summary cards */
-  .summary-card{
-    background: rgba(34,40,49,.85);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 16px;
-    padding: 16px 18px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.28);
-    backdrop-filter: blur(6px);
-  }
-  .text-light-75{ color: rgba(255,255,255,.82); }
-  .tag{
-    background: linear-gradient(45deg,#ffc107,#ff9800);
-    color:#111; border-radius:999px; padding:.25rem .75rem;
-    font-weight:700; font-size:.85rem;
-    box-shadow:0 4px 10px rgba(255,152,0,.25);
-  }
-
-  /* modal iframe */
-  .resume-iframe{ width:100%; height:calc(100vh - 200px); border:0; background:#0b0f14; }
-  @@media (max-width:991.98px){ .resume-iframe{ height:70vh; } }
+<style>
+    #portfolio-skills { --sk-line: rgba(128,128,155,.25); --sk-accent: #8173d8; color: inherit; }
+    #portfolio-skills .sk-hero { padding: clamp(20px,4vw,36px); border: 1px solid var(--sk-line); border-radius: 22px; background: radial-gradient(ellipse at top right, rgba(129,115,216,.17), transparent 65%); }
+    #portfolio-skills .sk-kicker { font-size: .72rem; font-weight: 750; letter-spacing: .13em; opacity: .8; }
+    #portfolio-skills .sk-hero h2 { font-size: clamp(1.8rem,4vw,2.5rem); font-weight: 750; margin: 8px 0; color: inherit; }
+    #portfolio-skills .sk-hero p { opacity: .85; margin: 0 0 20px; }
+    #portfolio-skills .sk-focus { display: flex; flex-wrap: wrap; gap: 10px; }
+    #portfolio-skills .sk-focus span { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--sk-line); padding: 8px 12px; border-radius: 10px; background: rgba(129,115,216,.08); font-size: .84rem; font-weight: 600; }
+    #portfolio-skills .sk-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 28px 0 14px; }
+    #portfolio-skills .sk-section-head h3 { font-size: 1.15rem; font-weight: 700; color: inherit; margin: 0; }
+    #portfolio-skills .sk-section-head > span { font-size: .8rem; opacity: .75; }
+    #portfolio-skills .sk-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    #portfolio-skills .sk-card { min-width: 0; border: 1px solid var(--sk-line); border-top: 3px solid var(--sk-accent); border-radius: 17px; padding: clamp(16px,2.5vw,24px); background: linear-gradient(145deg,rgba(128,128,155,.07),transparent); box-shadow: 0 5px 16px rgba(0,0,0,.05); transition: border-color .2s, box-shadow .2s; }
+    #portfolio-skills .sk-card:hover { border-color: var(--sk-accent); box-shadow: 0 8px 24px rgba(0,0,0,.09); }
+    #portfolio-skills .sk-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    #portfolio-skills .sk-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--sk-accent); color: inherit; background: rgba(128,128,155,.09); font-size: 1.2rem; }
+    #portfolio-skills .sk-card h4 { color: inherit; font-weight: 700; font-size: 1.06rem; margin: 0; overflow-wrap: anywhere; }
+    #portfolio-skills .sk-card p { font-size: .88rem; opacity: .85; margin: 0 0 14px; }
+    #portfolio-skills .sk-tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0; }
+    #portfolio-skills .sk-tags li { border: 1px solid var(--sk-line); border-radius: 7px; padding: 5px 9px; font-size: .79rem; line-height: 1.4; background: rgba(128,128,155,.08); overflow-wrap: anywhere; }
+    #portfolio-skills .sk-languages { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 12px; }
+    #portfolio-skills .sk-language { display: flex; flex-direction: column; gap: 5px; padding: 12px; border: 1px solid var(--sk-line); border-radius: 10px; }
+    #portfolio-skills .sk-language strong { font-size: .9rem; }
+    #portfolio-skills .sk-language span { font-size: .8rem; opacity: .8; }
+    @@media (max-width: 767px) { #portfolio-skills .sk-grid { grid-template-columns: 1fr; } }
+    @@media (prefers-reduced-motion: reduce) { #portfolio-skills .sk-card { transition: none; } }
 </style>
-
