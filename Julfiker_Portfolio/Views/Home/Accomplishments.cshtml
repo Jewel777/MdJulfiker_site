@@ -300,68 +300,60 @@
         </div>
 
         <!-- Academic service and peer review -->
+        @{
+            // Update counts here; dashboard total is calculated automatically.
+            var reviews = new[] {
+                new { Publisher = "Springer Nature / BMC", Name = "Plant Methods", Count = 4, Year = "2026", Accent = "#0d9488", Url = "https://link.springer.com/journal/13007" },
+                new { Publisher = "IEEE Signal Processing Society", Name = "Transactions on Information Forensics and Security (T-IFS)", Count = 2, Year = "2026", Accent = "#3686ce", Url = "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security" },
+                new { Publisher = "Wisdom Academic Publishing", Name = "Transactions on Computing Science (TCS)", Count = 1, Year = "2026", Accent = "#8b5cf6", Url = "https://system.wisacad-pub.com/index.php/tcs" },
+                // Asia Pacific count assumed to be one; adjust if necessary.
+                new { Publisher = "Asia Pacific Academy of Science", Name = "Business and Management Theory and Practice", Count = 1, Year = "", Accent = "#c58a36", Url = "https://aber.apacsci.com/index.php/BMTP/" },
+                new { Publisher = "IEEE", Name = "Energy Conversion Congress & Exposition (ECCE)", Count = 5, Year = "2026", Accent = "#3686ce", Url = "https://www.ieee-ecce.org/2026/" },
+                new { Publisher = "IEEE Power & Energy Society", Name = "Innovative Smart Grid Technologies – Latin America (ISGT-LA)", Count = 1, Year = "2025", Accent = "#3686ce", Url = "https://ieee-pes.org/calendar/2025-ieee-pes-isgt-latin-america/" }
+            };
+            var totalReviews = 0;
+            foreach (var review in reviews) { totalReviews += review.Count; }
+            var bookChapters = 15;
+        }
         <div class="col-12 peerreview" data-ac-card>
-            <div class="activity-card pr-feature">
-                <div class="pr-kicker">ACADEMIC SERVICE · FEATURED CONTRIBUTION</div>
-                <div class="pr-feature-layout">
-                    <div class="pr-book-mark" aria-hidden="true">
-                        <span>APRESS</span><strong>Network+</strong><small>N10-009</small>
-                    </div>
-                    <div class="pr-content">
-                        <div class="pr-kicker">SPRINGER NATURE / APRESS</div>
-                        <h3 class="pr-title">Technical Reviewer</h3>
-                        <p class="pr-book-title">CompTIA Network+ (N10-009) Certification Companion</p>
-                        <p class="ac-desc">Reviewed all 15 chapters, providing technical validation and feedback on networking and cybersecurity content.</p>
-                        <p class="pr-meta">July – December 2025</p>
-                        <a class="pr-link" href="https://www.oreilly.com/library/view/comptia-network-n10-009/9798868823411/html/Frontmatter_006.xhtml" target="_blank" rel="noopener noreferrer">View published reviewer acknowledgment <span aria-hidden="true">↗</span></a>
-                    </div>
+            <div class="activity-card pr-feature pr-dashboard">
+                <div class="pr-section-heading">
+                    <div><div class="pr-kicker">ACADEMIC SERVICE</div><h3 class="pr-title">Peer Review &amp; Scholarly Contributions</h3></div>
+                    <a class="pr-link" href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science profile ↗</a>
                 </div>
-                <div class="pr-metrics" aria-label="Selected academic review contributions">
-                    <div><strong>15</strong><span>Book chapters reviewed</span></div>
-                    <div><strong>5</strong><span>IEEE ECCE manuscripts reviewed</span></div>
-                    <div><strong>1</strong><span>IEEE ISGT-LATAM manuscript reviewed</span></div>
+                <div class="pr-metrics" aria-label="Academic review totals">
+                    <div><strong>@totalReviews</strong><span>Papers Reviewed</span></div>
+                    <div><strong>@bookChapters</strong><span>Book Chapters Reviewed</span></div>
                 </div>
             </div>
         </div>
         <div class="col-12 peerreview" data-ac-card>
-            <div class="pr-section-heading"><h3>Journal Peer Review</h3><a class="pr-link" href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science profile <span aria-hidden="true">↗</span></a></div>
+            <div class="activity-card pr-feature">
+                <div class="pr-kicker">FEATURED CONTRIBUTION · SPRINGER NATURE / APRESS</div>
+                <div class="pr-feature-layout">
+                    <div class="pr-book-mark" aria-hidden="true"><span>APRESS</span><strong>Network+</strong><small>N10-009</small></div>
+                    <div class="pr-content">
+                        <h3 class="pr-title">Technical Reviewer</h3>
+                        <p class="pr-book-title">CompTIA Network+ (N10-009) Certification Companion</p>
+                        <p class="ac-desc">Reviewed all @bookChapters chapters, providing technical validation and feedback on networking and cybersecurity content.</p>
+                        <p class="pr-meta">July – December 2025</p>
+                        <a class="pr-link pr-action" href="https://www.oreilly.com/library/view/comptia-network-n10-009/9798868823411/html/Frontmatter_006.xhtml" target="_blank" rel="noopener noreferrer">Published reviewer acknowledgment on O’Reilly ↗</a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="col-md-6 peerreview" data-ac-card>
-            <article class="activity-card pr-review">
-                <div class="pr-kicker">SPRINGER NATURE</div>
-                <h4 class="pr-title">Plant Methods</h4>
-                <p class="ac-desc">Peer review of research involving computational methods and experimental validation.</p>
-                <div class="pr-footer"><span>Journal reviewer</span><span>2026</span></div>
-            </article>
-        </div>
-        <div class="col-md-6 peerreview" data-ac-card>
-            <article class="activity-card pr-review">
-                <div class="pr-kicker">ASIA PACIFIC ACADEMY OF SCIENCE</div>
-                <h4 class="pr-title">Business and Management Theory and Practice</h4>
-                <p class="ac-desc">Academic journal reviewer.</p>
-                <div class="pr-footer"><span>Journal reviewer</span><span></span></div>
-            </article>
-        </div>
-        @* Add the IEEE TIFS reviewer card here once the completed review is confirmed. *@
-        <div class="col-12 peerreview" data-ac-card>
-            <div class="pr-section-heading"><h3>Conference Peer Review</h3></div>
-        </div>
-        <div class="col-md-6 peerreview" data-ac-card>
-            <article class="activity-card pr-review">
-                <div class="pr-kicker">IEEE · ECCE</div>
-                <h4 class="pr-title">Energy Conversion Congress &amp; Exposition</h4>
-                <p class="ac-desc">Reviewed five manuscripts, evaluating methodology, validation, and technical relevance.</p>
-                <div class="pr-footer"><span>5 manuscripts reviewed</span><span>2026</span></div>
-            </article>
-        </div>
-        <div class="col-md-6 peerreview" data-ac-card>
-            <article class="activity-card pr-review">
-                <div class="pr-kicker">IEEE · PES</div>
-                <h4 class="pr-title">Innovative Smart Grid Technologies – Latin America</h4>
-                <p class="ac-desc">Reviewed a technical paper in adaptive power system protection.</p>
-                <div class="pr-footer"><span>1 manuscript reviewed</span><span>July 2025</span></div>
-            </article>
-        </div>
+        <div class="col-12 peerreview" data-ac-card><div class="pr-section-heading"><h3>Peer Review Contributions</h3></div></div>
+        @foreach (var review in reviews)
+        {
+            <div class="col-md-6 peerreview" data-ac-card>
+                <article class="activity-card pr-review" style="--pr-accent: @review.Accent;">
+                    <div class="pr-card-top"><span class="pr-kicker">@review.Publisher</span><span class="pr-count">@review.Count</span></div>
+                    <h4 class="pr-title">@review.Name</h4>
+                    <div class="pr-meta">@review.Count @(review.Count == 1 ? "paper reviewed" : "papers reviewed") @review.Year</div>
+                    <div class="pr-footer"><a class="pr-link" href="@review.Url" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
+                </article>
+            </div>
+        }
 
         <!-- 🏅 Awards & Fellowships -->
         <div class="col-md-6 award">
@@ -544,6 +536,17 @@
     #accomplishment-grid .pr-section-heading h3 { color: inherit; font-size: 1.15rem; font-weight: 700; margin: 0; }
     #accomplishment-grid .pr-review { display: flex; flex-direction: column; min-height: 175px; }
     #accomplishment-grid .pr-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 18px; font-size: .76rem; opacity: .8; }
+    #accomplishment-grid .pr-dashboard .pr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; padding-top: 10px; }
+    #accomplishment-grid .pr-dashboard .pr-metrics > div { border: 1px solid rgba(129,115,216,.28); background: rgba(129,115,216,.09); border-radius: 16px; padding: clamp(14px,3vw,26px); }
+    #accomplishment-grid .pr-dashboard .pr-metrics strong { font-size: clamp(2rem,5vw,3.25rem); color: inherit; }
+    #accomplishment-grid .pr-dashboard .pr-metrics span { font-size: .9rem; font-weight: 650; }
+    #accomplishment-grid .pr-review { border-left: 4px solid var(--pr-accent); background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--pr-accent) 13%, transparent), transparent 70%); min-height: 0; }
+    #accomplishment-grid .pr-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    #accomplishment-grid .pr-card-top .pr-kicker { margin: 0; text-transform: uppercase; }
+    #accomplishment-grid .pr-count { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; border: 1px solid var(--pr-accent); background: color-mix(in srgb, var(--pr-accent) 12%, transparent); font-size: 1.35rem; font-weight: 750; }
+    #accomplishment-grid .pr-action { border: 1px solid rgba(129,115,216,.55); background: rgba(129,115,216,.12); padding: 10px 14px; border-radius: 10px; text-decoration: none; }
+    #accomplishment-grid .pr-feature-layout { margin-bottom: 0; }
+    #accomplishment-grid .pr-footer { opacity: 1; padding-top: 12px; }
     @@media (max-width: 575px) {
         #accomplishment-grid .pr-feature-layout { align-items: flex-start; flex-direction: column; gap: 16px; }
         #accomplishment-grid .pr-book-mark { flex: none; width: 100px; }
