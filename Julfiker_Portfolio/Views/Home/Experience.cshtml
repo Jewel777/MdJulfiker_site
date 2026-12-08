@@ -1,143 +1,123 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
 @{
     ViewData["Title"] = "Experience";
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="text-center fw-bold mb-4 text-warning border-bottom pb-2">Professional Experience</h2>
-
-    <div class="row justify-content-center">
-        <div class="col-md-10">
-            
-            <!-- Job 1 -->
-            <div class="exp-card mb-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="fw-semibold text-light mb-0">Software Programmer Analyst</h5>
-                    <span class="text-warning fw-bold">May 2024 – Present</span>
+<div class="container mt-5 mb-5 career-portfolio">
+    <header class="career-header">
+        <div class="career-eyebrow">CAREER &amp; PROFESSIONAL DEVELOPMENT</div>
+        <h2>Professional Experience</h2>
+        <p>Enterprise software engineering, academic research, teaching, and applied technology.</p>
+    </header>
+    <div class="career-timeline">
+        <article class="career-card career-current" style="--career-accent:#7562df">
+            <div class="career-top">
+                <div class="career-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></div>
+                <div class="career-heading">
+                    <div class="career-eyebrow">ENTERPRISE SOFTWARE ENGINEERING</div>
+                    <h3>Software Programmer Analyst</h3>
+                    <a class="career-org" href="https://dhhr.wv.gov/Pages/default.aspx" target="_blank" rel="noopener noreferrer">West Virginia Department of Health and Human Resources <span aria-hidden="true">↗</span></a>
+                    <p class="career-unit">Management Information Services (MIS)</p>
                 </div>
-                <p class="text-light mb-1">
-                    <strong>
-                        <a href="https://dhhr.wv.gov/Pages/default.aspx" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">
-                            West Virginia Department of Health and Human Resources
-                        </a>
-                    </strong><br />
-                    <em class="text-secondary">Department of MIS</em>
-                </p>
-                <ul class="text-light">
-                    <li>Develop dynamic web applications using C# .NET, ASP.NET MVC, and SQL Server, optimizing data retrieval and performance.</li>
-                    <li>Collaborate with the Cybersecurity Analysis Team to perform advanced threat detection, system vulnerability assessments, and proactive incident response.</li>
-                    <li>Enhance mainframe system operations by debugging and refactoring COBOL, JCL, and Natural (Software AG) programs.</li>
-                    <li>Design RESTful APIs and integrate cloud-based solutions for scalability and reliability.</li>
-                    <li>Work with Software AG Natural and Adabas to design and maintain business logic for mainframe-based systems.</li>
-                </ul>
+                <div class="career-period"><span class="career-status"><span aria-hidden="true">●</span> Current role</span><span>May 2024 &ndash; Present</span></div>
             </div>
-
-<!-- Job 2 -->
-<div class="exp-card mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h5 class="fw-semibold text-light mb-0">Graduate Assistant (RA &amp; TA)</h5>
-        <span class="text-warning fw-bold">Jan 2023 – Dec 2024</span>
+            <div class="career-label">Key responsibilities</div>
+            <ul class="career-duties">
+                <li>Develop and maintain full-stack enterprise applications using C#, ASP.NET MVC, JavaScript, and SQL Server, contributing to frontend interfaces, backend business logic, and database integration.</li>
+                <li>Develop, maintain, and troubleshoot application components using Visual Basic (VB) and Java.</li>
+                <li>Collaborate with cybersecurity teams on threat detection, vulnerability assessments, and incident response activities.</li>
+                <li>Debug, maintain, and refactor legacy mainframe applications using COBOL, JCL, and Software AG Natural.</li>
+                <li>Design RESTful APIs and integrate cloud-based solutions to support scalability and reliability.</li>
+                <li>Maintain mainframe business logic using Natural and Adabas.</li>
+            </ul>
+            <div class="career-tags" aria-label="Technologies"><span>Full-Stack Development</span><span>C#</span><span>ASP.NET MVC</span><span>JavaScript</span><span>Visual Basic (VB)</span><span>Java</span><span>SQL Server</span><span>COBOL</span><span>JCL</span><span>Natural</span><span>Adabas</span><span>REST APIs</span><span>Cybersecurity</span></div>
+        </article>
+        <article class="career-card" style="--career-accent:#15998a">
+            <div class="career-top">
+                <div class="career-icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></div>
+                <div class="career-heading">
+                    <div class="career-eyebrow">RESEARCH &amp; HIGHER EDUCATION</div>
+                    <h3>Graduate Assistant (RA &amp; TA)</h3>
+                    <a class="career-org" href="https://wvstateu.edu/" target="_blank" rel="noopener noreferrer">West Virginia State University <span aria-hidden="true">↗</span></a>
+                    <p class="career-unit">Department of Mathematics &amp; Computer Science</p>
+                </div>
+                <div class="career-period">Jan 2023 &ndash; Dec 2024</div>
+            </div>
+            <div class="career-label">Research &amp; teaching contributions</div>
+            <ul class="career-duties">
+                <li>Conducted AI/ML-driven cybersecurity research at the Cybersecurity Innovation Center.</li>
+                <li>Designed intelligent prosthetic control systems using 1D CNNs and embedded AI.</li>
+                <li>Developed predictive models for flood forecasting and groundwater prediction using LSTM, BiLSTM, and GRU.</li>
+                <li>Contributed to multimodal LLM research for security and communication.</li>
+                <li>Assisted in teaching Data Structures, Software Engineering, and Database Management.</li>
+            </ul>
+            <div class="career-mentors">
+                <div><span class="career-label">Research supervisor</span><a href="https://wvstateu.edu/college-of-natural-sciences-and-mathematics/author/ali-alsinayyid/" target="_blank" rel="noopener noreferrer">Dr. Ali Al-Sinayyid ↗</a><small>Cybersecurity Innovation Center</small></div>
+                <div><span class="career-label">Research &amp; teaching supervisor</span><a href="https://researchworks.laverne.edu/esploro/profile/heng_wu/overview?institution=01UOLV_INST" target="_blank" rel="noopener noreferrer">Dr. Heng Wu ↗</a><small>AI &amp; Embedded Systems Lab</small></div>
+            </div>
+            <div class="career-tags" aria-label="Expertise"><span>Artificial Intelligence</span><span>Machine Learning</span><span>Cybersecurity</span><span>Deep Learning</span><span>Embedded AI</span><span>Teaching</span></div>
+        </article>
+        <article class="career-card" style="--career-accent:#3687d0">
+            <div class="career-top">
+                <div class="career-icon" aria-hidden="true"><i class="bi bi-bar-chart"></i></div>
+                <div class="career-heading">
+                    <div class="career-eyebrow">PUBLIC SECTOR TECHNOLOGY</div>
+                    <h3>IT Analyst Intern</h3>
+                    <a class="career-org" href="https://transportation.wv.gov/Pages/default.aspx" target="_blank" rel="noopener noreferrer">West Virginia Department of Transportation <span aria-hidden="true">↗</span></a>
+                    <p class="career-unit">Traffic Engineering Division</p>
+                </div>
+                <div class="career-period">May 2023 &ndash; Aug 2023</div>
+            </div>
+            <div class="career-impact"><strong>40%</strong><span>Reported reduction in manual effort through crash data analysis automation</span></div>
+            <ul class="career-duties">
+                <li>Automated crash data analysis processes using C++ and VBA.</li>
+                <li>Provided IT support and optimized system operations for traffic engineering software.</li>
+            </ul>
+            <div class="career-mentors"><div><span class="career-label">Supervisor</span><strong>Marsha Mays, P.E.</strong><a href="https://transportation.wv.gov/highways/traffic/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Traffic Engineering Division ↗</a></div></div>
+            <div class="career-tags" aria-label="Technologies"><span>C++</span><span>VBA</span><span>Data Analysis</span><span>Automation</span><span>IT Support</span></div>
+        </article>
     </div>
-
-    <p class="text-light mb-2">
-        <strong>
-            <a href="https://wvstateu.edu/" target="_blank" rel="noopener" class="text-warning text-decoration-none">
-                West Virginia State University
-            </a>
-        </strong><br />
-        <em class="text-secondary">Department of Math &amp; Computer Science</em>
-    </p>
-
-    <!-- NEW: supervisors + labs -->
-    <div class="mb-2 small">
-        <div class="text-light">
-            <strong class="text-warning">Research Supervisor:</strong>
-            <a href="https://wvstateu.edu/college-of-natural-sciences-and-mathematics/author/ali-alsinayyid/" 
-               target="_blank" rel="noopener" class="text-info text-decoration-none">
-                Dr. Ali Al-Sinayyid
-            </a>
-            <span class="text-secondary"> — Cybersecurity Innovation Center</span>
-        </div>
-        <div class="text-light">
-            <strong class="text-warning">Research &amp; Teaching Assistantship Supervisor:</strong>
-            <a href="https://researchworks.laverne.edu/esploro/profile/heng_wu/overview?institution=01UOLV_INST" 
-               target="_blank" rel="noopener" class="text-info text-decoration-none">
-                Dr. Heng Wu
-            </a>
-            <span class="text-secondary"> — AI &amp; Embedded Systems Lab</span>
-        </div>
-    </div>
-
-    <ul class="text-light">
-        <li>Conduct research in AI/ML-driven cybersecurity at the Cybersecurity Innovation Center.</li>
-        <li>Designed intelligent prosthetic control systems using 1D CNNs and embedded AI.</li>
-        <li>Built predictive models for flood forecasting and groundwater prediction (LSTM, BiLSTM, GRU).</li>
-        <li>Contributed to research on multimodal LLMs for security and communication.</li>
-        <li>Assisted in teaching Data Structures, Software Engineering, and Database Management.</li>
-    </ul>
 </div>
 
-
-
-            <!-- Job 3 -->
-            <!-- Job: IT Analyst - Intern -->
-<div class="exp-card mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h5 class="fw-semibold text-light mb-0">IT Analyst – Intern</h5>
-        <span class="text-warning fw-bold">May 2023 – Aug 2023</span>
-    </div>
-
-    <p class="text-light mb-2">
-        <strong>
-            <a href="https://transportation.wv.gov/Pages/default.aspx"
-               target="_blank" rel="noopener"
-               class="text-warning text-decoration-none">
-                West Virginia Department of Transportation
-            </a>
-        </strong><br />
-        <em class="text-secondary">Traffic Engineering Division</em>
-    </p>
-
-    <!-- NEW: Supervisor -->
-    <div class="mb-2 small text-light">
-        <strong class="text-warning">Supervisor:</strong>
-        <a href="https://transportation.wv.gov/highways/traffic/Pages/default.aspx"
-           target="_blank" rel="noopener"
-           class="text-info text-decoration-none">
-            Marsha Mays, P.E.
-        </a>
-        <span class="text-secondary"> — Traffic Engineering Division</span>
-    </div>
-
-    <ul class="text-light">
-        <li>Automated crash data analysis processes using C++ and VBA, reducing manual effort by 40%.</li>
-        <li>Provided IT support and optimized system operations for traffic engineering software.</li>
-    </ul>
-</div>
-
-
-
-<style media="not all">
-    .exp-card {
-        background-color: #222831;
-        padding: 25px;
-        border-radius: 16px;
-        box-shadow: 0 6px 18px rgba(255, 106, 0, 0.25);
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
-    .exp-card:hover {
-        transform: rotateY(4deg) scale(1.03);
-        box-shadow: 0 14px 28px rgba(255, 106, 0, 0.5);
-        z-index: 10;
-    }
-    body {
-        background-color: #121212;
-    }
-    ul {
-        padding-left: 1.5rem;
-    }
-    ul li {
-        margin-bottom: 0.5rem;
-    }
+<style>
+.career-portfolio { color:inherit; min-width:0; }
+.career-portfolio .career-header { margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid rgba(120,125,150,.23); }
+.career-portfolio .career-header h2 { color:inherit; font-size:clamp(1.65rem,3vw,2.3rem); font-weight:800; margin:8px 0; letter-spacing:-.035em; }
+.career-portfolio .career-header p { margin:0; opacity:.8; line-height:1.65; }
+.career-portfolio .career-eyebrow { font-size:.7rem; font-weight:800; letter-spacing:.12em; opacity:.8; }
+.career-portfolio .career-timeline { display:grid; gap:24px; position:relative; padding-left:24px; border-left:1px solid rgba(120,125,150,.32); }
+.career-portfolio .career-card { position:relative; min-width:0; padding:clamp(18px,2.5vw,30px); border:1px solid rgba(120,125,150,.25); border-top:3px solid var(--career-accent); border-radius:20px; background:linear-gradient(135deg,rgba(130,140,170,.07),rgba(130,140,170,.025)); box-shadow:0 8px 24px rgba(30,40,70,.07); }
+.career-portfolio .career-current { background-image:radial-gradient(ellipse at top right,rgba(117,98,223,.15),transparent 65%); }
+.career-portfolio .career-card::before { content:""; position:absolute; top:32px; left:-31px; width:12px; height:12px; border-radius:50%; background:var(--career-accent); box-shadow:0 0 0 4px rgba(130,140,170,.17); }
+.career-portfolio .career-top { display:flex; align-items:flex-start; gap:16px; margin-bottom:22px; }
+.career-portfolio .career-icon { display:grid; place-items:center; flex:0 0 48px; height:48px; font-size:1.4rem; color:inherit; border-radius:14px; background:rgba(130,140,170,.14); border:1px solid rgba(130,140,170,.2); }
+.career-portfolio .career-heading { flex:1; min-width:0; }
+.career-portfolio .career-heading h3 { color:inherit; font-size:clamp(1.15rem,2vw,1.5rem); font-weight:800; margin:5px 0; line-height:1.35; }
+.career-portfolio .career-org { display:inline-block; color:inherit; font-weight:650; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.career-portfolio .career-unit { margin:5px 0 0; opacity:.76; font-size:.87rem; }
+.career-portfolio .career-period { display:flex; flex-direction:column; gap:8px; align-items:flex-end; font-size:.82rem; font-weight:650; text-align:right; }
+.career-portfolio .career-status { display:inline-flex; gap:6px; align-items:center; padding:6px 10px; border-radius:999px; background:rgba(21,153,138,.12); border:1px solid rgba(21,153,138,.3); white-space:nowrap; }
+.career-portfolio .career-status span { color:#15998a; }
+.career-portfolio .career-label { display:block; font-size:.72rem; font-weight:750; letter-spacing:.06em; text-transform:uppercase; opacity:.75; margin-bottom:7px; }
+.career-portfolio .career-duties { margin:0 0 18px; padding-left:20px; font-size:.94rem; line-height:1.7; }
+.career-portfolio .career-duties li { padding-left:3px; margin-bottom:6px; }
+.career-portfolio .career-duties li::marker { color:var(--career-accent); }
+.career-portfolio .career-mentors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.career-portfolio .career-mentors > div { padding:13px 15px; border:1px solid rgba(120,125,150,.2); border-radius:12px; background:rgba(130,140,170,.06); display:flex; flex-direction:column; align-items:flex-start; }
+.career-portfolio .career-mentors a { color:inherit; font-weight:650; font-size:.88rem; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.career-portfolio .career-mentors small { opacity:.76; margin-top:4px; }
+.career-portfolio .career-tags { display:flex; flex-wrap:wrap; gap:7px; border-top:1px solid rgba(120,125,150,.2); padding-top:15px; }
+.career-portfolio .career-tags span { font-size:.76rem; font-weight:600; padding:5px 10px; border:1px solid rgba(120,125,150,.22); border-radius:7px; background:rgba(130,140,170,.08); }
+.career-portfolio .career-impact { display:flex; align-items:center; gap:14px; padding:12px 16px; margin-bottom:18px; background:rgba(54,135,208,.09); border:1px solid rgba(54,135,208,.25); border-radius:12px; }
+.career-portfolio .career-impact strong { font-size:1.8rem; line-height:1; }
+.career-portfolio .career-impact span { font-size:.84rem; }
+.career-portfolio a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@@media(max-width:767px) {
+    .career-portfolio .career-top { flex-wrap:wrap; gap:12px; }
+    .career-portfolio .career-period { flex:0 0 100%; flex-direction:row; flex-wrap:wrap; align-items:center; text-align:left; }
+    .career-portfolio .career-mentors { grid-template-columns:1fr; }
+    .career-portfolio .career-timeline { padding-left:14px; gap:18px; }
+    .career-portfolio .career-card::before { left:-21px; }
+    .career-portfolio .career-icon { flex-basis:38px; height:38px; font-size:1.1rem; }
+}
 </style>
