@@ -1,304 +1,120 @@
+@using System.Linq
 @{
     ViewData["Title"] = "Publications";
+    var publications = new[]
+    {
+        new { Id = "pub-1", Title = "Advancing AI: Exploring the Potentials of Multimodal Large Language Models", Venue = "CSCI’24  |  Published in Springer Nature", Publisher = "Springer Nature", Category = "Artificial Intelligence", Topic = "Multimodal LLMs", Url = "https://link.springer.com/chapter/10.1007/978-3-031-94937-1_15", Abstract = "Recently, the advent of multimodal large language models (MLLMs)\n                        which integrate text with other modalities such as images, audio, and video, promise to\n                        revolutionize various fields ranging from natural language processing to computer vision and\n                        beyond. However, while MLLMs have shown remarkable performance across a wide range of tasks,\n                        their inner workings remain largely opaque, presenting significant challenges in terms of\n                        interpretability, robustness, and ethical considerations. This paper investigates the next\n                        frontier in artificial intelligence research: understanding multimodal large language models.\n                        We explore the architecture and applications of MLLMs, shedding light on their capabilities and\n                        limitations. By delving into the intricacies of multimodal large language models, this paper\n                        aims to show the potential use of LLM in biomedical and advanced machine learning algorithms to\n                        extract valuable features and improve the prediction accuracy of clinical analysis. Therefore,\n                        it will pave the way for future research directions and facilitate the development of more\n                        transparent, equitable, and trustworthy AI systems." },
+        new { Id = "pub-2", Title = "Reinforcing a Monitoring System of a Regulated River using LSTM", Venue = "ICAI'23 and CSCE'23  |  Published in IEEE Xplore", Publisher = "IEEE", Category = "Applied Machine Learning", Topic = "LSTM · River Monitoring", Url = "https://ieeexplore.ieee.org/abstract/document/10487577", Abstract = "Accurate methods predicting flow in a river require high performance\n                        computing systems providing only short-term early warnings. To address these limitations, we\n                        propose an optimized Long Short Term Memory layer combined with a Fully connected layer within a\n                        six-layer architecture to estimate flows based on readings of three neighboring river gage\n                        heights. This study assessed the number of cells in the LSTM and the number of neurons in the\n                        Fully connected layer as well as the probability in the Dropout layer to avoid overfitting.\n                        Identification of the best settings by means of the RMSE evaluated six different input datasets\n                        to estimate flow. Our study proved that relying on the river gage height from neighboring\n                        sensors is possible to predict flow which is crucial when a sensor may fail and a reliable\n                        neural network at low computational cost can handle that." },
+        new { Id = "pub-3", Title = "Intelligent Upper Limbs Prosthetics with 1D Convolutional Neural Networks and Quick Training", Venue = "BIOENG'23 and CSCE'23  |  Published in IEEE Xplore", Publisher = "IEEE", Category = "Applied Machine Learning", Topic = "1D CNN · EMG", Url = "https://doi.org/10.1109/CSCE60160.2023.00095", Abstract = "Upper limb amputation can severely restrict the mobility and ability\n                        of amputees to perform daily activities. In addressing this issue, deep learning algorithms and\n                        electromyography pattern recognition have emerged as promising clinical solutions for functional\n                        upper-limb prosthetics. This article presents the use of EMG sensors to capture muscle movement\n                        signals and applies the pattern recognition function of a 1D convolutional neural network to\n                        identify these signals and control the movement of prosthetics. Experimental results demonstrate\n                        that the convolutional neural network exhibits fast training and high-precision recognition\n                        capabilities enabling it to accurately identify muscle signals and effectively control prosthetic\n                        movements." },
+        new { Id = "pub-4", Title = "Defending Characteristics and Attribution Analysis for Phishing Attacks", Venue = "CSCI’23 (CSCI-RTCW)  |  Published in IEEE Xplore", Publisher = "IEEE", Category = "Cybersecurity", Topic = "Phishing · AI", Url = "https://doi.org/10.1109/CSCI62032.2023.00145", Abstract = "In recent years, phishing attacks have become widespread cyber\n                        threats affecting people, governments, private sectors, service providers, and internet users\n                        globally. Attackers collect personal information about the targeted victims through emails or\n                        fake websites, such as user account login details, bank card numbers, etc. The victim is\n                        manipulated using a combination of technical and social engineering techniques. This paper\n                        provides a review of recent existing research on various phishing attacks, including HTTPS\n                        phishing, spear phishing, whale phishing, pop-up phishing, and email spoofing hacking. It also\n                        explores how to identify such attacks using Artificial Intelligence (AI) techniques, including\n                        Machine Learning and Deep Learning. Additionally, the paper investigates the benefits and\n                        drawbacks of different defense approaches and provides an overview of the challenges related to\n                        phishing attack detection." },
+        new { Id = "pub-5", Title = "A Literature Survey and Analysis of Defending Cyber Attacks Targeting IoT in Critical Infrastructure", Venue = "CSCI’23 (CSCI-RTCW)  |  Published in IEEE Xplore", Publisher = "IEEE", Category = "Cybersecurity", Topic = "IoT · Critical Infrastructure", Url = "https://doi.org/10.1109/CSCI62032.2023.00139", Abstract = "In an era defined by the relentless advancement of technology, the\n                        critical infrastructure that sustains our daily lives has become increasingly reliant on complex\n                        digital systems like Internet of Things (IoT). While these complex digital systems have brought\n                        convenience and efficiency to critical infrastructure, they have also become prime targets for\n                        malicious parties seeking to exploit vulnerabilities, raising concerns across vital sectors like\n                        energy, healthcare, transportation, and beyond. Through systematic literature review, historical\n                        incident analysis, and examination of recent attacks, this paper aims to deepen our understanding\n                        of the evolving threat landscape, emphasizing the urgency of strengthening defenses, particularly\n                        in the IoT realm to secure the foundations of modern society. This literature survey encompasses\n                        a spectrum of defending technologies and methodologies, including Artificial Intelligence\n                        (AI)-based defenses, and anomaly-based intrusion detection systems. Analyzing variations\n                        techniques and evaluates their efficiency and complexity." },
+        new { Id = "pub-6", Title = "Analytical Study of Cybersecurity Attacks and Defenses Characteristics", Venue = "CSCI’23 (CSCI-RTCW)  |  Published in IEEE Xplore", Publisher = "IEEE", Category = "Cybersecurity", Topic = "Threat Analysis · Defense", Url = "https://doi.org/10.1109/CSCI62032.2023.00143", Abstract = "As technology continues to advance rapidly, society becomes\n                        increasingly reliant on digital systems. The cybersecurity landscape becomes progressively\n                        intricate and fraught with challenges. This paper conducts an in-depth exploration of the\n                        contemporary cybersecurity threat landscape, charting its evolution and examining the defensive\n                        strategies in play. By synthesizing insights from a broad spectrum of literature and presenting\n                        real-world cases, this work comprehensively analyzes the key characteristics of various threat\n                        categories, including malware, phishing, ransomware, and denial-of-service attacks, among\n                        others. As a conclusion, this paper strongly advocates the adoption of a multi-faceted and\n                        multi-layered defense approach to yield a high accuracy and efficient cyber defense." },
+    };
+    var categories = publications.Select(p => p.Category).Distinct().ToArray();
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="text-center fw-bold mb-4 text-warning">Publications</h2>
-
-    <!-- Google Scholar Button -->
-    <div class="text-center mb-4">
-        <a href="https://scholar.google.com/citations?user=KYHGDlgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
-           class="btn btn-outline-info rounded-pill px-4 py-2 shadow-sm">
-            📚 View Full Profile on Google Scholar
-        </a>
+<div class="container mt-5 mb-5 pub-portfolio" id="publication-portfolio">
+    <header class="pub-header">
+        <div><div class="pub-eyebrow">SCHOLARLY OUTPUT</div>
+            <h2 class="pub-heading">Publications</h2>
+            <p>Peer-reviewed research in artificial intelligence, cybersecurity and applied machine learning.</p>
+        </div>
+        <a class="pub-action" href="https://scholar.google.com/citations?user=KYHGDlgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="pub-stats" aria-label="Publication totals">
+        <div><strong>@publications.Length</strong><span>Publications</span></div>
+        <div><strong>@(publications.Count(p => p.Publisher == "IEEE"))</strong><span>IEEE publications</span></div>
+        <div><strong>@(publications.Count(p => p.Publisher == "Springer Nature"))</strong><span>Springer Nature</span></div>
     </div>
-
-    <ul class="list-group list-group-flush shadow-lg rounded-4">
-
-        <!-- 1) Multimodal LLMs (Springer) -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “Advancing AI: Exploring the Potentials of Multimodal Large Language Models”
-            </span>
-            <span class="text-secondary">
-                CSCI’24 — Published in Springer Nature
-                (<a href="https://link.springer.com/chapter/10.1007/978-3-031-94937-1_15"
-                    target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-mllm" role="button" aria-expanded="false"
-                   aria-controls="abstract-mllm">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-mllm">
-                    <p class="text-light small mb-3 text-start">
-                        <strong>Abstract:</strong> Recently, the advent of multimodal large language models (MLLMs)
-                        which integrate text with other modalities such as images, audio, and video, promise to
-                        revolutionize various fields ranging from natural language processing to computer vision and
-                        beyond. However, while MLLMs have shown remarkable performance across a wide range of tasks,
-                        their inner workings remain largely opaque, presenting significant challenges in terms of
-                        interpretability, robustness, and ethical considerations. This paper investigates the next
-                        frontier in artificial intelligence research: understanding multimodal large language models.
-                        We explore the architecture and applications of MLLMs, shedding light on their capabilities and
-                        limitations. By delving into the intricacies of multimodal large language models, this paper
-                        aims to show the potential use of LLM in biomedical and advanced machine learning algorithms to
-                        extract valuable features and improve the prediction accuracy of clinical analysis. Therefore,
-                        it will pave the way for future research directions and facilitate the development of more
-                        transparent, equitable, and trustworthy AI systems.
-                    </p>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-mllm" role="button" aria-expanded="true"
-                       aria-controls="abstract-mllm">
-                        🔽 Read Less
-                    </a>
+    <div class="pub-toolbar">
+        <div class="pub-filters" role="group" aria-label="Filter publications">
+            <button type="button" data-pub-filter="all" aria-pressed="true">All publications</button>
+            @foreach (var category in categories)
+            {
+                <button type="button" data-pub-filter="@category" aria-pressed="false">@category</button>
+            }
+        </div>
+        <input type="search" class="pub-search" placeholder="Search publications" aria-label="Search publications" />
+    </div>
+    <div class="pub-grid">
+        @foreach (var paper in publications)
+        {
+            <article class="pub-card @(paper.Publisher == "IEEE" ? "pub-ieee" : "pub-springer")" data-pub-category="@paper.Category">
+                <div class="pub-card-top"><span class="pub-publisher">@paper.Publisher</span><span class="pub-topic">@paper.Category</span></div>
+                <h3>@paper.Title</h3>
+                <p class="pub-venue">@paper.Venue</p>
+                <p class="pub-keywords">@paper.Topic</p>
+                <div class="pub-card-actions">
+                    <a class="pub-action" href="@paper.Url" target="_blank" rel="noopener noreferrer">View publication <span aria-hidden="true">↗</span></a>
                 </div>
-            </div>
-        </li>
-        <hr class="divider">
-
-        <!-- 2) River LSTM -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “Reinforcing a Monitoring System of a Regulated River using LSTM”
-            </span>
-            <span class="text-secondary">
-                ICAI'23 and CSCE'23 — Published in IEEE Xplore
-                (<a href="https://ieeexplore.ieee.org/abstract/document/10487577" target="_blank" rel="noopener noreferrer"
-                    class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-river" role="button" aria-expanded="false"
-                   aria-controls="abstract-river">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-river">
-                    <div class="text-light small mb-3 text-start">
-                        <strong>Abstract—</strong> Accurate methods predicting flow in a river require high performance
-                        computing systems providing only short-term early warnings. To address these limitations, we
-                        propose an optimized Long Short Term Memory layer combined with a Fully connected layer within a
-                        six-layer architecture to estimate flows based on readings of three neighboring river gage
-                        heights. This study assessed the number of cells in the LSTM and the number of neurons in the
-                        Fully connected layer as well as the probability in the Dropout layer to avoid overfitting.
-                        Identification of the best settings by means of the RMSE evaluated six different input datasets
-                        to estimate flow. Our study proved that relying on the river gage height from neighboring
-                        sensors is possible to predict flow which is crucial when a sensor may fail and a reliable
-                        neural network at low computational cost can handle that.
-                    </div>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-river" role="button" aria-expanded="true"
-                       aria-controls="abstract-river">
-                        🔽 Read Less
-                    </a>
-                </div>
-            </div>
-        </li>
-        <hr class="divider">
-
-        <!-- 3) Prosthetics -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “Intelligent Upper Limbs Prosthetics with 1D Convolutional Neural Networks and Quick Training”
-            </span>
-            <span class="text-secondary">
-                BIOENG'23 and CSCE'23 — Published in IEEE Xplore
-                (<a href="https://doi.org/10.1109/CSCE60160.2023.00095" target="_blank" rel="noopener noreferrer"
-                    class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-prosthetics" role="button" aria-expanded="false"
-                   aria-controls="abstract-prosthetics">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-prosthetics">
-                    <div class="text-light small mb-3 text-start">
-                        <strong>Abstract—</strong> Upper limb amputation can severely restrict the mobility and ability
-                        of amputees to perform daily activities. In addressing this issue, deep learning algorithms and
-                        electromyography pattern recognition have emerged as promising clinical solutions for functional
-                        upper-limb prosthetics. This article presents the use of EMG sensors to capture muscle movement
-                        signals and applies the pattern recognition function of a 1D convolutional neural network to
-                        identify these signals and control the movement of prosthetics. Experimental results demonstrate
-                        that the convolutional neural network exhibits fast training and high-precision recognition
-                        capabilities enabling it to accurately identify muscle signals and effectively control prosthetic
-                        movements.
-                    </div>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-prosthetics" role="button" aria-expanded="true"
-                       aria-controls="abstract-prosthetics">
-                        🔽 Read Less
-                    </a>
-                </div>
-            </div>
-        </li>
-        <hr class="divider">
-
-        <!-- 4) Phishing -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “Defending Characteristics and Attribution Analysis for Phishing Attacks”
-            </span>
-            <span class="text-secondary">
-                CSCI’23 (CSCI-RTCW) — Published in IEEE Xplore
-                (<a href="https://doi.org/10.1109/CSCI62032.2023.00145" target="_blank" rel="noopener noreferrer"
-                    class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-phishing" role="button" aria-expanded="false"
-                   aria-controls="abstract-phishing">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-phishing">
-                    <div class="text-light small mb-3 text-start">
-                        <strong>Abstract—</strong> In recent years, phishing attacks have become widespread cyber
-                        threats affecting people, governments, private sectors, service providers, and internet users
-                        globally. Attackers collect personal information about the targeted victims through emails or
-                        fake websites, such as user account login details, bank card numbers, etc. The victim is
-                        manipulated using a combination of technical and social engineering techniques. This paper
-                        provides a review of recent existing research on various phishing attacks, including HTTPS
-                        phishing, spear phishing, whale phishing, pop-up phishing, and email spoofing hacking. It also
-                        explores how to identify such attacks using Artificial Intelligence (AI) techniques, including
-                        Machine Learning and Deep Learning. Additionally, the paper investigates the benefits and
-                        drawbacks of different defense approaches and provides an overview of the challenges related to
-                        phishing attack detection.
-                    </div>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-phishing" role="button" aria-expanded="true"
-                       aria-controls="abstract-phishing">
-                        🔽 Read Less
-                    </a>
-                </div>
-            </div>
-        </li>
-        <hr class="divider">
-
-        <!-- 5) IoT -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “A Literature Survey and Analysis of Defending Cyber Attacks Targeting IoT in Critical Infrastructure”
-            </span>
-            <span class="text-secondary">
-                CSCI’23 (CSCI-RTCW) — Published in IEEE Xplore
-                (<a href="https://doi.org/10.1109/CSCI62032.2023.00139" target="_blank" rel="noopener noreferrer"
-                    class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-iot" role="button" aria-expanded="false"
-                   aria-controls="abstract-iot">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-iot">
-                    <div class="text-light small mb-3 text-start">
-                        <strong>Abstract—</strong> In an era defined by the relentless advancement of technology, the
-                        critical infrastructure that sustains our daily lives has become increasingly reliant on complex
-                        digital systems like Internet of Things (IoT). While these complex digital systems have brought
-                        convenience and efficiency to critical infrastructure, they have also become prime targets for
-                        malicious parties seeking to exploit vulnerabilities, raising concerns across vital sectors like
-                        energy, healthcare, transportation, and beyond. Through systematic literature review, historical
-                        incident analysis, and examination of recent attacks, this paper aims to deepen our understanding
-                        of the evolving threat landscape, emphasizing the urgency of strengthening defenses, particularly
-                        in the IoT realm to secure the foundations of modern society. This literature survey encompasses
-                        a spectrum of defending technologies and methodologies, including Artificial Intelligence
-                        (AI)-based defenses, and anomaly-based intrusion detection systems. Analyzing variations
-                        techniques and evaluates their efficiency and complexity.
-                    </div>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-iot" role="button" aria-expanded="true"
-                       aria-controls="abstract-iot">
-                        🔽 Read Less
-                    </a>
-                </div>
-            </div>
-        </li>
-        <hr class="divider">
-
-        <!-- 6) Analytical Study -->
-        <li class="list-group-item bg-dark text-light border border-warning mb-2 rounded">
-            <span class="text-info fw-semibold d-block">
-                “Analytical Study of Cybersecurity Attacks and Defenses Characteristics”
-            </span>
-            <span class="text-secondary">
-                CSCI’23 (CSCI-RTCW) — Published in IEEE Xplore
-                (<a href="https://doi.org/10.1109/CSCI62032.2023.00143" target="_blank" rel="noopener noreferrer"
-                    class="text-warning text-decoration-none">📄 View Publication</a>)
-            </span>
-
-            <div class="mt-3 text-center">
-                <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                   data-bs-toggle="collapse" href="#abstract-analytical" role="button" aria-expanded="false"
-                   aria-controls="abstract-analytical">
-                    📖 Read Abstract
-                </a>
-
-                <div class="collapse mt-3" id="abstract-analytical">
-                    <div class="text-light small mb-3 text-start">
-                        <strong>Abstract—</strong> As technology continues to advance rapidly, society becomes
-                        increasingly reliant on digital systems. The cybersecurity landscape becomes progressively
-                        intricate and fraught with challenges. This paper conducts an in-depth exploration of the
-                        contemporary cybersecurity threat landscape, charting its evolution and examining the defensive
-                        strategies in play. By synthesizing insights from a broad spectrum of literature and presenting
-                        real-world cases, this work comprehensively analyzes the key characteristics of various threat
-                        categories, including malware, phishing, ransomware, and denial-of-service attacks, among
-                        others. As a conclusion, this paper strongly advocates the adoption of a multi-faceted and
-                        multi-layered defense approach to yield a high accuracy and efficient cyber defense.
-                    </div>
-                    <a class="btn btn-sm btn-gradient-warning text-dark fw-bold shadow px-4 py-2 rounded-pill"
-                       data-bs-toggle="collapse" href="#abstract-analytical" role="button" aria-expanded="true"
-                       aria-controls="abstract-analytical">
-                        🔽 Read Less
-                    </a>
-                </div>
-            </div>
-        </li>
-
-    </ul>
+                <details class="pub-abstract" id="@paper.Id"><summary>Read abstract</summary><p>@paper.Abstract</p></details>
+            </article>
+        }
+    </div>
+    <p class="pub-empty" role="status" hidden>No publications match your search.</p>
 </div>
-
-<style media="not all">
-    body { background-color: #121212; }
-
-    .list-group-item {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .list-group-item:hover {
-        transform: scale(1.02);
-        box-shadow: 0 6px 12px rgba(255, 193, 7, 0.3);
-        border-color: #ffc107;
-    }
-
-    .divider {
-        border: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        margin: 0.5rem 0;
-    }
-
-    .text-warning { color: #ffc107 !important; }
-    .text-info    { color: #03a9f4 !important; }
-    .text-secondary { color: #bbb !important; }
-
-    .btn-outline-info:hover {
-        background-color: #03a9f4;
-        color: #fff;
-    }
-
-    a.text-decoration-none:hover { text-decoration: underline; }
-
-    /* Gradient button style */
-    .btn-gradient-warning {
-        background: linear-gradient(45deg, #ffd54f, #ffc107, #ff9800);
-        border: none;
-    }
+<style>
+#publication-portfolio { --pub-line: rgba(125,130,160,.25); }
+#publication-portfolio .pub-header { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:20px; }
+#publication-portfolio .pub-eyebrow { font-size:.7rem; font-weight:750; letter-spacing:.13em; opacity:.8; }
+#publication-portfolio .pub-heading { color:inherit; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; margin:6px 0; }
+#publication-portfolio .pub-header p { margin:8px 0 0; opacity:.82; }
+#publication-portfolio .pub-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+#publication-portfolio .pub-stats > div { border:1px solid var(--pub-line); background:linear-gradient(135deg,rgba(115,100,220,.12),rgba(110,170,190,.04)); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:5px; }
+#publication-portfolio .pub-stats strong { font-size:clamp(1.5rem,3vw,2.2rem); line-height:1; font-variant-numeric:tabular-nums; }
+#publication-portfolio .pub-stats span { font-size:.85rem; opacity:.85; }
+#publication-portfolio .pub-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 18px; }
+#publication-portfolio .pub-filters { display:flex; flex-wrap:wrap; gap:6px; }
+#publication-portfolio .pub-filters button, #publication-portfolio .pub-search, #publication-portfolio .pub-abstract-toggle, #publication-portfolio .pub-action { border:1px solid var(--pub-line); border-radius:10px; background:rgba(125,130,160,.07); color:inherit; padding:8px 12px; font-size:.84rem; font-weight:600; }
+#publication-portfolio .pub-filters button { border-radius:999px; }
+#publication-portfolio .pub-filters button[aria-pressed="true"] { background:#5748ba; color:white; border-color:#5748ba; }
+#publication-portfolio .pub-search { max-width:100%; width:220px; font-weight:400; }
+#publication-portfolio .pub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+#publication-portfolio .pub-card { --pub-accent:#398cce; position:relative; min-width:0; border:1px solid var(--pub-line); border-top:3px solid var(--pub-accent); border-radius:18px; padding:clamp(16px,2vw,24px); background:linear-gradient(145deg,rgba(125,130,160,.09),transparent); box-shadow:0 6px 20px rgba(30,40,70,.07); }
+#publication-portfolio .pub-springer { --pub-accent:#158d83; }
+#publication-portfolio .pub-card-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+#publication-portfolio .pub-publisher { font-size:.72rem; letter-spacing:.08em; font-weight:800; text-transform:uppercase; border-left:3px solid var(--pub-accent); padding-left:8px; }
+#publication-portfolio .pub-topic { font-size:.72rem; border:1px solid var(--pub-line); border-radius:999px; padding:4px 8px; }
+#publication-portfolio .pub-card h3 { color:inherit; font-size:1.12rem; font-weight:750; line-height:1.45; margin:0 0 10px; overflow-wrap:anywhere; }
+#publication-portfolio .pub-venue { font-size:.86rem; opacity:.85; margin:0 0 8px; }
+#publication-portfolio .pub-keywords { font-size:.76rem; opacity:.8; margin:0 0 18px; }
+#publication-portfolio .pub-card-actions { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--pub-line); padding-top:14px; }
+#publication-portfolio .pub-action { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+#publication-portfolio .pub-action:hover, #publication-portfolio .pub-abstract-toggle:hover { border-color:var(--pub-accent,#8173d8); background:rgba(125,130,160,.16); }
+#publication-portfolio :focus-visible { outline:2px solid #8173d8; outline-offset:3px; }
+#publication-portfolio .pub-abstract { margin-top:16px; padding-top:14px; border-top:1px solid var(--pub-line); }
+#publication-portfolio .pub-abstract summary { cursor:pointer; font-size:.9rem; font-weight:700; color:inherit; }
+#publication-portfolio .pub-abstract[open] summary { margin-bottom:12px; }
+#publication-portfolio .pub-abstract p { font-size:.9rem; line-height:1.75; margin-bottom:0; }
+#publication-portfolio [hidden] { display:none !important; }
+@@media (max-width:767px) { #publication-portfolio .pub-grid { grid-template-columns:1fr; } #publication-portfolio .pub-search { width:100%; } }
+@@media (max-width:420px) { #publication-portfolio .pub-stats { gap:6px; } #publication-portfolio .pub-stats > div { padding:10px; } #publication-portfolio .pub-stats span { font-size:.72rem; } }
 </style>
+<script>
+(function () {
+    const root = document.getElementById('publication-portfolio');
+    if (!root || root.dataset.pubInitialized) return;
+    root.dataset.pubInitialized = 'true';
+    const filters = Array.from(root.querySelectorAll('[data-pub-filter]'));
+    const cards = Array.from(root.querySelectorAll('[data-pub-category]'));
+    const search = root.querySelector('.pub-search');
+    const empty = root.querySelector('.pub-empty');
+    let category = 'all';
+    function update() {
+        const term = search.value.trim().toLowerCase();
+        let count = 0;
+        cards.forEach(card => {
+            const match = (category === 'all' || card.dataset.pubCategory === category) && card.textContent.toLowerCase().includes(term);
+            card.hidden = !match;
+            if (match) count++;
+        });
+        empty.hidden = count !== 0;
+    }
+    filters.forEach(btn => btn.addEventListener('click', () => {
+        category = btn.dataset.pubFilter;
+        filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        update();
+    }));
+    search.addEventListener('input', update);
+})();
+</script>
