@@ -1,423 +1,153 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
+@using System.Linq
 @{
     ViewData["Title"] = "Projects";
+    // Maintain project records here. The project count updates automatically.
+    var projects = new[]
+    {
+        new { Name = "ContextForge", Category = "AI & Data Science", Description = "Local-first context engineering and optimization platform for AI workflows, with semantic retrieval, evidence selection, and a standalone Windows distribution.", Tags = new[] { "Python", "Next.js", "Semantic retrieval", "Local-first" }, Url = "https://github.com/Jewel777/Prompt_engin", Status = "Software project", Accent = "#7567e8", Featured = true },
+        new { Name = "RepoDoctor", Category = "Web Development", Description = "Repository health intelligence platform for comparing GitHub repositories and exploring structured maintainability and security findings.", Tags = new[] { "Next.js", "TypeScript", "GitHub", "CodeQL" }, Url = "", Status = "Software project", Accent = "#0d9488", Featured = true },
+        new { Name = "CareerMateAI", Category = "Web Development", Description = "Resume and CV builder with editable templates, live previews, autosave, and document export workflows.", Tags = new[] { ".NET", "Resume builder", "PDF / DOCX" }, Url = "", Status = "In development", Accent = "#3b82f6", Featured = true },
+        new { Name = "Personal Portfolio", Category = "Web Development", Description = "Responsive professional and academic portfolio presenting research, publications, experience, projects, and scholarly contributions.", Tags = new[] { "ASP.NET Core MVC", "C#", ".NET 8", "Razor" }, Url = "https://mdjulfikeralijewel.com", Status = "Live website", Accent = "#d97706", Featured = true },
+        new { Name = "Scuba Diving Hawaii", Category = "Web Development", Description = "Ruby on Rails 7 web app for scuba diving enthusiasts: location & tour listings, photo sharing,\n          posts with comments/likes, and Devise-based authentication.", Tags = new[] { "Ruby on Rails 7", "License: MIT" }, Url = "", Status = "Academic / personal project", Accent = "#00bcd4", Featured = false },
+        new { Name = "Turtle Mandala Art", Category = "Utilities", Description = "Python notebook that generates colorful turtle-inspired mandalas using overlapping circles and\n          rotational symmetry.", Tags = new[] { "Python (Jupyter Notebook)" }, Url = "", Status = "Academic / personal project", Accent = "#f37626", Featured = false },
+        new { Name = "Process Scheduler Simulation", Category = "Systems & Algorithms", Description = "Priority-based round-robin OS scheduler simulation: create, block, fork, terminate, and replace\n          programs via interactive commands.", Tags = new[] { "Python", "License: MIT" }, Url = "", Status = "Academic / personal project", Accent = "#00d4ff", Featured = false },
+        new { Name = "Tower of Hanoi", Category = "Systems & Algorithms", Description = "Classic recursive Tower of Hanoi implementation with step-by-step solution logic.", Tags = new[] { "Python", "License: MIT" }, Url = "", Status = "Academic / personal project", Accent = "#9b5cff", Featured = false },
+        new { Name = "Memory Allocation Simulator", Category = "Systems & Algorithms", Description = "Simulates First Fit, Next Fit, Best Fit, and Worst Fit strategies; compares efficiency and fragmentation.", Tags = new[] { "Python", "License: MIT" }, Url = "", Status = "Academic / personal project", Accent = "#00ffa6", Featured = false },
+        new { Name = "QuickSort Analysis", Category = "Systems & Algorithms", Description = "QuickSort implementation with benchmarking and performance visualization (Matplotlib);\n          includes comparison against binary search.", Tags = new[] { "Python", "License: MIT" }, Url = "", Status = "Academic / personal project", Accent = "#ffd84d", Featured = false },
+        new { Name = "Calorie Tracker", Category = "Utilities", Description = "Simple daily calorie tracker to log foods and compare intake against personal goals.", Tags = new[] { "Python" }, Url = "", Status = "Academic / personal project", Accent = "#57ff7b", Featured = false },
+        new { Name = "Intelligent Flood Forecasting", Category = "AI & Data Science", Description = "Long-term flood forecasting for the Kanawha River (WV) using LSTM, BiLSTM, GRU, and ARIMA for multi-level predictions.", Tags = new[] { "Python (Jupyter Notebook)" }, Url = "", Status = "Academic / personal project", Accent = "#2fb1ff", Featured = false },
+        new { Name = "Dental Records", Category = "Web Development", Description = "Project related to dental record management or analysis. Details not publicly available.", Tags = new[] { "Private / Internal" }, Url = "", Status = "Private / internal", Accent = "#a2ffe3", Featured = false },
+        new { Name = "House Price Predictive Model", Category = "AI & Data Science", Description = "Built linear & logistic regression models to predict house prices from real-estate features.", Tags = new[] { "Python / Regression" }, Url = "", Status = "Academic / personal project", Accent = "#ffb74d", Featured = false },
+        new { Name = "Expression Regression Model", Category = "AI & Data Science", Description = "Used classification and dimensionality reduction to evaluate expression regression performance.", Tags = new[] { "ML / Classification & DR" }, Url = "", Status = "Academic / personal project", Accent = "#ff6ad5", Featured = false },
+        new { Name = "Google Stock Price Prediction (RNN)", Category = "AI & Data Science", Description = "Recurrent Neural Network trained on historical market data to forecast Google stock prices.", Tags = new[] { "Python / RNN" }, Url = "", Status = "Academic / personal project", Accent = "#4caf50", Featured = false },
+        new { Name = "Dimensionality Reduction & Unsupervised Methods", Category = "AI & Data Science", Description = "Clustering and feature embeddings to visualize and group unlabeled samples.", Tags = new[] { "ML / Clustering" }, Url = "", Status = "Academic / personal project", Accent = "#9c27b0", Featured = false },
+        new { Name = "HCI Prototypes & Click-through Demos", Category = "Web Development", Description = "Interactive click-through demos for usability testing informed by HCI principles.", Tags = new[] { "UX / Prototyping" }, Url = "", Status = "Academic / personal project", Accent = "#7c9bff", Featured = false },
+        new { Name = "Ship Booking Management Website", Category = "Web Development", Description = "Reservation site with integrated search and booking for ship trips.", Tags = new[] { "Web" }, Url = "", Status = "Academic / personal project", Accent = "#00e5ff", Featured = false }
+    };
+    var categories = projects.Select(p => p.Category).Distinct().OrderBy(c => c).ToArray();
 }
 
-<div class="container mt-5 mb-5">
-  <h2 class="text-center fw-bold mb-4 text-warning">Projects</h2>
-
-  <div class="project-stack">
-
-    <!-- 1) 🌊 Scuba_Diving_Hawaii -->
-    <div class="project-tilt" data-accent="#00bcd4" data-title="Scuba_Diving_Hawaii">
-      <article class="project-card" tabindex="0" aria-label="Scuba_Diving_Hawaii project">
-        <div class="project-head">
-          <div class="project-logo emoji">🌊</div>
-          <h5 class="project-title">Scuba_Diving_Hawaii</h5>
+<div class="container mt-5 mb-5 pf-projects" data-pf-projects>
+    <header class="pf-intro">
+        <div>
+            <div class="pf-kicker">ENGINEERING &amp; INNOVATION</div>
+            <h2 class="section-title mb-2">Projects</h2>
+            <p>Software engineering, intelligent systems, and applied research.</p>
         </div>
-        <p class="project-desc">
-          Ruby on Rails 7 web app for scuba diving enthusiasts: location &amp; tour listings, photo sharing,
-          posts with comments/likes, and Devise-based authentication.
-        </p>
-        <div class="project-meta">
-          <span class="badge-soft">Ruby on Rails 7</span>
-          <span class="badge-soft">License: MIT</span>
+        <div class="pf-total"><strong>@projects.Length</strong><span>Projects</span></div>
+    </header>
+    <div class="pf-controls">
+        <div class="pf-filters" role="group" aria-label="Filter projects">
+            <button type="button" class="pf-filter is-active" data-category="all" aria-pressed="true">All projects</button>
+            @foreach (var category in categories)
+            {
+                <button type="button" class="pf-filter" data-category="@category" aria-pressed="false">@category</button>
+            }
         </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
+        <label class="pf-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="Search projects" aria-label="Search projects" /></label>
     </div>
-
-    <!-- 2) 🐢 turtle-mandala-art -->
-    <div class="project-tilt" data-accent="#f37626" data-title="turtle-mandala-art">
-      <article class="project-card" tabindex="0" aria-label="turtle-mandala-art project">
-        <div class="project-head">
-          <div class="project-logo emoji">🐢</div>
-          <h5 class="project-title">turtle-mandala-art</h5>
-        </div>
-        <p class="project-desc">
-          Python notebook that generates colorful turtle-inspired mandalas using overlapping circles and
-          rotational symmetry.
-        </p>
-        <div class="project-meta">
-          <span class="badge-soft">Python (Jupyter Notebook)</span>
-        </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 3) 🖥️ Python-based-Process-Scheduler-simulation -->
-    <div class="project-tilt" data-accent="#00d4ff" data-title="Python-based-Process-Scheduler-simulation">
-      <article class="project-card" tabindex="0" aria-label="Python-based-Process-Scheduler-simulation project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-cpu"></i></div>
-          <h5 class="project-title">Python-based-Process-Scheduler-simulation</h5>
-        </div>
-        <p class="project-desc">
-          Priority-based round-robin OS scheduler simulation: create, block, fork, terminate, and replace
-          programs via interactive commands.
-        </p>
-        <div class="project-meta">
-          <span class="badge-soft">Python</span>
-          <span class="badge-soft">License: MIT</span>
-        </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 4) 🏗️ Tower-of-hanoi -->
-    <div class="project-tilt" data-accent="#9b5cff" data-title="Tower-of-hanoi">
-      <article class="project-card" tabindex="0" aria-label="Tower-of-hanoi project">
-        <div class="project-head">
-          <div class="project-logo emoji">🏗️</div>
-          <h5 class="project-title">Tower-of-hanoi</h5>
-        </div>
-        <p class="project-desc">Classic recursive Tower of Hanoi implementation with step-by-step solution logic.</p>
-        <div class="project-meta">
-          <span class="badge-soft">Python</span>
-          <span class="badge-soft">License: MIT</span>
-        </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 5) 🧮 MemoryAllocationSimulator -->
-    <div class="project-tilt" data-accent="#00ffa6" data-title="MemoryAllocationSimulator">
-      <article class="project-card" tabindex="0" aria-label="MemoryAllocationSimulator project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-hdd-network"></i></div>
-          <h5 class="project-title">MemoryAllocationSimulator</h5>
-        </div>
-        <p class="project-desc">
-          Simulates First Fit, Next Fit, Best Fit, and Worst Fit strategies; compares efficiency and fragmentation.
-        </p>
-        <div class="project-meta">
-          <span class="badge-soft">Python</span>
-          <span class="badge-soft">License: MIT</span>
-        </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 6) ⚡ QuickSort-Analysis -->
-    <div class="project-tilt" data-accent="#ffd84d" data-title="QuickSort-Analysis">
-      <article class="project-card" tabindex="0" aria-label="QuickSort-Analysis project">
-        <div class="project-head">
-          <div class="project-logo emoji">⚡</div>
-          <h5 class="project-title">QuickSort-Analysis</h5>
-        </div>
-        <p class="project-desc">
-          QuickSort implementation with benchmarking and performance visualization (Matplotlib);
-          includes comparison against binary search.
-        </p>
-        <div class="project-meta">
-          <span class="badge-soft">Python</span>
-          <span class="badge-soft">License: MIT</span>
-        </div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 7) 🍎 calorie-tracker -->
-    <div class="project-tilt" data-accent="#57ff7b" data-title="calorie-tracker">
-      <article class="project-card" tabindex="0" aria-label="calorie-tracker project">
-        <div class="project-head">
-          <div class="project-logo emoji">🍎</div>
-          <h5 class="project-title">calorie-tracker</h5>
-        </div>
-        <p class="project-desc">Simple daily calorie tracker to log foods and compare intake against personal goals.</p>
-        <div class="project-meta"><span class="badge-soft">Python</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 8) 🌊 Flood Prediction (Kanawha River) -->
-    <div class="project-tilt" data-accent="#2fb1ff" data-title="Flood-Prediction-Intelligent-Flood-Forecasting-Model-Kanawha-River-WV-by-Machine-Learning">
-      <article class="project-card" tabindex="0" aria-label="Flood-Prediction project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-droplet-half"></i></div>
-          <h5 class="project-title">Flood-Prediction-Intelligent-Flood-Forecasting-Model-Kanawha-River-WV-by-Machine-Learning</h5>
-        </div>
-        <p class="project-desc">
-          Long-term flood forecasting for the Kanawha River (WV) using LSTM, BiLSTM, GRU, and ARIMA for multi-level predictions.
-        </p>
-        <div class="project-meta"><span class="badge-soft">Python (Jupyter Notebook)</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 9) 🦷 Dental_Records -->
-    <div class="project-tilt" data-accent="#a2ffe3" data-title="Dental_Records">
-      <article class="project-card" tabindex="0" aria-label="Dental_Records project">
-        <div class="project-head">
-          <div class="project-logo emoji">🦷</div>
-          <h5 class="project-title">Dental_Records</h5>
-        </div>
-        <p class="project-desc">Project related to dental record management or analysis. Details not publicly available.</p>
-        <div class="project-meta"><span class="badge-soft">Private / Internal</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 10) 🏠 House Price Predictive Model -->
-    <div class="project-tilt" data-accent="#ffb74d" data-title="House Price Predictive Model">
-      <article class="project-card" tabindex="0" aria-label="House Price Predictive Model project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-house-door"></i></div>
-          <h5 class="project-title">House Price Predictive Model</h5>
-        </div>
-        <p class="project-desc">Built linear &amp; logistic regression models to predict house prices from real-estate features.</p>
-        <div class="project-meta"><span class="badge-soft">Python / Regression</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 11) 🧭 Expression Regression Model -->
-    <div class="project-tilt" data-accent="#ff6ad5" data-title="Expression Regression Model">
-      <article class="project-card" tabindex="0" aria-label="Expression Regression Model project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-diagram-3"></i></div>
-          <h5 class="project-title">Expression Regression Model</h5>
-        </div>
-        <p class="project-desc">Used classification and dimensionality reduction to evaluate expression regression performance.</p>
-        <div class="project-meta"><span class="badge-soft">ML / Classification &amp; DR</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 12) 📈 Google Stock Price Prediction — RNN -->
-    <div class="project-tilt" data-accent="#4caf50" data-title="Google Stock Price Prediction — RNN">
-      <article class="project-card" tabindex="0" aria-label="Google Stock Price Prediction — RNN project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-graph-up-arrow"></i></div>
-          <h5 class="project-title">Google Stock Price Prediction — RNN</h5>
-        </div>
-        <p class="project-desc">Recurrent Neural Network trained on historical market data to forecast Google stock prices.</p>
-        <div class="project-meta"><span class="badge-soft">Python / RNN</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 13) 🧩 Dimensionality Reduction & Unsupervised Methods -->
-    <div class="project-tilt" data-accent="#9c27b0" data-title="Dimensionality Reduction & Unsupervised Methods">
-      <article class="project-card" tabindex="0" aria-label="Dimensionality Reduction & Unsupervised Methods project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-layers"></i></div>
-          <h5 class="project-title">Dimensionality Reduction &amp; Unsupervised Methods</h5>
-        </div>
-        <p class="project-desc">Clustering and feature embeddings to visualize and group unlabeled samples.</p>
-        <div class="project-meta"><span class="badge-soft">ML / Clustering</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 14) 🧪 Prototypes & Click-through Demos — HCI -->
-    <div class="project-tilt" data-accent="#7c9bff" data-title="Prototypes & Click-through Demos — HCI">
-      <article class="project-card" tabindex="0" aria-label="Prototypes & Click-through Demos — HCI project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-box"></i></div>
-          <h5 class="project-title">Prototypes &amp; Click-through Demos — HCI</h5>
-        </div>
-        <p class="project-desc">Interactive click-through demos for usability testing informed by HCI principles.</p>
-        <div class="project-meta"><span class="badge-soft">UX / Prototyping</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-    <!-- 15) 🚢 Ship Booking Management Website -->
-    <div class="project-tilt" data-accent="#00e5ff" data-title="Ship Booking Management Website">
-      <article class="project-card" tabindex="0" aria-label="Ship Booking Management Website project">
-        <div class="project-head">
-          <div class="project-logo icon"><i class="bi bi-ship"></i></div>
-          <h5 class="project-title">Ship Booking Management Website</h5>
-        </div>
-        <p class="project-desc">Reservation site with integrated search and booking for ship trips.</p>
-        <div class="project-meta"><span class="badge-soft">Web</span></div>
-        <div class="project-glare"></div>
-      </article>
-      <div class="project-reflection"></div>
-    </div>
-
-  </div>
-</div>
-
-<style media="not all">
-  .project-stack {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-    min-width: 0;
-  }
-
-  .project-tilt {
-    position: relative;
-    --accent: #65d1ff; /* overridden per card */
-    --glass: rgba(255,255,255,0.06);
-    --glass-strong: rgba(255,255,255,0.075);
-    --hairline: rgba(255,255,255,0.08);
-    --hairline-strong: rgba(255,255,255,0.16);
-    width: 100%;
-    min-width: 0;
-  }
-
-  .project-card {
-    position: relative;
-    background: var(--glass);
-    backdrop-filter: saturate(140%) blur(14px);
-    -webkit-backdrop-filter: saturate(140%) blur(14px);
-    border: 1px solid var(--hairline);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
-    transform-style: preserve-3d;
-    transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
-    will-change: transform;
-    outline: none;
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-  }
-  .project-card:hover,
-  .project-card:focus-visible {
-    background: var(--glass-strong);
-    border-color: var(--hairline-strong);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-  }
-
-  .project-head {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
-  }
-  .project-logo {
-    width: 42px; height: 42px; display: grid; place-items: center;
-    border-radius: 12px;
-    background: radial-gradient(60% 60% at 30% 30%, rgba(255,255,255,.2), rgba(255,255,255,.05) 60%, transparent 100%),
-                linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
-    border: 1px solid rgba(255,255,255,0.12);
-    transform: translateZ(30px);
-  }
-  .project-logo.icon i { font-size: 1.25rem; color: #eaeaea; }
-  .project-logo.emoji { font-size: 1.3rem; }
-
-  .project-title { min-width:0; margin: 0; font-weight: 700; color: #eaeaea; letter-spacing: .2px; transform: translateZ(25px); overflow-wrap:anywhere; }
-  .project-desc  { margin: 8px 0 10px; color: rgba(255,255,255,0.78); transform: translateZ(15px); }
-  .project-meta  { display: flex; flex-wrap: wrap; gap: 8px; transform: translateZ(10px); }
-
-  .badge-soft {
-    display: inline-block; padding: 6px 10px; border-radius: 999px;
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.92);
-    font-size: .85rem; line-height: 1; user-select: none;
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  }
-
-  /* Cursor-follow glare */
-  .project-glare {
-    pointer-events: none; position: absolute; inset: -1px; border-radius: inherit;
-    background: radial-gradient(600px 200px at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 50%);
-    opacity: 0; transition: opacity .2s ease; mix-blend-mode: screen; transform: translateZ(50px);
-  }
-  .project-card:hover .project-glare,
-  .project-card:focus-visible .project-glare { opacity: 1; }
-
-  /* Colored reflection (simple, Safari-friendly) */
-  .project-reflection {
-    pointer-events: none; position: relative; height: 16px; margin-top: 8px; filter: blur(8px);
-    background: radial-gradient(50% 100% at 50% 0%, var(--accent), transparent 70%);
-    opacity: .6;
-  }
-
-  /* OPTIONAL mobile polish */
-  @@media (max-width: 420px){
-    .project-card{ padding:14px 14px; }
-    .project-title{ font-size: clamp(1rem, 3.2vw + .7rem, 1.2rem); }
-    .project-desc{  font-size: clamp(.92rem, 2.4vw + .6rem, 1rem); }
-    .badge-soft{    font-size: .8rem; padding: 5px 9px; }
-  }
-  @@media (max-width: 480px){
-    .project-card{
-      backdrop-filter: saturate(130%) blur(10px);
-      -webkit-backdrop-filter: saturate(130%) blur(10px);
-      transform: none !important;
-      will-change: auto;
+    <div class="pf-results" aria-live="polite" hidden></div>
+    @foreach (var group in new[] { true, false })
+    {
+        <section class="pf-group" data-pf-group>
+            <h3 class="pf-heading">@(group ? "Featured Projects" : "Additional Projects")</h3>
+            <div class="pf-grid">
+                @foreach (var project in projects.Where(p => p.Featured == group))
+                {
+                    <article class="pf-card @(project.Featured ? "pf-featured" : "")" data-pf-card data-category="@project.Category" style="--pf-accent:@project.Accent">
+                        <div class="pf-card-top">
+                            <div class="pf-symbol" aria-hidden="true"><i class="bi @(project.Category == "AI & Data Science" ? "bi-cpu" : project.Category == "Web Development" ? "bi-window" : project.Category == "Systems & Algorithms" ? "bi-diagram-3" : "bi-tools")"></i></div>
+                            <span class="pf-status">@project.Status</span>
+                        </div>
+                        <div class="pf-kicker">@project.Category</div>
+                        <h4>@project.Name</h4>
+                        <p>@project.Description</p>
+                        <div class="pf-tags">
+                            @foreach (var tag in project.Tags) { <span>@tag</span> }
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(project.Url))
+                        {
+                            <div class="pf-footer"><a href="@project.Url" target="_blank" rel="noopener noreferrer">@(project.Name == "Personal Portfolio" ? "Visit website" : "View repository") <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
     }
-    .project-head{ align-items:flex-start; }
-    .project-logo{ flex:0 0 42px; }
-  }
-
-  /* Motion/Touch safety */
-  @@media (prefers-reduced-motion: reduce) {
-    .project-card { transition: none !important; }
-    .project-glare { display: none !important; }
-  }
-
-  @@media (min-width: 768px) { .project-card { padding: 22px 24px; } }
+    <div class="pf-end"><a href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> Explore my GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+</div>
+<style>
+    .pf-projects { --pf-line: rgba(125,133,158,.27); }
+    .pf-projects [hidden] { display:none !important; }
+    .pf-projects .pf-intro { display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--pf-line); padding-bottom:20px; margin-bottom:20px; }
+    .pf-projects .pf-intro p { margin:0; opacity:.8; }
+    .pf-projects .pf-kicker { font-size:.7rem; letter-spacing:.1em; font-weight:750; text-transform:uppercase; opacity:.8; margin-bottom:8px; }
+    .pf-projects .pf-total { display:flex; flex-direction:column; align-items:center; padding:12px 24px; border:1px solid var(--pf-line); border-radius:16px; background:linear-gradient(145deg,rgba(117,103,232,.16),transparent); }
+    .pf-projects .pf-total strong { font-size:2rem; line-height:1.1; }
+    .pf-projects .pf-total span { font-size:.8rem; }
+    .pf-projects .pf-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+    .pf-projects .pf-filters { display:flex; flex-wrap:wrap; gap:7px; }
+    .pf-projects .pf-filter { border:1px solid var(--pf-line); background:transparent; color:inherit; border-radius:999px; padding:7px 13px; font-size:.8rem; font-weight:650; cursor:pointer; }
+    .pf-projects .pf-filter.is-active { background:#6355cc; color:#fff; border-color:#6355cc; }
+    .pf-projects .pf-search { display:flex; gap:9px; align-items:center; border:1px solid var(--pf-line); border-radius:12px; padding:8px 12px; }
+    .pf-projects .pf-search input { background:transparent; border:0; color:inherit; min-width:0; width:160px; font:inherit; font-size:.85rem; }
+    .pf-projects .pf-search input::placeholder { color:inherit; opacity:.65; }
+    .pf-projects .pf-heading { font-size:1.15rem; font-weight:750; color:inherit; margin:0 0 14px; }
+    .pf-projects .pf-group { margin-bottom:25px; }
+    .pf-projects .pf-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .pf-projects .pf-card { min-width:0; position:relative; display:flex; flex-direction:column; padding:20px; border:1px solid var(--pf-line); border-radius:17px; border-top:3px solid var(--pf-accent); background:linear-gradient(145deg,rgba(255,255,255,.065),transparent); box-shadow:0 7px 20px rgba(25,35,65,.07); transition:transform .18s ease,box-shadow .18s ease; }
+    .pf-projects .pf-featured { padding:24px; background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--pf-accent) 15%,transparent),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.09),transparent); }
+    .pf-projects .pf-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
+    .pf-projects .pf-symbol { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; font-size:1.25rem; background:color-mix(in srgb,var(--pf-accent) 15%,transparent); border:1px solid var(--pf-line); }
+    .pf-projects .pf-status { border:1px solid var(--pf-line); border-radius:999px; padding:4px 9px; font-size:.7rem; font-weight:650; }
+    .pf-projects .pf-card h4 { font-size:1.1rem; font-weight:750; color:inherit; margin:0 0 9px; overflow-wrap:anywhere; }
+    .pf-projects .pf-featured h4 { font-size:1.35rem; }
+    .pf-projects .pf-card p { font-size:.9rem; line-height:1.65; margin:0 0 16px; opacity:.86; }
+    .pf-projects .pf-tags { margin-top:auto; display:flex; gap:6px; flex-wrap:wrap; }
+    .pf-projects .pf-tags span { padding:5px 8px; border:1px solid var(--pf-line); border-radius:7px; font-size:.72rem; }
+    .pf-projects .pf-footer { border-top:1px solid var(--pf-line); padding-top:12px; margin-top:15px; }
+    .pf-projects .pf-footer a,.pf-projects .pf-end a { color:inherit; font-weight:650; font-size:.85rem; text-decoration:underline; text-underline-offset:4px; }
+    .pf-projects .pf-end { text-align:center; margin-top:24px; }
+    .pf-projects .pf-end a { display:inline-flex; align-items:center; gap:9px; padding:10px 18px; border:1px solid var(--pf-line); border-radius:12px; }
+    .pf-projects .pf-results { margin:0 0 14px; font-size:.85rem; opacity:.8; }
+    .pf-projects :focus-visible { outline:2px solid #8173d8; outline-offset:3px; }
+    @@media (hover:hover) and (prefers-reduced-motion:no-preference) { .pf-projects .pf-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(25,35,65,.13); } }
+    @@media (max-width:767px) { .pf-projects .pf-grid { grid-template-columns:1fr; } .pf-projects .pf-card { padding:17px; } .pf-projects .pf-total { padding:9px 14px; } .pf-projects .pf-search { width:100%; } .pf-projects .pf-search input { width:100%; } }
 </style>
-
 <script>
-  (function () {
-    const isTouch = matchMedia('(pointer: coarse)').matches;
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    document.querySelectorAll('.project-tilt').forEach(wrapper => {
-      const card  = wrapper.querySelector('.project-card');
-      const glare = card.querySelector('.project-glare');
-      const accent = wrapper.getAttribute('data-accent') || '#65d1ff';
-
-      // Feed accent into CSS var for the reflection
-      wrapper.style.setProperty('--accent', accent);
-
-      // Skip 3D on touch devices / reduced motion
-      if (isTouch || reduceMotion) return;
-
-      const MAX_TILT = 10;  // degrees
-      const ENTER_SCALE = 1.03;
-      let raf = null;
-
-      function update(e) {
-        const r = card.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top  + r.height / 2;
-        const x = (e.clientX - cx) / (r.width  / 2);
-        const y = (e.clientY - cy) / (r.height / 2);
-        const rotY = x * MAX_TILT;
-        const rotX = -y * MAX_TILT;
-
-        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${ENTER_SCALE})`;
-
-        if (glare) {
-          const mx = ((e.clientX - r.left) / r.width)  * 100;
-          const my = ((e.clientY - r.top)  / r.height) * 100;
-          glare.style.setProperty('--mx', mx + '%');
-          glare.style.setProperty('--my', my + '%');
-        }
-        raf = null;
-      }
-
-      function onMove(e){ if (!raf) raf = requestAnimationFrame(() => update(e)); }
-      function onLeave(){ card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)'; }
-
-      card.addEventListener('mousemove', onMove);
-      card.addEventListener('mouseenter', () => {
-        card.style.transition = 'transform .15s ease';
-        setTimeout(() => (card.style.transition = ''), 160);
-      });
-      card.addEventListener('mouseleave', onLeave);
-    });
-  })();
+(function () {
+    function init() {
+        document.querySelectorAll('[data-pf-projects]').forEach(root => {
+            if (root.dataset.pfReady) return;
+            root.dataset.pfReady = 'true';
+            const filters = Array.from(root.querySelectorAll('.pf-filter'));
+            const cards = Array.from(root.querySelectorAll('[data-pf-card]'));
+            const search = root.querySelector('input[type="search"]');
+            const results = root.querySelector('.pf-results');
+            let category = 'all';
+            function apply() {
+                const query = search.value.trim().toLowerCase();
+                let count = 0;
+                cards.forEach(card => {
+                    const match = (category === 'all' || card.dataset.category === category) && card.textContent.toLowerCase().includes(query);
+                    card.hidden = !match;
+                    if (match) count++;
+                });
+                root.querySelectorAll('[data-pf-group]').forEach(group => { group.hidden = !group.querySelector('[data-pf-card]:not([hidden])'); });
+                filters.forEach(button => {
+                    const active = button.dataset.category === category;
+                    button.classList.toggle('is-active', active);
+                    button.setAttribute('aria-pressed', String(active));
+                });
+                results.hidden = category === 'all' && !query;
+                results.textContent = count ? `${count} matching project${count === 1 ? '' : 's'}` : 'No projects match your search.';
+            }
+            filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.category; apply(); }));
+            search.addEventListener('input', apply);
+            apply();
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
