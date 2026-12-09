@@ -1,3 +1,4 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,7 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Site CSS -->
-    <link href="~/css/site.css?v=29" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
 
     <!-- JSON-LD (Razor @@ escapes) -->
@@ -90,16 +91,21 @@
     <div id="particles-js"></div>
 
     <!-- Navbar -->
-    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top glass-navbar">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top glass-navbar">
         <div class="container-fluid">
             <!-- ✅ Brand participates in smooth scroll + active highlight -->
             <a class="navbar-brand fw-bold text-warning" href="/#home" data-nav="home" aria-label="Md Julfiker Ali Jewel — Home">
                 <span class="brand-mark">MJ</span><span class="brand-name">Julfiker Ali Jewel</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            <button class="navbar-toggler" style="color: var(--ink, #101827) !important; border: 1px solid currentColor; min-width: 44px; min-height: 44px;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
                     aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+                     style="display: inline-block; vertical-align: middle;">
+                    <path d="M3 6h18 M3 12h18 M3 18h18" />
+                </svg>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
@@ -212,4 +218,3 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
-
