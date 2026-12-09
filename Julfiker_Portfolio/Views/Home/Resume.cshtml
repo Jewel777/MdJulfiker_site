@@ -1,97 +1,63 @@
 @{
-    ViewData["Title"] = "Resume";
     var pdfPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
 }
-
-<div class="resume-center" id="resumeDocumentCenter">
-    <header class="resume-heading">
-        <span class="resume-eyebrow">PROFESSIONAL PROFILE</span>
-        <h2>Résumé</h2>
-        <p>Explore my professional experience, academic qualifications and research contributions.</p>
+<div class="cv-hub">
+    <header class="cv-heading">
+        <span class="cv-kicker">CAREER &amp; ACADEMIC PROFILE</span>
+        <h2 class="section-title">Résumé</h2>
+        <p>A comprehensive record of my professional experience, education, technical expertise and scholarly contributions.</p>
     </header>
-
-    <article class="resume-document" aria-label="Professional résumé">
-        <div class="resume-document-icon" aria-hidden="true">
-            <i class="bi bi-file-earmark-pdf"></i>
+    <div class="cv-layout">
+        <article class="cv-document">
+            <div class="cv-document-top"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>RÉSUMÉ / PDF</span></div>
+            <div class="cv-identity">
+                <h3>Md Julfiker Ali Jewel</h3>
+                <p>Software Programmer Analyst<br />AI &amp; Cybersecurity Researcher</p>
+            </div>
+            <dl class="cv-facts">
+                <div><dt>Current work</dt><dd>WV DHHR · Enterprise software engineering</dd></div>
+                <div><dt>Education</dt><dd>M.S. in Computer Science · WVSU</dd></div>
+                <div><dt>Research</dt><dd>Explainable AI, intrusion detection &amp; IoT security</dd></div>
+            </dl>
+            <div class="cv-actions">
+                <a class="btn btn-warning cv-primary" href="@pdfPath" download><i class="bi bi-download" aria-hidden="true"></i> Download PDF</a>
+                <a class="btn cv-outline" href="@pdfPath" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in new tab</a>
+            </div>
+        </article>
+        <div class="cv-preview-card">
+            <div class="cv-preview-bar"><span><i class="bi bi-file-text" aria-hidden="true"></i> Document preview</span><a href="@pdfPath" target="_blank" rel="noopener noreferrer" aria-label="Open full résumé"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></a></div>
+            <iframe class="cv-frame" src="@($"{pdfPath}#page=1&view=FitH&toolbar=0&navpanes=0")" title="Actual résumé PDF preview" loading="lazy"></iframe>
+            <div class="cv-preview-footer">Preview unavailable? <a href="@pdfPath" target="_blank" rel="noopener noreferrer">View the full document</a>.</div>
         </div>
-        <div class="resume-document-info">
-            <span class="resume-eyebrow">CURRICULUM VITAE</span>
-            <h3>Md Julfiker Ali Jewel</h3>
-            <p>Software Engineer &amp; AI and Cybersecurity Researcher</p>
-            <span class="resume-format"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> PDF document</span>
-        </div>
-        <a class="resume-download" href="@pdfPath" download>
-            <i class="bi bi-download" aria-hidden="true"></i> Download PDF
-        </a>
-        <div class="resume-document-actions">
-            <button id="previewBtn" class="resume-secondary" type="button" aria-expanded="false" aria-controls="pdfShell">
-                <i class="bi bi-eye" aria-hidden="true"></i> <span>Preview résumé</span>
-            </button>
-            <a class="resume-secondary" href="@pdfPath" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in new tab
-            </a>
-        </div>
-    </article>
-
-    <section id="pdfShell" class="resume-viewer" aria-label="Résumé preview" hidden>
-        <div class="resume-viewer-bar">
-            <strong>Document preview</strong>
-            <button id="closeResumePreview" type="button" class="resume-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Close</button>
-        </div>
-        <p class="resume-viewer-help">If your browser does not display the PDF, <a href="@pdfPath" target="_blank" rel="noopener noreferrer">open it in a new tab</a> or download it.</p>
-        <iframe id="resumeFrame" title="Résumé PDF preview" data-src="@($"{pdfPath}#view=FitH")" referrerpolicy="no-referrer"></iframe>
-    </section>
+    </div>
 </div>
-
 <style>
-    .resume-center { max-width: 1040px; margin: 0 auto; padding: clamp(20px,4vw,52px) 12px; color: inherit; }
-    .resume-center [hidden] { display: none !important; }
-    .resume-center .resume-heading { margin-bottom: 28px; }
-    .resume-center .resume-eyebrow { font-size: .7rem; font-weight: 750; letter-spacing: .13em; opacity: .78; }
-    .resume-center .resume-heading h2 { font-size: clamp(2rem,4vw,3rem); font-weight: 800; letter-spacing: -.045em; margin: 8px 0; color: inherit; }
-    .resume-center p { color: inherit; opacity: .8; line-height: 1.65; margin: 0; }
-    .resume-center .resume-document { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 22px; padding: clamp(20px,3vw,32px); border: 1px solid rgba(128,128,150,.25); border-radius: 20px; background: linear-gradient(135deg,rgba(129,115,216,.09),rgba(128,128,150,.025)); }
-    .resume-center .resume-document-icon { width: 72px; height: 88px; display: grid; place-items: center; font-size: 2rem; border-radius: 12px; background: rgba(129,115,216,.13); border: 1px solid rgba(129,115,216,.28); }
-    .resume-center .resume-document-info h3 { font-size: clamp(1.25rem,2.5vw,1.65rem); font-weight: 750; margin: 5px 0; color: inherit; overflow-wrap: anywhere; }
-    .resume-center .resume-format { display: inline-flex; gap: 6px; align-items: center; font-size: .8rem; opacity: .75; margin-top: 12px; }
-    .resume-center .resume-download, .resume-center .resume-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 650; text-decoration: none; cursor: pointer; }
-    .resume-center .resume-download { background: #ffc107; color: #171717; border: 1px solid #ffc107; }
-    .resume-center .resume-download:hover { background: #ffcf40; color: #171717; }
-    .resume-center .resume-secondary { background: transparent; color: inherit; border: 1px solid rgba(128,128,150,.4); }
-    .resume-center .resume-secondary:hover { background: rgba(128,128,150,.12); color: inherit; }
-    .resume-center a:focus-visible, .resume-center button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .resume-center .resume-document-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(128,128,150,.22); }
-    .resume-center .resume-viewer { margin-top: 24px; border: 1px solid rgba(128,128,150,.3); border-radius: 16px; overflow: hidden; }
-    .resume-center .resume-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
-    .resume-center .resume-viewer-help { padding: 0 18px 14px; font-size: .85rem; }
-    .resume-center .resume-viewer-help a { color: inherit; text-decoration: underline; }
-    .resume-center iframe { display: block; width: 100%; height: clamp(420px,75vh,1000px); border: 0; background: #eceef1; }
-    @@media (max-width: 767px) {
-        .resume-center .resume-document { grid-template-columns: auto minmax(0,1fr); gap: 16px; }
-        .resume-center .resume-document-icon { width: 52px; height: 68px; font-size: 1.5rem; }
-        .resume-center .resume-download { grid-column: 1 / -1; }
-        .resume-center .resume-document-actions > * { flex: 1 1 180px; }
-    }
+.cv-hub { color:inherit; }
+.cv-hub .cv-heading { margin-bottom:1.5rem; }
+.cv-hub .cv-kicker { font-size:.72rem; font-weight:750; letter-spacing:.14em; }
+.cv-hub .cv-heading p { max-width:68ch; line-height:1.65; opacity:.85; margin-bottom:0; }
+.cv-hub .cv-layout { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); gap:1.5rem; align-items:stretch; }
+.cv-hub .cv-document,.cv-hub .cv-preview-card { border:1px solid rgba(128,128,150,.28); border-radius:18px; background:rgba(128,128,150,.055); min-width:0; }
+.cv-hub .cv-document { padding:clamp(1.2rem,3vw,2rem); display:flex; flex-direction:column; }
+.cv-hub .cv-document-top { display:flex; align-items:center; gap:.85rem; font-size:.76rem; font-weight:750; letter-spacing:.12em; }
+.cv-hub .cv-document-top i { font-size:2rem; color:#8173d8; }
+.cv-hub .cv-identity { margin:1.3rem 0; }
+.cv-hub .cv-identity h3 { font-size:clamp(1.35rem,2.5vw,2rem); font-weight:800; margin:0 0 .5rem; color:inherit; }
+.cv-hub .cv-identity p { line-height:1.55; margin:0; opacity:.85; }
+.cv-hub .cv-facts { border-top:1px solid rgba(128,128,150,.25); margin:0 0 1.5rem; }
+.cv-hub .cv-facts div { padding:.85rem 0; border-bottom:1px solid rgba(128,128,150,.22); }
+.cv-hub .cv-facts dt { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; opacity:.75; }
+.cv-hub .cv-facts dd { margin:.25rem 0 0; line-height:1.5; font-weight:550; }
+.cv-hub .cv-actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:.65rem; }
+.cv-hub .cv-actions .btn { padding:.8rem 1rem; font-weight:700; border-radius:9px; }
+.cv-hub .cv-actions i { margin-right:.35rem; }
+.cv-hub .cv-outline { color:inherit; border:1px solid rgba(128,128,150,.6); }
+.cv-hub .cv-outline:hover { background:rgba(128,128,150,.15); color:inherit; }
+.cv-hub .cv-preview-card { display:flex; flex-direction:column; overflow:hidden; }
+.cv-hub .cv-preview-bar { display:flex; justify-content:space-between; align-items:center; padding:.9rem 1rem; font-size:.85rem; font-weight:700; }
+.cv-hub .cv-preview-bar a,.cv-hub .cv-preview-footer a { color:inherit; }
+.cv-hub .cv-frame { display:block; width:100%; flex:1; min-height:440px; border:0; background:#e3e5e9; }
+.cv-hub .cv-preview-footer { padding:.7rem 1rem; font-size:.78rem; opacity:.85; }
+@@media(max-width:991px) { .cv-hub .cv-layout { grid-template-columns:1fr; } .cv-hub .cv-frame { min-height:480px; } }
+@@media(max-width:575px) { .cv-hub .cv-frame { min-height:340px; } .cv-hub .cv-actions .btn { width:100%; } }
 </style>
-
-<script>
-(function () {
-    const root = document.getElementById('resumeDocumentCenter');
-    if (!root || root.dataset.initialized) return;
-    root.dataset.initialized = 'true';
-    const preview = root.querySelector('#previewBtn');
-    const close = root.querySelector('#closeResumePreview');
-    const shell = root.querySelector('#pdfShell');
-    const frame = root.querySelector('#resumeFrame');
-    function setPreview(open) {
-        shell.hidden = !open;
-        preview.setAttribute('aria-expanded', String(open));
-        preview.querySelector('span').textContent = open ? 'Hide preview' : 'Preview résumé';
-        if (open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
-        if (open) shell.scrollIntoView({ block: 'nearest' });
-        else preview.focus();
-    }
-    preview.addEventListener('click', () => setPreview(shell.hidden));
-    close.addEventListener('click', () => setPreview(false));
-})();
-</script>
