@@ -1,7 +1,6 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
     ViewData["Title"] = "Home";
-    var pdfPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
 }
 
 <!-- ===================== HOME ===================== -->
@@ -121,49 +120,14 @@
     </div>
 </section>
 
-<!-- ===================== RESUME (Summary + Modal Preview) ===================== -->
+<!-- ===================== RESUME ===================== -->
 <section id="resume" class="page-section">
     <div class="container py-5">
         <div class="glass p-4 rounded-4">
-            <h2 class="section-title">Resume</h2>
-
-            <p class="mb-4">Download or preview my résumé for a consolidated overview of my professional experience, academic background, research and technical skills.</p>
-
-            <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-warning" href="@pdfPath" target="_blank" rel="noopener">Open in new tab</a>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#resumePreview">Preview here</button>
-                <a class="btn btn-outline-secondary" href="@pdfPath" download>Download PDF</a>
-            </div>
+            @await Html.PartialAsync("~/Views/Home/Resume.cshtml")
         </div>
     </div>
 </section>
-
-<!-- ===== Resume Preview Modal ===== -->
-<div class="modal fade" id="resumePreview" tabindex="-1" aria-labelledby="resumePreviewLabel" aria-hidden="true"
-     data-bs-backdrop="true" data-bs-keyboard="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-md-down">
-        <div class="modal-content resume-modal-content border-0">
-            <div class="modal-header resume-modal-header border-0">
-                <h5 class="modal-title" id="resumePreviewLabel">Resume Preview</h5>
-                <button id="resumePreviewClose" type="button" class="resume-close" data-bs-dismiss="modal" aria-label="Close resume preview">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body resume-modal-body p-0">
-                <iframe class="resume-iframe"
-                        src="about:blank"
-                        data-src="@($"{pdfPath}#view=FitH&toolbar=1&navpanes=0")"
-                        title="Resume PDF."
-                        loading="lazy"
-                        referrerpolicy="no-referrer"></iframe>
-            </div>
-            <div class="modal-footer resume-modal-footer border-0">
-                <a class="btn btn-warning" href="@pdfPath" target="_blank" rel="noopener">Open in new tab</a>
-                <button id="resumePreviewCloseFooter" type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close preview</button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- ===================== CONTACT ===================== -->
 <section id="contact" class="page-section">
