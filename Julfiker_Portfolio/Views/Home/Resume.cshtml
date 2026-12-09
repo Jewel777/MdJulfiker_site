@@ -3,218 +3,95 @@
     var pdfPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="text-center fw-bold mb-4 text-warning border-bottom pb-2">Resume</h2>
+<div class="resume-center" id="resumeDocumentCenter">
+    <header class="resume-heading">
+        <span class="resume-eyebrow">PROFESSIONAL PROFILE</span>
+        <h2>Résumé</h2>
+        <p>Explore my professional experience, academic qualifications and research contributions.</p>
+    </header>
 
-    <!-- ===================== CV SUMMARY ===================== -->
-    <section aria-label="CV Summary" class="mb-4">
-        <div class="row g-3">
-            <!-- Education -->
-            <div class="col-12 col-lg-4">
-                <div class="summary-card h-100">
-                    <div class="d-flex align-items-center mb-2">
-                        <i class="bi bi-mortarboard-fill me-2 fs-4 text-warning"></i>
-                        <h5 class="mb-0 text-light">Education</h5>
-                    </div>
-                    <ul class="mb-0 text-light-75">
-                        <li><strong>MS, Computer Science</strong> — West Virginia State University, Dec 2024</li>
-                        <li><strong>BS, CSE</strong> — Daffodil International University</li>
-                        <li>Academic Exchange — SIAS International University (China)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Experience -->
-            <div class="col-12 col-lg-4">
-                <div class="summary-card h-100">
-                    <div class="d-flex align-items-center mb-2">
-                        <i class="bi bi-briefcase-fill me-2 fs-4 text-warning"></i>
-                        <h5 class="mb-0 text-light">Experience</h5>
-                    </div>
-                    <ul class="mb-0 text-light-75">
-                        <li><strong>Software Programmer</strong> — WV DHHR (May 2024–Present)</li>
-                        <li><strong>Graduate Assistant (RA &amp; TA)</strong> — WVSU (Jan 2023–Dec 2024)</li>
-                        <li><strong>IT Analyst Intern</strong> — WV Dept. of Transportation (May–Aug 2023)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Skills -->
-            <div class="col-12 col-lg-4">
-                <div class="summary-card h-100">
-                    <div class="d-flex align-items-center mb-2">
-                        <i class="bi bi-cpu-fill me-2 fs-4 text-warning"></i>
-                        <h5 class="mb-0 text-light">Skills</h5>
-                    </div>
-                    <div class="text-light-75">
-                        <div class="mb-1"><strong>.NET &amp; DB:</strong> C#, ASP.NET Core, EF, SQL Server</div>
-                        <div class="mb-1"><strong>Python/ML:</strong> TensorFlow, PyTorch, Optuna, SHAP</div>
-                        <div class="mb-0"><strong>Security:</strong> IDS/IPS, Zero Trust, OAuth/OIDC, OWASP</div>
-                    </div>
-                </div>
-            </div>
+    <article class="resume-document" aria-label="Professional résumé">
+        <div class="resume-document-icon" aria-hidden="true">
+            <i class="bi bi-file-earmark-pdf"></i>
         </div>
-
-        <!-- Quick tags -->
-        <div class="mt-3 d-flex flex-wrap gap-2">
-            <span class="tag">C#/.NET</span>
-            <span class="tag">SQL Server</span>
-            <span class="tag">Python</span>
-            <span class="tag">ML/DL</span>
-            <span class="tag">Cybersecurity</span>
-            <span class="tag">Cloud-ready</span>
+        <div class="resume-document-info">
+            <span class="resume-eyebrow">CURRICULUM VITAE</span>
+            <h3>Md Julfiker Ali Jewel</h3>
+            <p>Software Engineer &amp; AI and Cybersecurity Researcher</p>
+            <span class="resume-format"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> PDF document</span>
         </div>
+        <a class="resume-download" href="@pdfPath" download>
+            <i class="bi bi-download" aria-hidden="true"></i> Download PDF
+        </a>
+        <div class="resume-document-actions">
+            <button id="previewBtn" class="resume-secondary" type="button" aria-expanded="false" aria-controls="pdfShell">
+                <i class="bi bi-eye" aria-hidden="true"></i> <span>Preview résumé</span>
+            </button>
+            <a class="resume-secondary" href="@pdfPath" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in new tab
+            </a>
+        </div>
+    </article>
+
+    <section id="pdfShell" class="resume-viewer" aria-label="Résumé preview" hidden>
+        <div class="resume-viewer-bar">
+            <strong>Document preview</strong>
+            <button id="closeResumePreview" type="button" class="resume-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Close</button>
+        </div>
+        <p class="resume-viewer-help">If your browser does not display the PDF, <a href="@pdfPath" target="_blank" rel="noopener noreferrer">open it in a new tab</a> or download it.</p>
+        <iframe id="resumeFrame" title="Résumé PDF preview" data-src="@($"{pdfPath}#view=FitH")" referrerpolicy="no-referrer"></iframe>
     </section>
-
-    <!-- ===================== CONTROLS ===================== -->
-    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
-        <a class="btn btn-warning fw-semibold rounded-pill"
-           href="@pdfPath" target="_blank" rel="noopener">
-            Open in new tab
-        </a>
-
-        <button id="previewBtn" type="button"
-                class="btn btn-outline-light fw-semibold rounded-pill">
-            Preview here
-        </button>
-
-        <a id="downloadBtn" class="btn btn-secondary fw-semibold rounded-pill disabled"
-           href="@pdfPath" download>
-            Download PDF
-        </a>
-    </div>
-
-    <!-- ===================== INLINE VIEWER ===================== -->
-    <div id="pdfShell" class="pdf-shell d-none">
-        <div class="pdf-loading" id="pdfLoading">
-            <div class="spinner-border" role="status" aria-label="Loading PDF..."></div>
-            <small class="text-muted ms-2">Loading preview…</small>
-        </div>
-
-        <iframe id="resumeFrame"
-                title="Resume PDF Preview"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-                sandbox="allow-same-origin allow-scripts"
-                class="pdf-frame"></iframe>
-
-        <div id="pdfFallback" class="alert alert-warning d-none mt-3" role="alert">
-            Couldn’t show the inline preview. You can still
-            <a class="alert-link" href="@pdfPath" target="_blank" rel="noopener">open the PDF in a new tab</a>
-            or use the Download button.
-        </div>
-    </div>
 </div>
 
-<style media="not all">
-/* ====== Summary Cards ====== */
-.summary-card{
-    background: rgba(34,40,49,.85);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 16px;
-    padding: 16px 18px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.28);
-    backdrop-filter: blur(6px);
-}
-.text-light-75{ color: rgba(255,255,255,.82); }
-.tag{
-    background: linear-gradient(45deg,#ffc107,#ff9800);
-    color:#111;
-    border-radius:999px;
-    padding:.25rem .75rem;
-    font-weight:700;
-    font-size:.85rem;
-    box-shadow:0 4px 10px rgba(255,152,0,.25);
-}
-
-/* ====== PDF Viewer ====== */
-.pdf-shell {
-    position: relative;
-    background: #0b0f14;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
-    overflow: hidden;
-    height: clamp(420px, 70vh, 900px);
-}
-.pdf-frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: #0b0f14;
-}
-.pdf-loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    pointer-events: none;
-    z-index: 2;
-}
-.d-none { display: none !important; }
+<style>
+    .resume-center { max-width: 1040px; margin: 0 auto; padding: clamp(20px,4vw,52px) 12px; color: inherit; }
+    .resume-center [hidden] { display: none !important; }
+    .resume-center .resume-heading { margin-bottom: 28px; }
+    .resume-center .resume-eyebrow { font-size: .7rem; font-weight: 750; letter-spacing: .13em; opacity: .78; }
+    .resume-center .resume-heading h2 { font-size: clamp(2rem,4vw,3rem); font-weight: 800; letter-spacing: -.045em; margin: 8px 0; color: inherit; }
+    .resume-center p { color: inherit; opacity: .8; line-height: 1.65; margin: 0; }
+    .resume-center .resume-document { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 22px; padding: clamp(20px,3vw,32px); border: 1px solid rgba(128,128,150,.25); border-radius: 20px; background: linear-gradient(135deg,rgba(129,115,216,.09),rgba(128,128,150,.025)); }
+    .resume-center .resume-document-icon { width: 72px; height: 88px; display: grid; place-items: center; font-size: 2rem; border-radius: 12px; background: rgba(129,115,216,.13); border: 1px solid rgba(129,115,216,.28); }
+    .resume-center .resume-document-info h3 { font-size: clamp(1.25rem,2.5vw,1.65rem); font-weight: 750; margin: 5px 0; color: inherit; overflow-wrap: anywhere; }
+    .resume-center .resume-format { display: inline-flex; gap: 6px; align-items: center; font-size: .8rem; opacity: .75; margin-top: 12px; }
+    .resume-center .resume-download, .resume-center .resume-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .resume-center .resume-download { background: #ffc107; color: #171717; border: 1px solid #ffc107; }
+    .resume-center .resume-download:hover { background: #ffcf40; color: #171717; }
+    .resume-center .resume-secondary { background: transparent; color: inherit; border: 1px solid rgba(128,128,150,.4); }
+    .resume-center .resume-secondary:hover { background: rgba(128,128,150,.12); color: inherit; }
+    .resume-center a:focus-visible, .resume-center button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .resume-center .resume-document-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(128,128,150,.22); }
+    .resume-center .resume-viewer { margin-top: 24px; border: 1px solid rgba(128,128,150,.3); border-radius: 16px; overflow: hidden; }
+    .resume-center .resume-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+    .resume-center .resume-viewer-help { padding: 0 18px 14px; font-size: .85rem; }
+    .resume-center .resume-viewer-help a { color: inherit; text-decoration: underline; }
+    .resume-center iframe { display: block; width: 100%; height: clamp(420px,75vh,1000px); border: 0; background: #eceef1; }
+    @@media (max-width: 767px) {
+        .resume-center .resume-document { grid-template-columns: auto minmax(0,1fr); gap: 16px; }
+        .resume-center .resume-document-icon { width: 52px; height: 68px; font-size: 1.5rem; }
+        .resume-center .resume-download { grid-column: 1 / -1; }
+        .resume-center .resume-document-actions > * { flex: 1 1 180px; }
+    }
 </style>
 
 <script>
 (function () {
-  const previewBtn  = document.getElementById('previewBtn');
-  const shell       = document.getElementById('pdfShell');
-  const frame       = document.getElementById('resumeFrame');
-  const loadingEl   = document.getElementById('pdfLoading');
-  const fallbackEl  = document.getElementById('pdfFallback');
-  const downloadBtn = document.getElementById('downloadBtn');
-
-  const PDF_URL = '@pdfPath' + '#view=FitH';
-
-  async function fileExists(url) {
-    try {
-      const res = await fetch(url.split('#')[0], { method: 'HEAD', cache: 'no-store' });
-      return res.ok;
-    } catch (_) { return false; }
-  }
-
-  function showShell() {
-    shell.classList.remove('d-none');
-    loadingEl.classList.remove('d-none');
-    fallbackEl.classList.add('d-none');
-  }
-
-  function enableDownload() {
-    downloadBtn.classList.remove('disabled');
-  }
-
-  async function loadPreview() {
-    if (frame.getAttribute('src')) return;
-    showShell();
-
-    if (await fileExists(PDF_URL)) {
-      const watchdog = setTimeout(() => {
-        loadingEl.classList.add('d-none');
-        fallbackEl.classList.remove('d-none');
-      }, 4000);
-
-      frame.addEventListener('load', () => {
-        clearTimeout(watchdog);
-        loadingEl.classList.add('d-none');
-        enableDownload();
-      }, { once: true });
-
-      frame.addEventListener('error', () => {
-        clearTimeout(watchdog);
-        loadingEl.classList.add('d-none');
-        fallbackEl.classList.remove('d-none');
-      }, { once: true });
-
-      frame.setAttribute('src', PDF_URL);
-    } else {
-      loadingEl.classList.add('d-none');
-      fallbackEl.classList.remove('d-none');
+    const root = document.getElementById('resumeDocumentCenter');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+    const preview = root.querySelector('#previewBtn');
+    const close = root.querySelector('#closeResumePreview');
+    const shell = root.querySelector('#pdfShell');
+    const frame = root.querySelector('#resumeFrame');
+    function setPreview(open) {
+        shell.hidden = !open;
+        preview.setAttribute('aria-expanded', String(open));
+        preview.querySelector('span').textContent = open ? 'Hide preview' : 'Preview résumé';
+        if (open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+        if (open) shell.scrollIntoView({ block: 'nearest' });
+        else preview.focus();
     }
-  }
-
-  if (previewBtn) previewBtn.addEventListener('click', loadPreview);
-  fileExists(PDF_URL).then(ok => { if (ok) enableDownload(); });
+    preview.addEventListener('click', () => setPreview(shell.hidden));
+    close.addEventListener('click', () => setPreview(false));
 })();
 </script>
