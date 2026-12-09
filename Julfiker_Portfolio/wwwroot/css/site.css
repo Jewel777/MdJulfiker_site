@@ -491,3 +491,319 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   #particles-js { display: none; }
 }
+
+
+/* =========================================================
+   SOFTWARE & OPEN SOURCE
+   Editorial engineering portfolio
+   ========================================================= */
+
+.software-content {
+    max-width: 1160px;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+/* Section introduction */
+
+.software-header {
+    max-width: 800px;
+    padding-bottom: 32px;
+}
+
+.software-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.software-title {
+    margin: 0 0 18px;
+    color: var(--ink);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.045em;
+}
+
+.software-intro {
+    max-width: 720px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+/* Individual project structure */
+
+.software-entry {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 60px);
+    padding: 42px 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Architectural numbering */
+
+.software-index {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.software-index span:first-child {
+    color: var(--muted);
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.software-index span:last-child {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* Project typography */
+
+.software-body {
+    min-width: 0;
+}
+
+.software-project-header {
+    margin-bottom: 24px;
+}
+
+.software-project-header h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.045em;
+}
+
+.software-project-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.software-description {
+    max-width: 800px;
+    margin-bottom: 28px;
+}
+
+.software-description p {
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    font-size: .96rem;
+    line-height: 1.85;
+}
+
+.software-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Technical specifications */
+
+.software-specifications {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+    margin: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.software-specifications > div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.software-specifications dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.software-specifications dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: .88rem;
+    font-weight: 500;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* Repository and release links */
+
+.software-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: 26px;
+}
+
+.software-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink) !important;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .18s ease,
+                border-color .18s ease;
+}
+
+.software-links a:hover {
+    color: var(--accent-2) !important;
+    border-color: var(--accent-2);
+}
+
+.software-links i {
+    font-size: 1.1rem;
+}
+
+.software-links a span {
+    color: var(--muted);
+}
+
+/* Actual application screenshots */
+
+.software-figure {
+    margin: 30px 0;
+}
+
+.software-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.software-figure figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+/* Section footer */
+
+.software-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.software-footer a {
+    color: var(--ink) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.software-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet layout */
+
+@media (max-width: 991.98px) {
+    .software-entry {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 24px;
+        padding: 32px 0;
+    }
+
+    .software-index span:first-child {
+        font-size: 2.2rem;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 767.98px) {
+    .software-header {
+        padding-bottom: 24px;
+    }
+
+    .software-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 28px 0;
+    }
+
+    .software-index {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .software-index span:first-child {
+        font-size: 1.65rem;
+    }
+
+    .software-title {
+        font-size: 2rem;
+    }
+
+    .software-project-header h3 {
+        font-size: 1.85rem;
+    }
+
+    .software-description p {
+        font-size: .92rem;
+    }
+
+    .software-specifications {
+        gap: 0 16px;
+    }
+
+    .software-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .software-specifications {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .software-links {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .software-links a {
+        transition: none;
+    }
+}
