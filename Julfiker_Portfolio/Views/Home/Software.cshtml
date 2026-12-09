@@ -1,90 +1,71 @@
+
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 <div class="software-content">
 
-    <!-- ==================== SECTION INTRODUCTION ==================== -->
+    <!-- ==================== SECTION HEADER ==================== -->
 
     <header class="software-header">
-        <span class="software-eyebrow">
-            Independent Engineering
-        </span>
 
-        <h2 class="software-title">
-            Software &amp; Open Source
-        </h2>
+        <div>
+            <span class="software-eyebrow">
+                Independent Engineering
+            </span>
+
+            <h2 class="software-title">
+                Software &amp; Open Source
+            </h2>
+        </div>
 
         <p class="software-intro">
-            Independently designed and developed software addressing
-            practical challenges in repository intelligence,
-            developer productivity, and AI context engineering.
+            A collection of independently developed software
+            exploring repository intelligence, developer
+            productivity, and AI context engineering.
         </p>
+
     </header>
 
     <!-- ==================== REPODOCTOR ==================== -->
 
-    <article class="software-entry" id="repodoctor">
+    <article class="software-feature" id="repodoctor">
 
-        <div class="software-index">
-            <span>01</span>
-            <span>Developer Tools</span>
-        </div>
+        <div class="software-copy">
 
-        <div class="software-body">
+            <div class="software-entry-label">
+                <span>01</span>
+                <span>Developer Tools</span>
+            </div>
 
-            <header class="software-project-header">
-                <h3>RepoDoctor</h3>
-                <p>Repository Health Intelligence</p>
-            </header>
+            <h3 class="software-project-name">
+                RepoDoctor
+            </h3>
+
+            <p class="software-subtitle">
+                Repository Health Intelligence
+            </p>
 
             <div class="software-description">
                 <p>
-                    RepoDoctor is an independent software platform
-                    designed to help developers understand the
-                    engineering health of GitHub repositories.
+                    RepoDoctor was developed to make the engineering
+                    health of GitHub repositories easier to understand,
+                    evaluate, and improve.
                 </p>
 
                 <p>
-                    It brings repository assessment, security insights,
-                    comparative analysis, and actionable improvement
-                    recommendations into a unified workflow.
+                    The platform combines repository assessment,
+                    security insights, comparative analysis, and
+                    actionable recommendations within a unified
+                    engineering workflow.
                 </p>
 
                 <p>
-                    The project focuses on making repository quality,
-                    maintainability, and engineering practices easier
-                    to evaluate through structured and accessible
-                    technical reports.
+                    Its focus is on translating repository data into
+                    meaningful insights about software quality,
+                    maintainability, and development practices.
                 </p>
             </div>
 
-            <!-- RepoDoctor Application Screenshot -->
-
-            <figure class="software-figure">
-                <a href="@Url.Content("~/images/repodoctor-dashboard.png")"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="View full-size RepoDoctor screenshot">
-
-                    <img src="~/images/repodoctor-dashboard.png"
-                         asp-append-version="true"
-                         alt="RepoDoctor repository health intelligence application interface"
-                         loading="lazy"
-                         decoding="async" />
-                </a>
-
-                <figcaption>
-                    Fig. 01 — RepoDoctor application interface.
-                    Repository intelligence and software engineering assessment.
-                </figcaption>
-            </figure>
-
-            <!-- Technical Specifications -->
-
-            <dl class="software-specifications">
-                <div>
-                    <dt>Development</dt>
-                    <dd>Independent Software Project</dd>
-                </div>
+            <dl class="software-facts">
 
                 <div>
                     <dt>Technology</dt>
@@ -92,115 +73,111 @@
                 </div>
 
                 <div>
-                    <dt>Focus</dt>
-                    <dd>Software Quality &amp; Repository Intelligence</dd>
+                    <dt>Application</dt>
+                    <dd>Repository Intelligence</dd>
                 </div>
 
                 <div>
                     <dt>Distribution</dt>
                     <dd>Open Source / Web Application</dd>
                 </div>
+
             </dl>
 
-            <!-- Project Links -->
-
             <div class="software-links">
+
                 <a href="https://github.com/Jewel777/RepoDoctor"
                    target="_blank"
                    rel="noopener noreferrer">
-
                     <i class="bi bi-github" aria-hidden="true"></i>
-                    Source repository
+                    GitHub repository
                     <span aria-hidden="true">↗</span>
                 </a>
 
                 <a href="https://github.com/Jewel777/RepoDoctor#readme"
                    target="_blank"
                    rel="noopener noreferrer">
-
-                    <i class="bi bi-journal-text" aria-hidden="true"></i>
                     Documentation
                     <span aria-hidden="true">↗</span>
                 </a>
+
             </div>
 
         </div>
+
+        <figure class="software-visual">
+
+            <div class="software-visual-header">
+                <span>RepoDoctor / Application Interface</span>
+                <span>01</span>
+            </div>
+
+            <a href="@Url.Content("~/images/repodoctor-dashboard.png")"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size RepoDoctor screenshot">
+
+                <img src="~/images/repodoctor-dashboard.png"
+                     asp-append-version="true"
+                     alt="RepoDoctor repository intelligence web application"
+                     loading="lazy"
+                     decoding="async" />
+
+            </a>
+
+            <figcaption>
+                Repository assessment and engineering intelligence
+                through a unified application interface.
+            </figcaption>
+
+        </figure>
 
     </article>
 
     <!-- ==================== CONTEXTFORGE ==================== -->
 
-    <article class="software-entry" id="contextforge">
+    <article class="software-feature software-feature-reverse"
+             id="contextforge">
 
-        <div class="software-index">
-            <span>02</span>
-            <span>AI Infrastructure</span>
-        </div>
+        <div class="software-copy">
 
-        <div class="software-body">
-
-            <header class="software-project-header">
-                <h3>ContextForge</h3>
-                <p>Local-first AI Context Engineering</p>
-            </header>
-
-            <div class="software-description">
-                <p>
-                    ContextForge is a local-first context engineering
-                    system designed to address the limitations of
-                    large language model context windows.
-                </p>
-
-                <p>
-                    The system transforms extensive source material
-                    into structured, evidence-aware, and token-efficient
-                    context through semantic retrieval, relevance
-                    assessment, and context compilation.
-                </p>
-
-                <p>
-                    Its architecture emphasizes local processing,
-                    evidence traceability, and efficient utilization
-                    of language model context without unnecessarily
-                    transferring source documents to external services.
-                </p>
-
-                <p>
-                    ContextForge is designed for developers, researchers,
-                    and professionals working with extensive technical
-                    documentation, research materials, and AI-assisted
-                    workflows.
-                </p>
+            <div class="software-entry-label">
+                <span>02</span>
+                <span>AI Infrastructure</span>
             </div>
 
-            <!-- ContextForge Application Screenshot -->
+            <h3 class="software-project-name">
+                ContextForge
+            </h3>
 
-            <figure class="software-figure">
-                <a href="@Url.Content("~/images/contextforge-dashboard.png")"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="View full-size ContextForge screenshot">
+            <p class="software-subtitle">
+                Local-first AI Context Engineering
+            </p>
 
-                    <img src="~/images/contextforge-dashboard.png"
-                         asp-append-version="true"
-                         alt="ContextForge local-first AI context engineering workspace"
-                         loading="lazy"
-                         decoding="async" />
-                </a>
+            <div class="software-description">
 
-                <figcaption>
-                    Fig. 02 — ContextForge application interface.
-                    Local-first context engineering and evidence-aware compilation.
-                </figcaption>
-            </figure>
+                <p>
+                    ContextForge addresses the challenge of working
+                    with extensive source material within the
+                    context limitations of large language models.
+                </p>
 
-            <!-- Technical Specifications -->
+                <p>
+                    The system transforms documents into structured,
+                    evidence-aware, and token-efficient context
+                    through semantic retrieval, relevance assessment,
+                    and context compilation.
+                </p>
 
-            <dl class="software-specifications">
-                <div>
-                    <dt>Development</dt>
-                    <dd>Independent Software Project</dd>
-                </div>
+                <p>
+                    Its local-first architecture emphasizes evidence
+                    traceability, efficient context utilization,
+                    and reduced dependence on external processing.
+                </p>
+
+            </div>
+
+            <dl class="software-facts">
 
                 <div>
                     <dt>Technology</dt>
@@ -208,13 +185,13 @@
                 </div>
 
                 <div>
-                    <dt>Focus</dt>
-                    <dd>Context Engineering &amp; AI Infrastructure</dd>
+                    <dt>Architecture</dt>
+                    <dd>Local-first Context Processing</dd>
                 </div>
 
                 <div>
-                    <dt>Architecture</dt>
-                    <dd>Local-first Processing</dd>
+                    <dt>Application</dt>
+                    <dd>LLM Context Optimization</dd>
                 </div>
 
                 <div>
@@ -222,30 +199,21 @@
                     <dd>Open Source / Windows x64</dd>
                 </div>
 
-                <div>
-                    <dt>Application Domain</dt>
-                    <dd>LLM Context Optimization &amp; Evidence Retrieval</dd>
-                </div>
             </dl>
-
-            <!-- Project Links -->
 
             <div class="software-links">
 
                 <a href="https://github.com/Jewel777/ContextForge"
                    target="_blank"
                    rel="noopener noreferrer">
-
                     <i class="bi bi-github" aria-hidden="true"></i>
-                    Source repository
+                    GitHub repository
                     <span aria-hidden="true">↗</span>
                 </a>
 
                 <a href="https://github.com/Jewel777/ContextForge#readme"
                    target="_blank"
                    rel="noopener noreferrer">
-
-                    <i class="bi bi-journal-text" aria-hidden="true"></i>
                     Documentation
                     <span aria-hidden="true">↗</span>
                 </a>
@@ -253,15 +221,41 @@
                 <a href="https://github.com/Jewel777/ContextForge/releases"
                    target="_blank"
                    rel="noopener noreferrer">
-
                     <i class="bi bi-download" aria-hidden="true"></i>
-                    Software releases
+                    Releases
                     <span aria-hidden="true">↗</span>
                 </a>
 
             </div>
 
         </div>
+
+        <figure class="software-visual">
+
+            <div class="software-visual-header">
+                <span>ContextForge / Application Interface</span>
+                <span>02</span>
+            </div>
+
+            <a href="@Url.Content("~/images/contextforge-dashboard.png")"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size ContextForge screenshot">
+
+                <img src="~/images/contextforge-dashboard.png"
+                     asp-append-version="true"
+                     alt="ContextForge local-first context engineering workspace"
+                     loading="lazy"
+                     decoding="async" />
+
+            </a>
+
+            <figcaption>
+                Local-first context compilation, semantic retrieval,
+                and evidence-aware processing.
+            </figcaption>
+
+        </figure>
 
     </article>
 
@@ -276,8 +270,7 @@
         <a href="https://github.com/Jewel777"
            target="_blank"
            rel="noopener noreferrer">
-
-            Explore GitHub ↗
+            More on GitHub ↗
         </a>
 
     </footer>
