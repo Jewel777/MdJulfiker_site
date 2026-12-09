@@ -1,4 +1,4 @@
-/* ===== site.js — v11 (stable, smooth, production-safe) ===== */
+/* ===== site.js — particle lifecycle fix ===== */
 (function () {
   "use strict";
 
@@ -97,42 +97,52 @@
       : { node: "#52637a", line: "#7185a0", lineOpacity: 0.38, nodeOpacity: 0.58 };
   }
 
-  function destroyParticles() {
-    try {
-      if (Array.isArray(window.pJSDom)) {
-        window.pJSDom.slice().forEach(function (instance) {
-          if (instance && instance.pJS && instance.pJS.fn && instance.pJS.fn.vendors) {
-            instance.pJS.fn.vendors.destroypJS();
-          }
-        });
-        window.pJSDom.length = 0;
-      }
-      const host = $("particles-js");
-      if (host) host.replaceChildren();
-    } catch (_) { /* safe cleanup */ }
-  }
-
+  // Initialize once; update live particle colors on theme changes.
+  // Avoid destroypJS(), which resets the library's global registry to null.
   function initParticles() {
     try {
-      if (reduceMotion || typeof particlesJS !== "function") return;
-      const palette = particlePalette();
-      destroyParticles();
       const host = $("particles-js");
-      if (host) {
-        host.dataset.particleTheme = document.documentElement.getAttribute("data-theme") || "light";
-        host.dataset.particleNode = palette.node;
-        host.dataset.particleLine = palette.line;
-      }
-      particlesJS("particles-js", {
-        particles: {
-          number: { value: 65 },
-          size: { value: 2 },
-          move: { speed: 1.1 },
-          line_linked: { enable: true, color: palette.line, opacity: palette.lineOpacity },
-          color: { value: palette.node },
-          opacity: { value: palette.nodeOpacity }
-        }
+      if (!host || reduceMotion || typeof window.particlesJS !== "function") return;
+      const palette = particlePalette();
+      const theme = document.documentElement.getAttribute("data-theme") || "light";
+      if (!Array.isArray(window.pJSDom)) window.pJSDom = [];
+
+      const existing = window.pJSDom.find(function (entry) {
+        return entry && entry.pJS && entry.pJS.canvas &&
+          entry.pJS.canvas.el && entry.pJS.canvas.el.parentNode === host;
       });
+
+      if (existing) {
+        if (host.dataset.particleTheme === theme) return;
+        const p = existing.pJS;
+        function rgb(hex) {
+          const n = parseInt(hex.slice(1), 16);
+          return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+        }
+        p.particles.color.value = palette.node;
+        p.particles.opacity.value = palette.nodeOpacity;
+        p.particles.line_linked.color = palette.line;
+        p.particles.line_linked.color_rgb_line = rgb(palette.line);
+        p.particles.line_linked.opacity = palette.lineOpacity;
+        p.particles.array.forEach(function (particle) {
+          particle.color.rgb = rgb(palette.node);
+          particle.opacity = palette.nodeOpacity;
+        });
+      } else {
+        window.particlesJS("particles-js", {
+          particles: {
+            number: { value: 65 },
+            size: { value: 2 },
+            move: { speed: 1.1 },
+            line_linked: { enable: true, color: palette.line, opacity: palette.lineOpacity },
+            color: { value: palette.node },
+            opacity: { value: palette.nodeOpacity }
+          }
+        });
+      }
+      host.dataset.particleTheme = theme;
+      host.dataset.particleNode = palette.node;
+      host.dataset.particleLine = palette.line;
     } catch (e) {
       console.warn("particlesJS init failed:", e);
     }
@@ -399,4 +409,3 @@
   });
 
 })();
-
