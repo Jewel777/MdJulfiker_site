@@ -807,3 +807,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         transition: none;
     }
 }
+
+
+/* =========================================================
+   SOFTWARE SCREENSHOTS
+   ========================================================= */
+
+.software-figure {
+    margin: 32px 0;
+}
+
+.software-figure a {
+    display: block;
+    text-decoration: none;
+}
+
+.software-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-strong);
+    box-shadow: var(--shadow-small);
+}
+
+.software-figure figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
