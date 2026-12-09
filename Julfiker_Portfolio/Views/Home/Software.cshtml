@@ -1,9 +1,9 @@
-
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 <div class="software-content">
 
-    <!-- Section Introduction -->
+    <!-- ==================== SECTION INTRODUCTION ==================== -->
+
     <header class="software-header">
         <span class="software-eyebrow">
             Independent Engineering
@@ -22,7 +22,7 @@
 
     <!-- ==================== REPODOCTOR ==================== -->
 
-    <article class="software-entry">
+    <article class="software-entry" id="repodoctor">
 
         <div class="software-index">
             <span>01</span>
@@ -33,7 +33,7 @@
 
             <header class="software-project-header">
                 <h3>RepoDoctor</h3>
-                <p>Repository health intelligence</p>
+                <p>Repository Health Intelligence</p>
             </header>
 
             <div class="software-description">
@@ -48,33 +48,78 @@
                     comparative analysis, and actionable improvement
                     recommendations into a unified workflow.
                 </p>
+
+                <p>
+                    The project focuses on making repository quality,
+                    maintainability, and engineering practices easier
+                    to evaluate through structured and accessible
+                    technical reports.
+                </p>
             </div>
+
+            <!-- RepoDoctor Application Screenshot -->
+
+            <figure class="software-figure">
+                <a href="@Url.Content("~/images/repodoctor-dashboard.png")"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="View full-size RepoDoctor screenshot">
+
+                    <img src="~/images/repodoctor-dashboard.png"
+                         asp-append-version="true"
+                         alt="RepoDoctor repository health intelligence application interface"
+                         loading="lazy"
+                         decoding="async" />
+                </a>
+
+                <figcaption>
+                    Fig. 01 — RepoDoctor application interface.
+                    Repository intelligence and software engineering assessment.
+                </figcaption>
+            </figure>
+
+            <!-- Technical Specifications -->
 
             <dl class="software-specifications">
                 <div>
                     <dt>Development</dt>
                     <dd>Independent Software Project</dd>
                 </div>
+
                 <div>
                     <dt>Technology</dt>
                     <dd>Next.js, TypeScript, GitHub API</dd>
                 </div>
+
                 <div>
                     <dt>Focus</dt>
                     <dd>Software Quality &amp; Repository Intelligence</dd>
                 </div>
+
                 <div>
                     <dt>Distribution</dt>
-                    <dd>Open Source</dd>
+                    <dd>Open Source / Web Application</dd>
                 </div>
             </dl>
+
+            <!-- Project Links -->
 
             <div class="software-links">
                 <a href="https://github.com/Jewel777/RepoDoctor"
                    target="_blank"
                    rel="noopener noreferrer">
+
                     <i class="bi bi-github" aria-hidden="true"></i>
                     Source repository
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a href="https://github.com/Jewel777/RepoDoctor#readme"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="bi bi-journal-text" aria-hidden="true"></i>
+                    Documentation
                     <span aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -85,7 +130,7 @@
 
     <!-- ==================== CONTEXTFORGE ==================== -->
 
-    <article class="software-entry">
+    <article class="software-entry" id="contextforge">
 
         <div class="software-index">
             <span>02</span>
@@ -96,7 +141,7 @@
 
             <header class="software-project-header">
                 <h3>ContextForge</h3>
-                <p>Local-first AI context engineering</p>
+                <p>Local-first AI Context Engineering</p>
             </header>
 
             <div class="software-description">
@@ -116,58 +161,125 @@
                 <p>
                     Its architecture emphasizes local processing,
                     evidence traceability, and efficient utilization
-                    of language model context.
+                    of language model context without unnecessarily
+                    transferring source documents to external services.
+                </p>
+
+                <p>
+                    ContextForge is designed for developers, researchers,
+                    and professionals working with extensive technical
+                    documentation, research materials, and AI-assisted
+                    workflows.
                 </p>
             </div>
+
+            <!-- ContextForge Application Screenshot -->
+
+            <figure class="software-figure">
+                <a href="@Url.Content("~/images/contextforge-dashboard.png")"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="View full-size ContextForge screenshot">
+
+                    <img src="~/images/contextforge-dashboard.png"
+                         asp-append-version="true"
+                         alt="ContextForge local-first AI context engineering workspace"
+                         loading="lazy"
+                         decoding="async" />
+                </a>
+
+                <figcaption>
+                    Fig. 02 — ContextForge application interface.
+                    Local-first context engineering and evidence-aware compilation.
+                </figcaption>
+            </figure>
+
+            <!-- Technical Specifications -->
 
             <dl class="software-specifications">
                 <div>
                     <dt>Development</dt>
                     <dd>Independent Software Project</dd>
                 </div>
+
                 <div>
                     <dt>Technology</dt>
                     <dd>Python, FastAPI, Semantic Retrieval</dd>
                 </div>
+
                 <div>
                     <dt>Focus</dt>
                     <dd>Context Engineering &amp; AI Infrastructure</dd>
                 </div>
+
+                <div>
+                    <dt>Architecture</dt>
+                    <dd>Local-first Processing</dd>
+                </div>
+
                 <div>
                     <dt>Distribution</dt>
                     <dd>Open Source / Windows x64</dd>
                 </div>
+
+                <div>
+                    <dt>Application Domain</dt>
+                    <dd>LLM Context Optimization &amp; Evidence Retrieval</dd>
+                </div>
             </dl>
 
+            <!-- Project Links -->
+
             <div class="software-links">
+
                 <a href="https://github.com/Jewel777/ContextForge"
                    target="_blank"
                    rel="noopener noreferrer">
+
                     <i class="bi bi-github" aria-hidden="true"></i>
                     Source repository
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a href="https://github.com/Jewel777/ContextForge#readme"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="bi bi-journal-text" aria-hidden="true"></i>
+                    Documentation
                     <span aria-hidden="true">↗</span>
                 </a>
 
                 <a href="https://github.com/Jewel777/ContextForge/releases"
                    target="_blank"
                    rel="noopener noreferrer">
+
+                    <i class="bi bi-download" aria-hidden="true"></i>
                     Software releases
                     <span aria-hidden="true">↗</span>
                 </a>
+
             </div>
 
         </div>
 
     </article>
 
-    <!-- Section Footer -->
+    <!-- ==================== SECTION FOOTER ==================== -->
+
     <footer class="software-footer">
-        <span>Designed &amp; developed by Md Julfiker Ali Jewel</span>
+
+        <span>
+            Designed &amp; developed by Md Julfiker Ali Jewel
+        </span>
+
         <a href="https://github.com/Jewel777"
            target="_blank"
            rel="noopener noreferrer">
+
             Explore GitHub ↗
         </a>
+
     </footer>
 
 </div>
