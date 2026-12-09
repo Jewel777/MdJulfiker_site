@@ -23,17 +23,23 @@
                     </div>
                 </div>
                 <div class="col-12 col-md-8 hero-text-col">
-                    <p class="portfolio-eyebrow">Software Engineer &amp; Researcher</p>
+                    <p class="portfolio-eyebrow">Software Engineering · Research &amp; Innovation</p>
                     <h1 class="portfolio-name">Md Julfiker Ali Jewel</h1>
-                    <p class="portfolio-tagline">Engineering secure systems.<br class="d-none d-lg-block" /> Advancing intelligent technologies.</p>
+                    <p class="portfolio-tagline">Software Programmer Analyst <span class="portfolio-role-divider">|</span> AI &amp; Cybersecurity Researcher</p>
                     <p class="portfolio-intro">
-                        Software Programmer Analyst working with WV DHHR, focused on enterprise software modernization,
-                        reliable public-sector systems and research in artificial intelligence and cybersecurity.
+                        I work with the <strong>West Virginia Department of Health and Human Resources (DHHR)</strong>,
+                        developing secure, mission-critical public-sector applications. My work spans full-stack development,
+                        enterprise modernization, database optimization and legacy mainframe systems.
                     </p>
-                    <div class="portfolio-specialties" aria-label="Areas of expertise">
-                        <a href="/#skills"><i class="bi bi-code-slash" aria-hidden="true"></i> Full-stack engineering</a>
-                        <a href="/#research"><i class="bi bi-cpu" aria-hidden="true"></i> Applied AI</a>
-                        <a href="/#research"><i class="bi bi-shield-check" aria-hidden="true"></i> Cybersecurity</a>
+                    <div class="portfolio-about" aria-labelledby="home-about-title">
+                        <h2 id="home-about-title">About me</h2>
+                        <p>I earned my <strong>M.S. in Computer Science</strong> from West Virginia State University,
+                            where I also served as a Graduate Research &amp; Teaching Assistant. I hold a B.Sc. in Computer
+                            Science &amp; Engineering from Daffodil International University, with international exchange
+                            experience at Sias International University in China.</p>
+                        <p>My research explores explainable AI, intrusion detection, IoT security and the robustness of
+                            public health surveillance. I contribute to scholarly peer review for IEEE and Springer Nature
+                            venues and have technically reviewed an Apress networking certification book.</p>
                     </div>
                     <div class="hero-actions portfolio-actions">
                         <a class="btn btn-warning" href="/#projects">Explore my work <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
@@ -275,23 +281,25 @@
 <style>
     /* Homepage only; inherits the site's light/dark theme. */
     #home .portfolio-hero {
-        padding: clamp(24px, 5vw, 68px) !important;
+        padding: clamp(24px, 4vw, 56px) !important;
         border: 1px solid rgba(128,128,150,.22);
         background-image: radial-gradient(ellipse at 0% 0%,rgba(129,115,216,.10),transparent 65%);
     }
     #home .hero-text-col { min-width: 0; text-align: left; }
     #home .portfolio-eyebrow { font-size: .76rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 14px; color: inherit; opacity: .8; }
     #home .portfolio-name { font-size: clamp(2rem,4.2vw,3.8rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 800; margin: 0 0 16px; color: inherit; overflow-wrap: anywhere; }
-    #home .portfolio-tagline { font-size: clamp(1.15rem,2.1vw,1.75rem); line-height: 1.35; font-weight: 600; margin: 0 0 18px; }
-    #home .portfolio-intro { max-width: 58ch; font-size: 1rem; line-height: 1.75; opacity: .88; margin: 0 0 24px; }
-    #home .portfolio-specialties { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
-    #home .portfolio-specialties a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid rgba(128,128,150,.3); border-radius: 8px; font-size: .83rem; font-weight: 600; color: inherit; text-decoration: none; }
-    #home .portfolio-specialties a:hover { border-color: currentColor; }
+    #home .portfolio-tagline { font-size: clamp(1.05rem,1.65vw,1.4rem); line-height: 1.35; font-weight: 600; margin: 0 0 18px; }
+    #home .portfolio-intro { max-width: 82ch; font-size: clamp(1rem,1.2vw,1.1rem); line-height: 1.75; margin: 0 0 20px; }
+    #home .portfolio-role-divider { opacity: .45; padding-inline: .2em; }
+    #home .portfolio-about { max-width: 82ch; margin: 0 0 25px; padding-top: 17px; border-top: 1px solid rgba(128,128,150,.25); }
+    #home .portfolio-about h2 { font-size: 1.08rem; font-weight: 750; margin: 0 0 10px; color: inherit; }
+    #home .portfolio-about p { font-size: .98rem; line-height: 1.75; margin: 0 0 12px; }
+    #home .portfolio-about p:last-child { margin-bottom: 0; }
     #home .portfolio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0; }
     #home .portfolio-actions .btn { padding: 12px 18px; font-weight: 650; border-radius: 10px; }
     #home .portfolio-outline { color: inherit; border: 1px solid currentColor; }
     #home .portfolio-contact { color: inherit; font-size: .9rem; text-underline-offset: 4px; }
-    #home .profile-pic.profile-tall { width: min(100%, 320px); margin-inline: auto; }
+    #home .profile-pic.profile-tall { width: min(100%, 360px); margin-inline: auto; }
     #home .profile-pic.profile-tall img { display: block; width: 100%; height: auto; object-fit: contain; }
     #home .home-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 24px; padding: 22px 0; border-block: 1px solid rgba(128,128,150,.25); }
     #home .home-metrics a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; color: inherit; text-decoration: none; text-align: center; }
@@ -303,7 +311,8 @@
     @@media (max-width: 767.98px) {
         #home .hero-text-col { text-align: center; }
         #home .portfolio-intro { margin-inline: auto; }
-        #home .portfolio-specialties, #home .portfolio-actions { justify-content: center; }
+        #home .portfolio-actions { justify-content: center; }
+        #home .portfolio-about { text-align: left; margin-inline: auto; }
         #home .profile-pic.profile-tall { width: min(100%,230px); }
         #home .home-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; }
         #home .home-metrics a:nth-child(3) { border-left: 0; }
