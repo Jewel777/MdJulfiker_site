@@ -313,18 +313,10 @@
     }
   });
 
-  // Close the mobile menu after navigating to a one-page section.
+  // Keep same-page navigation reliable across desktop, collapsed mobile menus,
+  // command-center results, and direct/deep links.
   document.addEventListener("DOMContentLoaded", function () {
     const menu = $("navbarContent");
-    if (!menu || typeof bootstrap === "undefined") return;
-
-    menu.querySelectorAll('a[href*="#"]').forEach((link) => {
-      link.addEventListener("click", () => {
-        if (menu.classList.contains("show")) {
-          bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
-        }
-      });
-    });
 
     // Protect every new-tab link, including links rendered by partial views.
     document.querySelectorAll('a[target="_blank"]').forEach((link) => {
@@ -346,8 +338,47 @@
       });
     }
 
-    navItems.forEach((item) => {
-      item.addEventListener("click", () => setActiveNav(item.dataset.nav));
+    function revealSection(section) {
+      if (!section) return;
+      section.querySelectorAll(".glass").forEach((panel) => panel.classList.add("is-revealed"));
+    }
+
+    function closeMobileMenu() {
+      if (!menu || typeof bootstrap === "undefined") return;
+      const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
+      // Defer the close until Bootstrap has finished processing the triggering click.
+      window.requestAnimationFrame(() => collapse.hide());
+    }
+
+    function navigateToSection(id, updateHistory) {
+      const section = document.getElementById(id);
+      if (!section) return false;
+
+      revealSection(section);
+      setActiveNav(id);
+
+      if (updateHistory) {
+        const nextHash = `#${id}`;
+        if (window.location.hash !== nextHash) history.pushState(null, "", nextHash);
+      }
+
+      section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+
+      if (menu?.classList.contains("show")) closeMobileMenu();
+      return true;
+    }
+
+    document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const url = new URL(link.getAttribute("href"), window.location.href);
+        const id = url.hash.slice(1);
+        if (url.origin === window.location.origin && id && document.getElementById(id)) {
+          event.preventDefault();
+          navigateToSection(id, true);
+          const finder = $("portfolioFinder");
+          if (finder?.open) finder.close();
+        }
+      });
     });
 
     if (sections.length && "IntersectionObserver" in window) {
@@ -361,7 +392,14 @@
       sections.forEach((section) => sectionObserver.observe(section));
     }
 
-    setActiveNav((window.location.hash || "#home").slice(1));
+    const initialId = (window.location.hash || "#home").slice(1);
+    const initialSection = document.getElementById(initialId);
+    revealSection(initialSection);
+    setActiveNav(initialId);
+
+    window.addEventListener("popstate", () => {
+      navigateToSection((window.location.hash || "#home").slice(1), false);
+    });
   });
 
   // ---------- Counters (animate only when visible) ----------
