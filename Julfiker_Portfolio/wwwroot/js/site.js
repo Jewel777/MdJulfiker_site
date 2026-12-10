@@ -351,7 +351,6 @@
       // A cached/slow Bootstrap transition can occasionally restore `show` after
       // hide() runs. Normalize the final state once that transition window ends.
       window.setTimeout(() => {
-        if (!menu.classList.contains("show")) return;
         menu.classList.remove("show", "collapsing");
         menu.style.height = "";
         const toggle = document.querySelector('[data-bs-target="#navbarContent"]');
@@ -374,7 +373,8 @@
 
       section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 
-      if (menu?.classList.contains("show")) closeMobileMenu();
+      // Close even while the opening transition is still in `collapsing` state.
+      closeMobileMenu();
       return true;
     }
 
