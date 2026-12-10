@@ -348,6 +348,16 @@
       const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
       // Defer the close until Bootstrap has finished processing the triggering click.
       window.requestAnimationFrame(() => collapse.hide());
+      // A cached/slow Bootstrap transition can occasionally restore `show` after
+      // hide() runs. Normalize the final state once that transition window ends.
+      window.setTimeout(() => {
+        if (!menu.classList.contains("show")) return;
+        menu.classList.remove("show", "collapsing");
+        menu.style.height = "";
+        const toggle = document.querySelector('[data-bs-target="#navbarContent"]');
+        toggle?.classList.add("collapsed");
+        toggle?.setAttribute("aria-expanded", "false");
+      }, 500);
     }
 
     function navigateToSection(id, updateHistory) {
