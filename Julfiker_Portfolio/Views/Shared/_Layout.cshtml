@@ -30,6 +30,12 @@
     <script>
     (function () {
       try {
+        // A plain visit should always begin at Home instead of restoring a stale
+        // scroll position from an earlier browsing session. Explicit section
+        // links (for example, #publications) keep their normal deep-link behavior.
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (!window.location.hash) window.scrollTo(0, 0);
+
         var url = new URL(window.location.href);
         if (url.searchParams.has('ac')) {
           url.searchParams.delete('ac');

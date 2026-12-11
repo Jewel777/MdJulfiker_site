@@ -359,7 +359,7 @@
       }, 500);
     }
 
-    function navigateToSection(id, updateHistory) {
+    function navigateToSection(id, updateHistory, scrollBehavior) {
       const section = document.getElementById(id);
       if (!section) return false;
 
@@ -371,7 +371,7 @@
         if (window.location.hash !== nextHash) history.pushState(null, "", nextHash);
       }
 
-      section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      section.scrollIntoView({ behavior: scrollBehavior || (reduceMotion ? "auto" : "smooth"), block: "start" });
 
       // Close even while the opening transition is still in `collapsing` state.
       closeMobileMenu();
@@ -406,6 +406,19 @@
     const initialSection = document.getElementById(initialId);
     revealSection(initialSection);
     setActiveNav(initialId);
+
+    function restoreInitialVisitPosition() {
+      const hashId = window.location.hash.slice(1);
+      if (hashId) navigateToSection(hashId, false, "instant");
+      else window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+
+    // Run after layout and again on pageshow so reloads and back-forward cache
+    // restores cannot reopen at a stale position. Deep links are realigned after
+    // images and other late-loading content have settled.
+    restoreInitialVisitPosition();
+    window.addEventListener("load", restoreInitialVisitPosition, { once: true });
+    window.addEventListener("pageshow", restoreInitialVisitPosition);
 
     window.addEventListener("popstate", () => {
       navigateToSection((window.location.hash || "#home").slice(1), false);
