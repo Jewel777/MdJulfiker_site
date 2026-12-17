@@ -345,6 +345,7 @@
 
     function closeMobileMenu() {
       if (!menu || typeof bootstrap === "undefined") return;
+      if (!menu.classList.contains("show") && !menu.classList.contains("collapsing")) return;
       const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
       // Defer the close until Bootstrap has finished processing the triggering click.
       window.requestAnimationFrame(() => collapse.hide());
@@ -359,7 +360,7 @@
       }, 500);
     }
 
-    function navigateToSection(id, updateHistory, scrollBehavior) {
+    function navigateToSection(id, updateHistory, scrollBehavior, closeMenu = true) {
       const section = document.getElementById(id);
       if (!section) return false;
 
@@ -374,7 +375,7 @@
       section.scrollIntoView({ behavior: scrollBehavior || (reduceMotion ? "auto" : "smooth"), block: "start" });
 
       // Close even while the opening transition is still in `collapsing` state.
-      closeMobileMenu();
+      if (closeMenu) closeMobileMenu();
       return true;
     }
 
@@ -407,18 +408,46 @@
     revealSection(initialSection);
     setActiveNav(initialId);
 
+    let initialAlignmentActive = true;
+    let initialAlignmentTimers = [];
+
+    function cancelInitialAlignment() {
+      initialAlignmentActive = false;
+      initialAlignmentTimers.forEach(window.clearTimeout);
+      initialAlignmentTimers = [];
+    }
+
     function restoreInitialVisitPosition() {
+      if (!initialAlignmentActive) return;
       const hashId = window.location.hash.slice(1);
-      if (hashId) navigateToSection(hashId, false, "instant");
+      if (hashId) navigateToSection(hashId, false, "instant", false);
       else window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
+
+    function scheduleInitialVisitPosition() {
+      initialAlignmentTimers.forEach(window.clearTimeout);
+      initialAlignmentTimers = [];
+      restoreInitialVisitPosition();
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(restoreInitialVisitPosition);
+      });
+      [50, 250, 750].forEach((delay) => {
+        initialAlignmentTimers.push(window.setTimeout(restoreInitialVisitPosition, delay));
+      });
+    }
+
+    // Stop correcting as soon as the visitor intentionally interacts, so the
+    // stabilization window can never fight a real scroll or navigation action.
+    ["pointerdown", "wheel", "touchstart", "keydown"].forEach((eventName) => {
+      window.addEventListener(eventName, cancelInitialAlignment, { once: true, passive: true });
+    });
 
     // Run after layout and again on pageshow so reloads and back-forward cache
     // restores cannot reopen at a stale position. Deep links are realigned after
     // images and other late-loading content have settled.
-    restoreInitialVisitPosition();
-    window.addEventListener("load", restoreInitialVisitPosition, { once: true });
-    window.addEventListener("pageshow", restoreInitialVisitPosition);
+    scheduleInitialVisitPosition();
+    window.addEventListener("load", scheduleInitialVisitPosition, { once: true });
+    window.addEventListener("pageshow", scheduleInitialVisitPosition);
 
     window.addEventListener("popstate", () => {
       navigateToSection((window.location.hash || "#home").slice(1), false);
