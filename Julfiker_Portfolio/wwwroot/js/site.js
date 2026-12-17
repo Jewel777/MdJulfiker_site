@@ -360,6 +360,24 @@
       }, 500);
     }
 
+    // Treat the collapsed navigation like a temporary panel: Escape, tapping
+    // outside it, or returning to the desktop breakpoint should dismiss it.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu?.classList.contains("show")) return;
+      closeMobileMenu();
+      document.querySelector('[data-bs-target="#navbarContent"]')?.focus();
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!menu?.classList.contains("show")) return;
+      const navbar = document.getElementById("mainNavbar");
+      if (navbar && !navbar.contains(event.target)) closeMobileMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 1200px)").matches) closeMobileMenu();
+    });
+
     function navigateToSection(id, updateHistory, scrollBehavior, closeMenu = true) {
       const section = document.getElementById(id);
       if (!section) return false;
