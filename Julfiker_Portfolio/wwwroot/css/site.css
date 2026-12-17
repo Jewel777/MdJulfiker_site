@@ -430,10 +430,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 @media (max-width: 1199.98px) {
   .glass-navbar { top: 9px; width: calc(100% - 18px); }
-  .navbar-collapse { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-strong); box-shadow: var(--shadow-small); }
-  .navbar-nav { align-items: stretch; }
-  .navbar .nav-link { padding: 10px 14px !important; }
-  .theme-toggle, .nav-contact, .finder-trigger { justify-content: center; width: 100%; margin: 5px 0 0 !important; }
+  .navbar-collapse {
+    max-height: calc(100dvh - 86px);
+    margin-top: 10px;
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface-strong) 96%, transparent);
+    box-shadow: var(--shadow-small);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+  }
+  .navbar-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 7px;
+  }
+  .navbar-nav .nav-item { display: flex; min-width: 0; }
+  .navbar .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px !important;
+    border: 1px solid transparent;
+    text-align: center;
+    white-space: normal;
+  }
+  .navbar .nav-link:hover, .navbar .nav-link.active { border-color: var(--line); }
+  .theme-toggle, .nav-contact, .finder-trigger {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 !important;
+  }
+  .nav-contact { align-items: center; }
 }
 @media (max-width: 1399.98px) and (min-width: 1200px) {
   .brand-name { display: none; }
@@ -466,6 +501,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .coursework-toggle { justify-content: center; width: 100%; }
   .skill-card, .edu-card, .exp-card, .activity-card, .research-item, .summary-card, .contact-card { padding: 1.1rem !important; }
   .card.p-5 { padding: 1.2rem !important; }
+  .navbar-collapse { padding: 10px; border-radius: 16px; }
+  .navbar-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .navbar-nav .nav-item:last-child { grid-column: 1 / -1; }
+  .navbar .nav-link { min-height: 42px; padding: 7px 8px !important; font-size: .81rem; }
+  .finder-trigger kbd { display: none; }
 }
 @media (max-width: 430px) {
   .stats-section { padding-inline: 0; }
