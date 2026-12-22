@@ -1,64 +1,660 @@
+
 @{
-    var pdfPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
+    var academicPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Academic_CV.pdf");
+    var industryPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
 }
-<div class="cv-hub">
+
+<div class="cv-hub" id="cvHub">
+
     <header class="cv-heading">
         <span class="cv-kicker">CAREER &amp; ACADEMIC PROFILE</span>
-        <h2 class="section-title">Résumé</h2>
-        <p>A comprehensive record of my professional experience, education, technical expertise and scholarly contributions.</p>
+        <h2 class="section-title">Résumé &amp; CV</h2>
+        <p>
+            Explore my academic research, scholarly contributions
+            and professional software engineering experience.
+        </p>
     </header>
+
+    <!-- Document selection -->
+    <div class="cv-selector" role="group" aria-label="Select document">
+
+        <button type="button"
+                class="cv-select active"
+                data-document="academic"
+                aria-pressed="true">
+
+            <span class="cv-select-icon">
+                <i class="bi bi-mortarboard" aria-hidden="true"></i>
+            </span>
+
+            <span class="cv-select-text">
+                <strong>Academic CV</strong>
+                <small>Research &amp; scholarly contributions</small>
+            </span>
+
+            <i class="bi bi-check-circle-fill cv-selected"
+               aria-hidden="true"></i>
+        </button>
+
+        <button type="button"
+                class="cv-select"
+                data-document="industry"
+                aria-pressed="false">
+
+            <span class="cv-select-icon">
+                <i class="bi bi-briefcase" aria-hidden="true"></i>
+            </span>
+
+            <span class="cv-select-text">
+                <strong>Industry Résumé</strong>
+                <small>Engineering &amp; professional experience</small>
+            </span>
+
+            <i class="bi bi-check-circle-fill cv-selected"
+               aria-hidden="true"></i>
+        </button>
+
+    </div>
+
     <div class="cv-layout">
+
+        <!-- Document information -->
         <article class="cv-document">
-            <div class="cv-document-top"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>RÉSUMÉ / PDF</span></div>
+
+            <div class="cv-document-top">
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+
+                <span id="cvDocumentType">
+                    ACADEMIC CV / PDF
+                </span>
+
+                <span class="cv-page-count">
+                    2 pages
+                </span>
+            </div>
+
             <div class="cv-identity">
                 <h3>Md Julfiker Ali Jewel</h3>
-                <p>Software Programmer Analyst<br />AI &amp; Cybersecurity Researcher</p>
+
+                <p id="cvRole">
+                    AI &amp; Cybersecurity Researcher<br />
+                    Software Programmer Analyst
+                </p>
             </div>
-            <dl class="cv-facts">
-                <div><dt>Current work</dt><dd>WV DHHR · Enterprise software engineering</dd></div>
-                <div><dt>Education</dt><dd>M.S. in Computer Science · WVSU</dd></div>
-                <div><dt>Research</dt><dd>Explainable AI, intrusion detection &amp; IoT security</dd></div>
+
+            <p class="cv-description" id="cvDescription">
+                Research experience, peer-reviewed publications,
+                scholarly service, teaching and academic contributions.
+            </p>
+
+            <!-- Academic information -->
+            <dl class="cv-facts" id="academicFacts">
+
+                <div>
+                    <dt>Education</dt>
+                    <dd>M.S. in Computer Science · WVSU</dd>
+                </div>
+
+                <div>
+                    <dt>Research focus</dt>
+                    <dd>
+                        Explainable AI, cybersecurity,
+                        intrusion detection &amp; trustworthy computing
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Publications</dt>
+                    <dd>
+                        6 peer-reviewed publications ·
+                        2 first-author manuscripts under review
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Scholarly service</dt>
+                    <dd>
+                        16 manuscript reviews ·
+                        15 technical book chapters reviewed
+                    </dd>
+                </div>
+
             </dl>
+
+            <!-- Industry information -->
+            <dl class="cv-facts" id="industryFacts" hidden>
+
+                <div>
+                    <dt>Current work</dt>
+                    <dd>
+                        WV DHHR · Enterprise software engineering
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Technical expertise</dt>
+                    <dd>
+                        C#, ASP.NET Core, Java, JavaScript,
+                        Visual Basic &amp; SQL Server
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>System management</dt>
+                    <dd>
+                        Public health information systems · eHARS
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Open-source engineering</dt>
+                    <dd>ContextForge · RepoDoctor</dd>
+                </div>
+
+            </dl>
+
             <div class="cv-actions">
-                <a class="btn btn-warning cv-primary" href="@pdfPath" download><i class="bi bi-download" aria-hidden="true"></i> Download PDF</a>
-                <a class="btn cv-outline" href="@pdfPath" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in new tab</a>
+
+                <a class="btn btn-warning cv-primary"
+                   id="cvDownload"
+                   href="@academicPath"
+                   download>
+
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    <span id="cvDownloadText">Download Academic CV</span>
+                </a>
+
+                <a class="btn cv-outline"
+                   id="cvOpen"
+                   href="@academicPath"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="bi bi-box-arrow-up-right"
+                       aria-hidden="true"></i>
+                    Open PDF
+                </a>
+
             </div>
+
         </article>
+
+        <!-- PDF preview -->
         <div class="cv-preview-card">
-            <div class="cv-preview-bar"><span><i class="bi bi-file-text" aria-hidden="true"></i> Document preview</span><a href="@pdfPath" target="_blank" rel="noopener noreferrer" aria-label="Open full résumé"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></a></div>
-            <iframe class="cv-frame" src="@($"{pdfPath}#page=1&view=FitH&toolbar=0&navpanes=0")" title="Actual résumé PDF preview" loading="lazy"></iframe>
-            <div class="cv-preview-footer">Preview unavailable? <a href="@pdfPath" target="_blank" rel="noopener noreferrer">View the full document</a>.</div>
+
+            <div class="cv-preview-bar">
+
+                <span>
+                    <i class="bi bi-file-text" aria-hidden="true"></i>
+                    <span id="cvPreviewTitle">Academic CV preview</span>
+                </span>
+
+                <a id="cvFullscreen"
+                   href="@academicPath"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Open full document">
+
+                    <i class="bi bi-arrows-fullscreen"
+                       aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+            <iframe id="cvFrame"
+                    class="cv-frame"
+                    src="@($"{academicPath}#page=1&view=FitH&toolbar=0&navpanes=0")"
+                    title="Academic CV PDF preview"
+                    loading="lazy">
+            </iframe>
+
+            <div class="cv-preview-footer">
+                Preview unavailable?
+                <a id="cvFallback"
+                   href="@academicPath"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View the full document
+                </a>.
+            </div>
+
         </div>
+
     </div>
+
 </div>
+
 <style>
-.cv-hub { color:inherit; }
-.cv-hub .cv-heading { margin-bottom:1.5rem; }
-.cv-hub .cv-kicker { font-size:.72rem; font-weight:750; letter-spacing:.14em; }
-.cv-hub .cv-heading p { max-width:68ch; line-height:1.65; opacity:.85; margin-bottom:0; }
-.cv-hub .cv-layout { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); gap:1.5rem; align-items:stretch; }
-.cv-hub .cv-document,.cv-hub .cv-preview-card { border:1px solid rgba(128,128,150,.28); border-radius:18px; background:rgba(128,128,150,.055); min-width:0; }
-.cv-hub .cv-document { padding:clamp(1.2rem,3vw,2rem); display:flex; flex-direction:column; }
-.cv-hub .cv-document-top { display:flex; align-items:center; gap:.85rem; font-size:.76rem; font-weight:750; letter-spacing:.12em; }
-.cv-hub .cv-document-top i { font-size:2rem; color:#8173d8; }
-.cv-hub .cv-identity { margin:1.3rem 0; }
-.cv-hub .cv-identity h3 { font-size:clamp(1.35rem,2.5vw,2rem); font-weight:800; margin:0 0 .5rem; color:inherit; }
-.cv-hub .cv-identity p { line-height:1.55; margin:0; opacity:.85; }
-.cv-hub .cv-facts { border-top:1px solid rgba(128,128,150,.25); margin:0 0 1.5rem; }
-.cv-hub .cv-facts div { padding:.85rem 0; border-bottom:1px solid rgba(128,128,150,.22); }
-.cv-hub .cv-facts dt { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; opacity:.75; }
-.cv-hub .cv-facts dd { margin:.25rem 0 0; line-height:1.5; font-weight:550; }
-.cv-hub .cv-actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:.65rem; }
-.cv-hub .cv-actions .btn { padding:.8rem 1rem; font-weight:700; border-radius:9px; }
-.cv-hub .cv-actions i { margin-right:.35rem; }
-.cv-hub .cv-outline { color:inherit; border:1px solid rgba(128,128,150,.6); }
-.cv-hub .cv-outline:hover { background:rgba(128,128,150,.15); color:inherit; }
-.cv-hub .cv-preview-card { display:flex; flex-direction:column; overflow:hidden; }
-.cv-hub .cv-preview-bar { display:flex; justify-content:space-between; align-items:center; padding:.9rem 1rem; font-size:.85rem; font-weight:700; }
-.cv-hub .cv-preview-bar a,.cv-hub .cv-preview-footer a { color:inherit; }
-.cv-hub .cv-frame { display:block; width:100%; flex:1; min-height:440px; border:0; background:#e3e5e9; }
-.cv-hub .cv-preview-footer { padding:.7rem 1rem; font-size:.78rem; opacity:.85; }
-@@media(max-width:991px) { .cv-hub .cv-layout { grid-template-columns:1fr; } .cv-hub .cv-frame { min-height:480px; } }
-@@media(max-width:575px) { .cv-hub .cv-frame { min-height:340px; } .cv-hub .cv-actions .btn { width:100%; } }
+
+.cv-hub {
+    color: inherit;
+}
+
+.cv-hub [hidden] {
+    display: none !important;
+}
+
+/* Section heading */
+
+.cv-hub .cv-heading {
+    margin-bottom: 1.5rem;
+}
+
+.cv-hub .cv-kicker {
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .14em;
+}
+
+.cv-hub .cv-heading p {
+    max-width: 68ch;
+    line-height: 1.65;
+    opacity: .85;
+    margin-bottom: 0;
+}
+
+/* Document selector */
+
+.cv-hub .cv-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cv-hub .cv-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgba(128,128,150,.28);
+    border-radius: 14px;
+    background: rgba(128,128,150,.055);
+    color: inherit;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+.cv-hub .cv-select:hover {
+    background: rgba(128,128,150,.10);
+    transform: translateY(-2px);
+}
+
+.cv-hub .cv-select.active {
+    border-color: #8173d8;
+    background: rgba(129,115,216,.09);
+    box-shadow: 0 0 0 1px rgba(129,115,216,.18);
+}
+
+.cv-hub .cv-select:focus-visible {
+    outline: 2px solid #8173d8;
+    outline-offset: 3px;
+}
+
+.cv-hub .cv-select-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(129,115,216,.12);
+    color: #8173d8;
+    font-size: 1.45rem;
+}
+
+.cv-hub .cv-select-text {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.cv-hub .cv-select-text strong {
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.cv-hub .cv-select-text small {
+    font-size: .78rem;
+    line-height: 1.45;
+    opacity: .75;
+}
+
+.cv-hub .cv-selected {
+    margin-left: auto;
+    color: #8173d8;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.cv-hub .cv-select.active .cv-selected {
+    opacity: 1;
+}
+
+/* Main layout */
+
+.cv-hub .cv-layout {
+    display: grid;
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.cv-hub .cv-document,
+.cv-hub .cv-preview-card {
+    border: 1px solid rgba(128,128,150,.28);
+    border-radius: 18px;
+    background: rgba(128,128,150,.055);
+    min-width: 0;
+}
+
+.cv-hub .cv-document {
+    padding: clamp(1.2rem,3vw,2rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.cv-hub .cv-document-top {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    font-size: .76rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.cv-hub .cv-document-top i {
+    font-size: 2rem;
+    color: #8173d8;
+}
+
+.cv-hub .cv-page-count {
+    margin-left: auto;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    opacity: .65;
+    white-space: nowrap;
+}
+
+/* Document identity */
+
+.cv-hub .cv-identity {
+    margin: 1.3rem 0 .85rem;
+}
+
+.cv-hub .cv-identity h3 {
+    font-size: clamp(1.35rem,2.5vw,2rem);
+    font-weight: 800;
+    margin: 0 0 .5rem;
+    color: inherit;
+}
+
+.cv-hub .cv-identity p {
+    line-height: 1.55;
+    margin: 0;
+    opacity: .85;
+}
+
+.cv-hub .cv-description {
+    font-size: .88rem;
+    line-height: 1.65;
+    opacity: .8;
+    margin-bottom: 1.25rem;
+}
+
+/* Document facts */
+
+.cv-hub .cv-facts {
+    border-top: 1px solid rgba(128,128,150,.25);
+    margin: 0 0 1.5rem;
+}
+
+.cv-hub .cv-facts div {
+    padding: .85rem 0;
+    border-bottom: 1px solid rgba(128,128,150,.22);
+}
+
+.cv-hub .cv-facts dt {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    opacity: .75;
+}
+
+.cv-hub .cv-facts dd {
+    margin: .25rem 0 0;
+    line-height: 1.5;
+    font-weight: 550;
+}
+
+/* Download actions */
+
+.cv-hub .cv-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.cv-hub .cv-actions .btn {
+    padding: .8rem 1rem;
+    font-weight: 700;
+    border-radius: 9px;
+}
+
+.cv-hub .cv-actions i {
+    margin-right: .35rem;
+}
+
+.cv-hub .cv-outline {
+    color: inherit;
+    border: 1px solid rgba(128,128,150,.6);
+}
+
+.cv-hub .cv-outline:hover {
+    background: rgba(128,128,150,.15);
+    color: inherit;
+}
+
+/* PDF preview */
+
+.cv-hub .cv-preview-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cv-hub .cv-preview-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .9rem 1rem;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.cv-hub .cv-preview-bar a,
+.cv-hub .cv-preview-footer a {
+    color: inherit;
+}
+
+.cv-hub .cv-frame {
+    display: block;
+    width: 100%;
+    flex: 1;
+    min-height: 510px;
+    border: 0;
+    background: #e3e5e9;
+}
+
+.cv-hub .cv-preview-footer {
+    padding: .7rem 1rem;
+    font-size: .78rem;
+    opacity: .85;
+}
+
+/* Responsive layout */
+
+@@media (max-width: 991px) {
+
+    .cv-hub .cv-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-hub .cv-frame {
+        min-height: 560px;
+    }
+}
+
+@@media (max-width: 575px) {
+
+    .cv-hub .cv-selector {
+        grid-template-columns: 1fr;
+        gap: .65rem;
+    }
+
+    .cv-hub .cv-select {
+        padding: .9rem 1rem;
+    }
+
+    .cv-hub .cv-select-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .cv-hub .cv-frame {
+        min-height: 380px;
+    }
+
+    .cv-hub .cv-actions .btn {
+        width: 100%;
+    }
+}
+
+@@media (prefers-reduced-motion: reduce) {
+
+    .cv-hub .cv-select,
+    .cv-hub .cv-selected {
+        transition: none;
+    }
+
+    .cv-hub .cv-select:hover {
+        transform: none;
+    }
+}
+
 </style>
 
+<script>
+(function () {
+
+    const hub = document.getElementById("cvHub");
+
+    if (!hub) return;
+
+    const documents = {
+
+        academic: {
+            path: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(academicPath)),
+            type: "ACADEMIC CV / PDF",
+            role: "AI & Cybersecurity Researcher<br>Software Programmer Analyst",
+            description: "Research experience, peer-reviewed publications, scholarly service, teaching and academic contributions.",
+            download: "Download Academic CV",
+            preview: "Academic CV preview"
+        },
+
+        industry: {
+            path: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(industryPath)),
+            type: "INDUSTRY RÉSUMÉ / PDF",
+            role: "Software Programmer Analyst<br>Full-Stack & Enterprise Software Engineering",
+            description: "Professional experience, enterprise software development, system management, technical expertise and open-source engineering.",
+            download: "Download Résumé",
+            preview: "Industry résumé preview"
+        }
+    };
+
+    const buttons = hub.querySelectorAll(".cv-select");
+
+    const documentType = hub.querySelector("#cvDocumentType");
+    const role = hub.querySelector("#cvRole");
+    const description = hub.querySelector("#cvDescription");
+
+    const academicFacts = hub.querySelector("#academicFacts");
+    const industryFacts = hub.querySelector("#industryFacts");
+
+    const download = hub.querySelector("#cvDownload");
+    const downloadText = hub.querySelector("#cvDownloadText");
+
+    const open = hub.querySelector("#cvOpen");
+    const fullscreen = hub.querySelector("#cvFullscreen");
+    const fallback = hub.querySelector("#cvFallback");
+
+    const frame = hub.querySelector("#cvFrame");
+    const previewTitle = hub.querySelector("#cvPreviewTitle");
+
+    let currentDocument = "academic";
+
+    function selectDocument(key) {
+
+        if (!documents[key] || currentDocument === key) {
+            return;
+        }
+
+        const selected = documents[key];
+
+        currentDocument = key;
+
+        buttons.forEach(function (button) {
+
+            const active = button.dataset.document === key;
+
+            button.classList.toggle("active", active);
+
+            button.setAttribute(
+                "aria-pressed",
+                active ? "true" : "false"
+            );
+        });
+
+        documentType.textContent = selected.type;
+        role.innerHTML = selected.role;
+        description.textContent = selected.description;
+
+        academicFacts.hidden = key !== "academic";
+        industryFacts.hidden = key !== "industry";
+
+        download.href = selected.path;
+        downloadText.textContent = selected.download;
+
+        open.href = selected.path;
+        fullscreen.href = selected.path;
+        fallback.href = selected.path;
+
+        previewTitle.textContent = selected.preview;
+
+        frame.title = selected.preview;
+
+        frame.src =
+            selected.path +
+            "#page=1&view=FitH&toolbar=0&navpanes=0";
+    }
+
+    buttons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            selectDocument(button.dataset.document);
+        });
+    });
+
+})();
+</script>
