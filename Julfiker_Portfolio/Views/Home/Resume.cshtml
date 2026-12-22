@@ -1,10 +1,10 @@
 
 @{
-    var academicPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Academic_CV.pdf");
-    var industryPath = Url.Content("~/files/Md_Julfiker_Ali_Jewel_Resume.pdf");
+    var academicPath = Url.Content("~/Md_JulfikerAli-AC__Resume.pdf");
+    var industryPath = Url.Content("~/Md_Julfiker_Ali__Resume.pdf");
 }
 
-<div class="cv-hub" id="cvHub">
+<div class="cv-hub" id="cvHub" data-academic-url="@academicPath" data-industry-url="@industryPath">
 
     <header class="cv-heading">
         <span class="cv-kicker">CAREER &amp; ACADEMIC PROFILE</span>
@@ -68,7 +68,7 @@
                     ACADEMIC CV / PDF
                 </span>
 
-                <span class="cv-page-count">
+                <span class="cv-page-count" aria-label="Document length">
                     2 pages
                 </span>
             </div>
@@ -127,7 +127,7 @@
                 <div>
                     <dt>Current work</dt>
                     <dd>
-                        WV DHHR · Enterprise software engineering
+                        West Virginia · Enterprise software engineering
                     </dd>
                 </div>
 
@@ -186,7 +186,7 @@
 
                 <span>
                     <i class="bi bi-file-text" aria-hidden="true"></i>
-                    <span id="cvPreviewTitle">Academic CV preview</span>
+                    <span id="cvPreviewTitle" aria-live="polite">Academic CV preview</span>
                 </span>
 
                 <a id="cvFullscreen"
@@ -565,7 +565,7 @@
     const documents = {
 
         academic: {
-            path: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(academicPath)),
+            path: hub.dataset.academicUrl,
             type: "ACADEMIC CV / PDF",
             role: "AI & Cybersecurity Researcher<br>Software Programmer Analyst",
             description: "Research experience, peer-reviewed publications, scholarly service, teaching and academic contributions.",
@@ -574,7 +574,7 @@
         },
 
         industry: {
-            path: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(industryPath)),
+            path: hub.dataset.industryUrl,
             type: "INDUSTRY RÉSUMÉ / PDF",
             role: "Software Programmer Analyst<br>Full-Stack & Enterprise Software Engineering",
             description: "Professional experience, enterprise software development, system management, technical expertise and open-source engineering.",
@@ -643,6 +643,7 @@
         previewTitle.textContent = selected.preview;
 
         frame.title = selected.preview;
+        fullscreen.setAttribute("aria-label", "Open " + selected.preview.replace(" preview", ""));
 
         frame.src =
             selected.path +
