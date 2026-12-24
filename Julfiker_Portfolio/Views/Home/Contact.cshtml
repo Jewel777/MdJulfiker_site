@@ -1,150 +1,56 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
-@{
-    ViewData["Title"] = "Contact";
-}
-
-<div class="contact-portfolio">
-    <header class="contact-heading">
-        <span class="contact-eyebrow">Professional connections</span>
-        <h2>Let's connect</h2>
-        <p>I welcome conversations about software engineering, research collaborations, scholarly activities and professional opportunities.</p>
-    </header>
-
-    <div class="contact-layout">
-        <aside class="contact-information" aria-label="Contact information">
-            <h3>Get in touch</h3>
-            <p>Connect with me directly or explore my professional and academic profiles.</p>
-
-            <a class="contact-channel" href="mailto:jewelsheikh2013@gmail.com">
-                <span class="contact-symbol"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-                <span><small>Email address</small><strong>jewelsheikh2013@gmail.com</strong></span>
-                <i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
-            </a>
-            <div class="contact-channel">
-                <span class="contact-symbol"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-                <span><small>Location</small><strong>Charleston, WV, USA</strong></span>
-            </div>
-            <a class="contact-channel" href="https://www.linkedin.com/in/md-julfiker-ali-jewel-7b1442a9/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-symbol"><i class="bi bi-linkedin" aria-hidden="true"></i></span>
-                <span><small>LinkedIn</small><strong>Professional profile</strong></span>
-                <i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
-            </a>
-            <a class="contact-channel" href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer">
-                <span class="contact-symbol"><i class="bi bi-github" aria-hidden="true"></i></span>
-                <span><small>GitHub</small><strong>Jewel777</strong></span>
-                <i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
-            </a>
-            <div class="contact-interests">
-                <h4>Areas of collaboration</h4>
-                <ul>
-                    <li>Software engineering &amp; enterprise systems</li>
-                    <li>Artificial intelligence &amp; cybersecurity research</li>
-                    <li>Academic and scholarly collaboration</li>
-                </ul>
-            </div>
-        </aside>
-
-        <div class="contact-form-panel">
-            <h3>Send me a message</h3>
-            <p>Share a few details about your inquiry.</p>
-
-            @if (TempData["SuccessMessage"] is string sm && !string.IsNullOrEmpty(sm))
-            {
-                <div class="alert alert-success" role="status">@sm</div>
-            }
-            @if (TempData["ErrorMessage"] is string em && !string.IsNullOrEmpty(em))
-            {
-                <div class="alert alert-danger" role="alert">@em</div>
-            }
-            <form asp-controller="Home" asp-action="Contact" asp-antiforgery="true" method="post" id="contactForm">
-                <input type="hidden" name="_subject" value="New Portfolio Contact" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_captcha" value="false" />
-                <div class="contact-fields">
-                    <div>
-                        <label for="Name" class="form-label">Full name</label>
-                        <input type="text" class="form-control" id="Name" name="Name" required maxlength="100" placeholder="Your full name" autocomplete="name" />
+@{ ViewData["Title"] = "Contact"; }
+<section class="rd-contact">
+    <div class="rd-contact-grid">
+        <div class="rd-intro">
+            <span class="rd-kicker"><i></i> PROFESSIONAL CONNECTIONS</span>
+            <h2>Great ideas begin with<br /><em>a conversation.</em></h2>
+            <p class="rd-lead">Let's connect about software engineering, artificial intelligence, cybersecurity research and meaningful collaborations.</p>
+            <div class="rd-direct"><span><i class="bi bi-envelope"></i> Direct email</span><div><a href="mailto:jewelsheikh2013@gmail.com">jewelsheikh2013@gmail.com</a><a class="rd-email-action" href="mailto:jewelsheikh2013@gmail.com">Email me <i class="bi bi-arrow-up-right"></i></a></div></div>
+            <p class="rd-note"><i class="bi bi-geo-alt"></i> Charleston, WV, USA <span>·</span> Open to collaboration</p>
+            <div class="rd-social"><a href="https://www.linkedin.com/in/md-julfiker-ali-jewel-7b1442a9/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i> LinkedIn <i class="bi bi-arrow-up-right"></i></a><a href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub <i class="bi bi-arrow-up-right"></i></a></div>
+        </div>
+        <div class="rd-form-wrap">
+            <div class="rd-float"><span class="rd-icon peach"><i class="bi bi-chat-dots"></i></span><span><strong>Direct connection</strong><small>Research &amp; professional inquiries</small></span></div>
+            <div class="rd-form-panel">
+                <span class="rd-kicker">START A CONVERSATION</span>
+                <h3>Send me a message</h3>
+                <p>Share a few details about your inquiry.</p>
+                @if (TempData["SuccessMessage"] is string sm && !string.IsNullOrEmpty(sm)) { <div class="alert alert-success" role="status">@sm</div> }
+                @if (TempData["ErrorMessage"] is string em && !string.IsNullOrEmpty(em)) { <div class="alert alert-danger" role="alert">@em</div> }
+                <form asp-controller="Home" asp-action="Contact" asp-antiforgery="true" method="post" id="contactForm">
+                    <input type="hidden" name="_subject" value="New Portfolio Contact" />
+                    <input type="hidden" name="_template" value="table" />
+                    <input type="hidden" name="_captcha" value="false" />
+                    <div class="rd-fields">
+                        <div><label for="Name">Full name</label><input id="Name" name="Name" type="text" required maxlength="100" autocomplete="name" placeholder="Your full name" /></div>
+                        <div><label for="Email">Email address</label><input id="Email" name="Email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" /></div>
                     </div>
-                    <div>
-                        <label for="Email" class="form-label">Email address</label>
-                        <input type="email" class="form-control" id="Email" name="Email" required maxlength="254" placeholder="you@example.com" autocomplete="email" />
-                    </div>
-                </div>
-                <div class="contact-message-field">
-                    <label for="Message" class="form-label">Your message</label>
-                    <textarea class="form-control" id="Message" name="Message" rows="7" required maxlength="5000" placeholder="Tell me about your inquiry or collaboration idea..."></textarea>
-                </div>
-                <div class="d-none" aria-hidden="true">
-                    <label for="Website">Website</label>
-                    <input type="text" id="Website" name="Website" tabindex="-1" autocomplete="off" />
-                    <label for="ContactHoney">Leave this field empty</label>
-                    <input type="text" id="ContactHoney" name="_honey" tabindex="-1" autocomplete="off" />
-                </div>
-                <p class="contact-privacy"><i class="bi bi-shield-check" aria-hidden="true"></i> Your details are used to respond to your inquiry. <a href="/#privacy">Privacy policy</a></p>
-                <button type="submit" class="btn btn-warning contact-submit" id="sendBtn"><i class="bi bi-send" aria-hidden="true"></i> <span>Send message</span></button>
-            </form>
+                    <label for="Message">Your message</label>
+                    <textarea id="Message" name="Message" rows="6" required maxlength="5000" placeholder="Tell me what you have in mind..."></textarea>
+                    <div hidden aria-hidden="true"><label for="Website">Website</label><input id="Website" name="Website" tabindex="-1" autocomplete="off" /><label for="ContactHoney">Leave empty</label><input id="ContactHoney" name="_honey" tabindex="-1" autocomplete="off" /></div>
+                    <button type="submit" id="sendBtn"><span>Send message</span><i class="bi bi-arrow-up-right"></i></button>
+                    <p class="rd-privacy"><i class="bi bi-shield-check"></i> Your details are used to respond to your inquiry. <a href="/#privacy">Privacy policy</a></p>
+                </form>
+            </div>
         </div>
     </div>
-</div>
-
+    <div class="rd-bottom"><span class="rd-kicker">AREAS OF COLLABORATION</span><h3>Build something meaningful together.</h3><div class="rd-topics">
+        <article><span class="rd-icon peach"><i class="bi bi-code-slash"></i></span><small>01 / ENGINEERING</small><h4>Software &amp; enterprise systems</h4><p>Modernization, application development and reliable software architecture.</p></article>
+        <article><span class="rd-icon purple"><i class="bi bi-shield-check"></i></span><small>02 / RESEARCH</small><h4>AI &amp; cybersecurity</h4><p>Intelligent security systems, machine learning and critical infrastructure.</p></article>
+        <article><span class="rd-icon peach"><i class="bi bi-journal-text"></i></span><small>03 / ACADEMIA</small><h4>Scholarly collaboration</h4><p>Research partnerships, peer review and academic exchange.</p></article>
+    </div></div>
+</section>
 <style>
-    .contact-portfolio { max-width: 1140px; margin: 0 auto; color: var(--ink); }
-    .contact-portfolio .contact-heading { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-    .contact-portfolio .contact-eyebrow { display: block; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    #contact .contact-portfolio .contact-heading h2, .contact-portfolio .contact-heading h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; font-weight: 800; margin: .35rem 0 .6rem !important; padding: 0 !important; border: 0 !important; color: var(--ink); }
-    #contact .contact-portfolio .contact-heading h2::before { content: none; }
-    .contact-portfolio p { color: var(--ink-soft); margin: 0; }
-    .contact-portfolio .contact-heading p { max-width: 760px; }
-    .contact-portfolio .contact-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
-    .contact-portfolio .contact-information, .contact-portfolio .contact-form-panel { min-width: 0; }
-    .contact-portfolio h3 { font-size: 1.3rem; font-weight: 750; letter-spacing: -.025em; margin: 0 0 .55rem; }
-    .contact-portfolio .contact-information > p, .contact-portfolio .contact-form-panel > p { font-size: .91rem; margin-bottom: 1.4rem; }
-    .contact-portfolio .contact-channel { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-    .contact-portfolio .contact-symbol { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 1.15rem; }
-    .contact-portfolio .contact-channel small { display: block; color: var(--muted); font-size: .74rem; }
-    .contact-portfolio .contact-channel strong { display: block; font-size: .89rem; font-weight: 650; overflow-wrap: anywhere; }
-    .contact-portfolio .contact-arrow { color: var(--muted); font-size: .85rem; }
-    .contact-portfolio a.contact-channel:hover strong, .contact-portfolio a.contact-channel:hover .contact-arrow { color: var(--accent); }
-    .contact-portfolio .contact-interests { margin-top: 1.7rem; }
-    .contact-portfolio .contact-interests h4 { font-size: .85rem; font-weight: 750; margin-bottom: .65rem; }
-    .contact-portfolio .contact-interests ul { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: .87rem; }
-    .contact-portfolio .contact-interests li { margin-bottom: .35rem; }
-    .contact-portfolio .contact-interests li::marker { color: var(--accent); }
-    .contact-portfolio .contact-form-panel { padding: clamp(1.1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-lg, 22px); background: var(--surface-soft); box-shadow: var(--inset); }
-    .contact-portfolio .contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .contact-portfolio .form-label { font-size: .83rem; margin-bottom: .5rem; }
-    .contact-portfolio .form-control { width: 100%; min-width: 0; font-size: .92rem; }
-    .contact-portfolio .contact-message-field { margin-top: 1.2rem; }
-    .contact-portfolio textarea { resize: vertical; min-height: 160px; }
-    .contact-portfolio .contact-privacy { margin: 1.1rem 0; font-size: .76rem; line-height: 1.65; color: var(--muted); }
-    .contact-portfolio .contact-privacy i { color: var(--accent); }
-    .contact-portfolio .contact-submit { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .75rem 1.5rem; }
-    @@media (max-width: 991.98px) {
-        .contact-portfolio .contact-layout { grid-template-columns: 1fr; }
-    }
-    @@media (max-width: 575.98px) {
-        .contact-portfolio .contact-fields { grid-template-columns: 1fr; }
-        .contact-portfolio .contact-submit { width: 100%; }
-        .contact-portfolio .contact-channel { gap: 9px; }
-        .contact-portfolio .contact-heading { margin-bottom: 1.3rem; }
-    }
+#contact .rd-contact,.rd-contact{--rd-ink:#263043;--rd-muted:#667080;--rd-purple:#8766ad;--rd-glass:rgba(255,255,255,.48);--rd-edge:rgba(255,255,255,.8);position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;border-radius:26px;padding:clamp(28px,5vw,80px) clamp(22px,5.5vw,90px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--rd-ink);background:radial-gradient(ellipse at 0% 0%,#f2d9c8 0%,transparent 53%),radial-gradient(ellipse at 100% 0%,#d9c8ed 0%,transparent 58%),linear-gradient(145deg,#f5f1ee,#eeedf3 65%,#f1eef2);}
+.rd-contact *{box-sizing:border-box}.rd-contact-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(30px,6vw,90px);align-items:center;min-height:450px}.rd-contact .rd-kicker{display:block;font-size:10px;font-weight:750;letter-spacing:.19em;color:var(--rd-purple);line-height:1.6}.rd-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef9a55;box-shadow:0 0 10px #ef9a55;margin-right:6px}
+#contact .rd-contact .rd-intro h2,.rd-contact .rd-intro h2{font-size:clamp(38px,4.5vw,68px);font-weight:750;line-height:1.06;letter-spacing:-.065em;margin:23px 0!important;padding:0!important;border:0!important;color:var(--rd-ink);text-align:left}.rd-intro h2::before,.rd-intro h2::after{display:none!important}.rd-intro h2 em{font-style:normal;background:linear-gradient(100deg,#d98450,#9a6cbd 90%);background-clip:text;-webkit-background-clip:text;color:transparent}.rd-contact p{color:var(--rd-muted);line-height:1.75;margin:0}.rd-contact .rd-lead{font-size:14px;max-width:490px;margin-bottom:28px}
+.rd-direct,.rd-form-panel,.rd-float,.rd-topics article{background:var(--rd-glass);border:1px solid var(--rd-edge);box-shadow:0 18px 38px rgba(63,47,82,.10),inset 0 1px 0 rgba(255,255,255,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.rd-direct{padding:16px;border-radius:20px;max-width:540px}.rd-direct>span{display:block;font-size:11px;font-weight:650;margin-bottom:10px}.rd-direct>div{display:flex;gap:8px;align-items:center}.rd-direct>div>a:first-child{flex:1;min-width:0;overflow-wrap:anywhere;padding:13px 10px;border-radius:10px;background:rgba(255,255,255,.42);color:var(--rd-muted);font-size:12px;text-decoration:none;box-shadow:inset 0 1px 5px #9992}.rd-contact .rd-email-action,.rd-contact #sendBtn{background:linear-gradient(120deg,#ffb56d,#f47b30);color:#fff;border:1px solid #ffc38a;border-radius:12px;padding:12px 16px;font-weight:700;font-size:12px;white-space:nowrap;text-decoration:none;box-shadow:0 7px 18px #f58b4255,inset 0 1px 1px #fff7;cursor:pointer}.rd-contact .rd-note{font-size:11px;margin:14px 0}.rd-note i,.rd-note span{color:var(--rd-purple)}.rd-social{display:flex;gap:10px;flex-wrap:wrap}.rd-social a{font-size:12px;font-weight:650;color:var(--rd-purple);background:var(--rd-glass);border:1px solid var(--rd-edge);padding:9px 12px;border-radius:10px;text-decoration:none}
+.rd-form-wrap{position:relative;min-width:0;margin:20px 0}.rd-form-panel{border-radius:26px;padding:clamp(22px,3vw,36px)}.rd-float{position:absolute;right:-12px;top:-24px;z-index:2;display:flex;gap:10px;align-items:center;padding:9px 13px;border-radius:16px;background:rgba(250,247,252,.86)}.rd-float strong{display:block;font-size:11px}.rd-float small{font-size:9px;color:var(--rd-muted)}.rd-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;flex-shrink:0;font-size:17px}.rd-icon.peach{background:#f7e5d9;color:#d88b52}.rd-icon.purple{background:#e9e0f4;color:#936abf}.rd-form-panel h3{font-size:24px;font-weight:720;letter-spacing:-.04em;margin:12px 0 5px;color:var(--rd-ink)}.rd-form-panel>p{font-size:12px;margin-bottom:22px}.rd-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.rd-fields>div{min-width:0}.rd-form-panel label{display:block;font-size:11px;font-weight:650;margin-bottom:7px}.rd-form-panel input:not([type=hidden]),.rd-form-panel textarea{width:100%;min-width:0;background:rgba(255,255,255,.43);border:1px solid var(--rd-edge);border-radius:11px;padding:12px;color:var(--rd-ink);font:inherit;font-size:12px;box-shadow:inset 0 2px 7px #45365a0a}.rd-form-panel input::placeholder,.rd-form-panel textarea::placeholder{color:var(--rd-muted);opacity:.85}.rd-form-panel textarea{resize:vertical;min-height:125px}.rd-contact #sendBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:43px}.rd-contact #sendBtn:disabled{opacity:.65;cursor:wait}.rd-contact .rd-privacy{font-size:10px;margin-top:12px}.rd-privacy a{color:inherit;text-decoration:underline}.rd-contact a:focus-visible,.rd-contact button:focus-visible,.rd-contact input:focus-visible,.rd-contact textarea:focus-visible{outline:2px solid #a77bd0;outline-offset:3px}
+.rd-bottom{max-width:1200px;margin:clamp(48px,6vw,80px) auto 0;text-align:center}.rd-bottom h3{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.045em;font-weight:720;margin:12px 0 25px;color:var(--rd-ink)}.rd-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;text-align:left}.rd-topics article{border-radius:20px;padding:23px}.rd-topics small{display:block;margin-top:18px;font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--rd-purple)}.rd-topics h4{font-size:15px;font-weight:700;margin:9px 0;color:var(--rd-ink)}.rd-topics p{font-size:12px}.rd-contact a,.rd-contact button{transition:transform .2s,box-shadow .2s}.rd-social a:hover,.rd-email-action:hover,.rd-contact #sendBtn:hover{transform:translateY(-2px)}
+html[data-theme="dark"] .rd-contact,body[data-theme="dark"] .rd-contact,html[data-bs-theme="dark"] .rd-contact,body.dark .rd-contact,body.dark-mode .rd-contact{--rd-ink:#f1edf8;--rd-muted:#c1b9ce;--rd-purple:#c5a8ed;--rd-glass:rgba(255,255,255,.07);--rd-edge:rgba(255,255,255,.15);background:radial-gradient(ellipse at 0 0,#47332f,transparent 55%),radial-gradient(ellipse at 100% 0,#403255,transparent 60%),#20212c}.rd-contact .rd-form-panel input:not([type=hidden]),.rd-contact .rd-form-panel textarea,.rd-contact .rd-direct>div>a:first-child{background:var(--rd-glass)}html[data-theme="dark"] .rd-float,body[data-theme="dark"] .rd-float,html[data-bs-theme="dark"] .rd-float,body.dark .rd-float,body.dark-mode .rd-float{background:#393346}
+@@media(max-width:900px){.rd-contact-grid{grid-template-columns:1fr;min-height:0}.rd-form-wrap{margin-top:24px}.rd-float{right:0}.rd-topics{grid-template-columns:1fr}}@@media(max-width:540px){.rd-contact{padding:24px 16px}.rd-fields{grid-template-columns:1fr}.rd-intro h2 br{display:none}.rd-direct>div{flex-wrap:wrap}.rd-direct>div>a:first-child{flex-basis:100%}.rd-form-panel{padding:20px}.rd-float{position:relative;top:auto;margin-bottom:10px;width:fit-content}}@@media(prefers-reduced-motion:reduce){.rd-contact *{transition:none!important}}
 </style>
-
 <script>
-(function () {
-    const form = document.getElementById('contactForm');
-    const button = document.getElementById('sendBtn');
-    if (!form || !button) return;
-    const label = button.querySelector('span');
-    form.addEventListener('submit', function () {
-        if (!form.checkValidity()) return;
-        button.disabled = true;
-        if (label) label.textContent = 'Sending…';
-    });
-    window.addEventListener('pageshow', function () {
-        button.disabled = false;
-        if (label) label.textContent = 'Send message';
-    });
-})();
+(function(){const form=document.getElementById('contactForm'),button=document.getElementById('sendBtn');if(!form||!button)return;const label=button.querySelector('span');form.addEventListener('submit',function(){if(!form.checkValidity())return;button.disabled=true;label.textContent='Sending…';});window.addEventListener('pageshow',function(){button.disabled=false;label.textContent='Send message';});})();
 </script>
