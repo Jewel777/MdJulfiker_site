@@ -4,35 +4,66 @@
     ViewData["Title"] = "Accomplishments";
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="text-center fw-bold mb-4 text-warning border-bottom pb-2">Accomplishments</h2>
+        @{
+            // Update counts here; dashboard total is calculated automatically.
+            var reviews = new[] {
+                new { Publisher = "Springer Nature / BMC", Name = "Plant Methods", Count = 4, Year = "2026", Accent = "#0d9488", Url = "https://link.springer.com/journal/13007" },
+                new { Publisher = "IEEE Signal Processing Society", Name = "Transactions on Information Forensics and Security (T-IFS)", Count = 3, Year = "2026", Accent = "#3686ce", Url = "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security" },
+                new { Publisher = "IEEE Communications Society", Name = "Transactions on Machine Learning in Communications and Networking (TMLCN)", Count = 1, Year = "2026", Accent = "#3686ce", Url = "https://www.comsoc.org/publications/journals/ieee-tmlcn" },
+                new { Publisher = "Wisdom Academic Publishing", Name = "Transactions on Computing Science (TCS)", Count = 1, Year = "2026", Accent = "#8b5cf6", Url = "https://system.wisacad-pub.com/index.php/tcs" },
+                // Asia Pacific count assumed to be one; adjust if necessary.
+                new { Publisher = "Asia Pacific Academy of Science", Name = "Business and Management Theory and Practice", Count = 1, Year = "", Accent = "#c58a36", Url = "https://aber.apacsci.com/index.php/BMTP/" },
+                new { Publisher = "IEEE", Name = "Energy Conversion Congress & Exposition (ECCE)", Count = 5, Year = "2026", Accent = "#3686ce", Url = "https://www.ieee-ecce.org/2026/" },
+                new { Publisher = "IEEE Power & Energy Society", Name = "Innovative Smart Grid Technologies – Latin America (ISGT-LA)", Count = 1, Year = "2025", Accent = "#3686ce", Url = "https://ieee-pes.org/calendar/2025-ieee-pes-isgt-latin-america/" }
+            };
+            var totalReviews = 0;
+            foreach (var review in reviews) { totalReviews += review.Count; }
+            var bookChapters = 15;
+        }
+
+<div class="ra-shell">
+    <header class="ra-hero">
+        <div class="ra-intro">
+            <div class="ra-kicker"><i></i> PROFESSIONAL &amp; SCHOLARLY CONTRIBUTIONS</div>
+            <h2>Accomplishments.<br/><span>Beyond the code.</span></h2>
+            <p>Peer review, technical publishing, professional development and contributions to the research community.</p>
+        </div>
+        <aside class="ra-summary" aria-label="Contribution overview">
+            <div class="ra-kicker">CONTRIBUTION OVERVIEW</div>
+            <h3>Scholarly &amp; professional activity</h3>
+            <div class="ra-stat"><strong>@totalReviews</strong><span>Papers reviewed</span></div>
+            <div class="ra-stat"><strong>@bookChapters</strong><span>Book chapters reviewed</span></div>
+            <div class="ra-stat"><strong>46</strong><span>Credential records</span></div>
+            <a href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science profile ↗</a>
+        </aside>
+    </header>
 
     <!-- Filter (chip buttons on desktop, dropdown on mobile) -->
     <div class="sticky-filter mb-4">
         <!-- Desktop / tablet -->
         <div class="d-none d-md-block">
             <!-- Chip bar (keeps same id and .filter-btn class so existing JS works) -->
-            <div id="accomplishment-filter-buttons" class="chipbar chipbar-wrap" role="tablist" aria-label="Accomplishments filter">
+            <div id="accomplishment-filter-buttons" class="chipbar chipbar-wrap" role="group" aria-label="Accomplishments filter">
                 <button class="chip chip-sm filter-btn active" data-filter="all" type="button">
-                    <span class="chip-icon">✨</span><span class="chip-label">Show All</span>
+                    <span class="chip-icon"><i class="bi bi-grid" aria-hidden="true"></i></span><span class="chip-label">Show All</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="certification" type="button">
-                    <span class="chip-icon">🎓</span><span class="chip-label">Training &amp; Certs</span>
+                    <span class="chip-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span><span class="chip-label">Training &amp; Certs</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="membership" type="button">
-                    <span class="chip-icon">👥</span><span class="chip-label">Memberships</span>
+                    <span class="chip-icon"><i class="bi bi-people" aria-hidden="true"></i></span><span class="chip-label">Memberships</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="volunteer" type="button">
-                    <span class="chip-icon">🙌</span><span class="chip-label">Mentorship/Volunteer</span>
+                    <span class="chip-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span><span class="chip-label">Mentorship/Volunteer</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="presentation" type="button">
-                    <span class="chip-icon">🎤</span><span class="chip-label">Presentations &amp; Talks</span>
+                    <span class="chip-icon"><i class="bi bi-mic" aria-hidden="true"></i></span><span class="chip-label">Presentations &amp; Talks</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="peerreview" type="button">
-                    <span class="chip-icon">🧐</span><span class="chip-label">Peer Review</span>
+                    <span class="chip-icon"><i class="bi bi-journal-check" aria-hidden="true"></i></span><span class="chip-label">Peer Review</span>
                 </button>
                 <button class="chip chip-sm filter-btn" data-filter="award" type="button">
-                    <span class="chip-icon">🎖️</span><span class="chip-label">Awards</span>
+                    <span class="chip-icon"><i class="bi bi-award" aria-hidden="true"></i></span><span class="chip-label">Awards</span>
                 </button>
             </div>
         </div>
@@ -57,34 +88,6 @@
     <div class="row g-4" id="accomplishment-grid">
 
         <!-- Academic service and peer review -->
-        @{
-            // Update counts here; dashboard total is calculated automatically.
-            var reviews = new[] {
-                new { Publisher = "Springer Nature / BMC", Name = "Plant Methods", Count = 4, Year = "2026", Accent = "#0d9488", Url = "https://link.springer.com/journal/13007" },
-                new { Publisher = "IEEE Signal Processing Society", Name = "Transactions on Information Forensics and Security (T-IFS)", Count = 3, Year = "2026", Accent = "#3686ce", Url = "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security" },
-                new { Publisher = "IEEE Communications Society", Name = "Transactions on Machine Learning in Communications and Networking (TMLCN)", Count = 1, Year = "2026", Accent = "#3686ce", Url = "https://www.comsoc.org/publications/journals/ieee-tmlcn" },
-                new { Publisher = "Wisdom Academic Publishing", Name = "Transactions on Computing Science (TCS)", Count = 1, Year = "2026", Accent = "#8b5cf6", Url = "https://system.wisacad-pub.com/index.php/tcs" },
-                // Asia Pacific count assumed to be one; adjust if necessary.
-                new { Publisher = "Asia Pacific Academy of Science", Name = "Business and Management Theory and Practice", Count = 1, Year = "", Accent = "#c58a36", Url = "https://aber.apacsci.com/index.php/BMTP/" },
-                new { Publisher = "IEEE", Name = "Energy Conversion Congress & Exposition (ECCE)", Count = 5, Year = "2026", Accent = "#3686ce", Url = "https://www.ieee-ecce.org/2026/" },
-                new { Publisher = "IEEE Power & Energy Society", Name = "Innovative Smart Grid Technologies – Latin America (ISGT-LA)", Count = 1, Year = "2025", Accent = "#3686ce", Url = "https://ieee-pes.org/calendar/2025-ieee-pes-isgt-latin-america/" }
-            };
-            var totalReviews = 0;
-            foreach (var review in reviews) { totalReviews += review.Count; }
-            var bookChapters = 15;
-        }
-        <div class="col-12 peerreview" data-ac-card>
-            <div class="activity-card pr-feature pr-dashboard">
-                <div class="pr-section-heading">
-                    <div><div class="pr-kicker">ACADEMIC SERVICE</div><h3 class="pr-title">Peer Review &amp; Scholarly Contributions</h3></div>
-                    <a class="pr-link" href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science profile ↗</a>
-                </div>
-                <div class="pr-metrics" aria-label="Academic review totals">
-                    <div><strong>@totalReviews</strong><span>Papers Reviewed</span></div>
-                    <div><strong>@bookChapters</strong><span>Book Chapters Reviewed</span></div>
-                </div>
-            </div>
-        </div>
         <div class="col-12 peerreview" data-ac-card>
             <div class="activity-card pr-feature pr-editorial">
                 <div class="pr-kicker">FEATURED CONTRIBUTION · SPRINGER NATURE / APRESS</div>
@@ -145,7 +148,7 @@
         <div class="col-md-6 presentation">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🎤</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-mic" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Presentation</span>
                 </div>
                 <div class="ac-body">
@@ -164,7 +167,7 @@
         <div class="col-md-6 presentation">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🎤</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-mic" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Presentation</span>
                 </div>
                 <div class="ac-body">
@@ -183,7 +186,7 @@
         <div class="col-md-6 presentation">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🎨</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-easel" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Poster</span>
                 </div>
                 <div class="ac-body">
@@ -203,7 +206,7 @@
         <div class="col-md-6 volunteer">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🙌</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-person-check" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Volunteer</span>
                 </div>
                 <div class="ac-body">
@@ -218,7 +221,7 @@
         <div class="col-md-6 volunteer">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🙌</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-person-check" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Mentorship</span>
                 </div>
                 <div class="ac-body">
@@ -233,7 +236,7 @@
         <div class="col-md-6 volunteer">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🙋‍♂️</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-person-check" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Volunteer</span>
                 </div>
                 <div class="ac-body">
@@ -270,7 +273,7 @@
         <div class="col-md-6 membership">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">👥</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Membership</span>
                 </div>
                 <div class="ac-body">
@@ -283,7 +286,7 @@
         <div class="col-md-6 membership">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">👥</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Membership</span>
                 </div>
                 <div class="ac-body">
@@ -296,7 +299,7 @@
         <div class="col-md-6 membership">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">👥</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Membership</span>
                 </div>
                 <div class="ac-body">
@@ -309,7 +312,7 @@
         <div class="col-md-6 membership">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">👥</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Membership</span>
                 </div>
                 <div class="ac-body">
@@ -322,7 +325,7 @@
         <div class="col-md-6 membership">
             <div class="activity-card">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🤝</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Membership</span>
                 </div>
                 <div class="ac-body">
@@ -336,7 +339,7 @@
         <div class="col-md-6 award">
             <div class="activity-card ac-highlight">
                 <div class="ac-head">
-                    <span class="ac-icon" aria-hidden="true">🎖️</span>
+                    <span class="ac-icon" aria-hidden="true"><i class="bi bi-award" aria-hidden="true"></i></span>
                     <span class="badge ac-badge">Award</span>
                 </div>
                 <div class="ac-body">
@@ -350,129 +353,7 @@
 </div>
 
 <!-- Section-local styles -->
-<style media="not all">
-    /* Chip bar: allow wrapping and center alignment so all buttons are visible */
-    .chipbar {
-        display: flex;
-        gap: 10px;
-        padding: 6px 2px;
-        scrollbar-width: thin;
-    }
-    .chipbar-wrap {
-        flex-wrap: wrap;
-        justify-content: center;
-        row-gap: 8px;
-        column-gap: 8px;
-    }
 
-    /* Compact chips */
-    .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border-radius: 9999px;
-        border: 1px solid rgba(255,255,255,.14);
-        background: rgba(255,255,255,.04);
-        color: #f7f7f7;
-        font-weight: 600;
-        letter-spacing: .15px;
-        white-space: nowrap;
-        transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .chip-sm {
-        padding: 7px 12px;          /* tighter */
-        gap: 6px;                   /* tighter */
-        font-size: .92rem;          /* slightly smaller text */
-        line-height: 1.1;
-    }
-    .chip:hover {
-        transform: translateY(-1px);
-        border-color: rgba(255,106,0,.55);
-        box-shadow: 0 6px 16px rgba(255,106,0,.25);
-    }
-    .chip:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 2px rgba(255,255,255,.5), 0 0 0 6px rgba(255,106,0,.45);
-    }
-    .chip.active {
-        background: linear-gradient(180deg, rgba(255,106,0,.95), rgba(255,106,0,.85));
-        border-color: rgba(255,106,0,1);
-        color: #1a1a1a;
-        box-shadow: 0 10px 22px rgba(255,106,0,.45);
-    }
-    .chip-icon { font-size: .95rem; line-height: 1; }
-    .chip-label { font-size: .92rem; }
-
-    /* Card base */
-    .activity-card {
-        background-color: #121212;
-        color: #f1f1f1;
-        padding: 16px 18px;
-        border-radius: 16px;
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-        box-shadow: 0 4px 12px rgba(255,106,0,.10);
-        border: 1px solid rgba(255,255,255,0.05);
-        min-height: 160px;
-    }
-    .activity-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 28px rgba(255,106,0,.30);
-        border-color: rgba(255,255,255,0.12);
-    }
-
-    /* Award highlight */
-    .ac-highlight {
-        background: radial-gradient(120% 120% at 0% 0%, rgba(255,106,0,.18), transparent 60%),
-                    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.00));
-        border: 1px solid rgba(255,106,0,.35);
-        box-shadow: 0 12px 32px rgba(255,106,0,.35);
-    }
-
-    /* Card header */
-    .ac-head {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 6px;
-    }
-    .ac-icon {
-        display: inline-flex;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        background: rgba(255,255,255,.06);
-        box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
-    }
-    .ac-badge {
-        --bs-badge-padding-x: .5rem;
-        --bs-badge-padding-y: .35rem;
-        --bs-badge-font-size: .72rem;
-        --bs-badge-border-radius: 9999px;
-        background: #ffd7b3;
-        color: #3b2a14;
-        border: 1px solid rgba(0,0,0,.07);
-        letter-spacing: .2px;
-    }
-
-    .ac-body strong { display: inline-block; margin-bottom: 4px; }
-    .ac-desc { margin: 0; opacity: .88; }
-
-    .sticky-filter { position: sticky; top: calc(var(--nav-h, 84px)); z-index: 5; }
-
-    /* Media query (double at for Razor) */
-    @@media (max-width: 420px) {
-        #accomplishments h2 { font-size: 1.45rem; overflow-wrap: anywhere; }
-        .activity-card { padding: 14px 14px; }
-        .ac-icon { width: 28px; height: 28px; font-size: 1rem; }
-        .chip-sm { padding: 6px 10px; font-size: .9rem; }
-        .chip-icon { font-size: .9rem; }
-        .chipbar-wrap { row-gap: 6px; column-gap: 6px; }
-    }
-</style>
 
 <!-- Active, scoped academic-service styles; legacy styles remain unchanged. -->
 <style>
@@ -559,15 +440,13 @@
 
     function setActiveButtonByValue(val) {
       if (!buttons.length) return;
-      buttons.forEach(function (b) { b.classList.remove('active'); });
+      buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       var match = buttons.find(function (b) {
         return (b.getAttribute('data-filter') || '').toLowerCase() === (val || 'all').toLowerCase();
       });
       (match || buttons[0]).classList.add('active');
-      if (match && match.scrollIntoView) {
-        // keep selected chip in view if it wraps to a new line
-        match.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-      }
+      (match || buttons[0]).setAttribute('aria-pressed', 'true');
+
     }
 
     function setSelectValue(val) {
@@ -594,6 +473,7 @@
     }
 
     function updateAll(val, shouldSave) {
+      if (!buttons.some(function(b){ return b.dataset.filter === val; })) val = "all";
       applyFilter(val);
       setActiveButtonByValue(val);
       setSelectValue(val);
@@ -732,4 +612,43 @@ slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
     #accomplishment-grid .pr-book-evidence a { display:block; border-radius:14px; overflow:hidden; }
     #accomplishment-grid .pr-book-evidence img { display:block; width:100%; height:auto; border-radius:14px; cursor:zoom-in; }
     #accomplishment-grid .pr-book-evidence figcaption { font-size:.78rem; margin-top:10px; opacity:.8; line-height:1.5; }
+</style>
+<style>
+/* RepoDoctor-inspired, section-scoped design system. */
+.ra-shell {
+ --ra-ink:#253249; --ra-muted:#647084; --ra-purple:#7955a7;
+ --ra-glass:rgba(255,255,255,.48); --ra-border:rgba(255,255,255,.84);
+ --ra-shadow:0 18px 42px rgba(50,42,75,.09),inset 0 1px 0 rgba(255,255,255,.8);
+ color:var(--ra-ink); font-family:Geist,Arial,sans-serif;
+ padding:clamp(22px,5vw,84px); border-radius:26px; isolation:isolate;
+ background:radial-gradient(ellipse at 0% 0%,#f5d9bf 0,transparent 36%),radial-gradient(ellipse at 100% 0%,#d7c5eb 0,transparent 38%),#eeedf1;
+}
+[data-bs-theme="dark"] .ra-shell, [data-theme="dark"] .ra-shell, .dark .ra-shell, body.dark-mode .ra-shell {
+ --ra-ink:#f0edf7;--ra-muted:#b9b5c7;--ra-purple:#c5a5ed;--ra-glass:rgba(255,255,255,.07);--ra-border:rgba(255,255,255,.14);--ra-shadow:0 18px 42px #0003,inset 0 1px 0 #ffffff12;
+ background:radial-gradient(ellipse at 0% 0%,#51372f,transparent 38%),radial-gradient(ellipse at 100% 0%,#403151,transparent 42%),#20212b;
+}
+.ra-shell *{box-sizing:border-box}
+.ra-shell .ra-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:clamp(28px,6vw,88px);align-items:center;margin:0 auto 58px;max-width:1280px}
+.ra-shell .ra-kicker,.ra-shell #accomplishment-grid .pr-kicker{font-size:10px;font-weight:750;letter-spacing:.16em;color:var(--ra-purple);text-transform:uppercase;opacity:1}
+.ra-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ed9957;margin-right:7px;box-shadow:0 0 9px #ed9957}
+#accomplishments .ra-shell .ra-intro h2,.ra-shell .ra-intro h2{font-size:clamp(34px,4.4vw,68px)!important;line-height:1.04!important;letter-spacing:-.065em!important;font-weight:800!important;color:var(--ra-ink)!important;border:0!important;padding:0!important;margin:24px 0 20px!important;text-align:left!important}
+.ra-shell .ra-intro h2::before,.ra-shell .ra-intro h2::after{display:none!important}
+.ra-shell .ra-intro h2 span{background:linear-gradient(100deg,#df8651,#9863bf);background-clip:text;-webkit-background-clip:text;color:transparent}
+.ra-shell p{color:var(--ra-muted);line-height:1.7}.ra-intro p{max-width:53ch;font-size:15px}
+.ra-shell .ra-summary,.ra-shell #accomplishment-grid .activity-card,.ra-shell .sticky-filter{background:var(--ra-glass)!important;border:1px solid var(--ra-border)!important;box-shadow:var(--ra-shadow)!important;border-radius:22px!important;backdrop-filter:blur(20px);color:var(--ra-ink)!important}
+.ra-summary{padding:28px;position:relative}.ra-summary h3{font-size:18px;margin:12px 0 20px;color:var(--ra-ink);font-weight:750;letter-spacing:-.025em}
+.ra-stat{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ra-ink) 10%,transparent)}.ra-stat strong{font-size:34px;letter-spacing:-.06em;min-width:54px;line-height:1.1}.ra-stat span{font-size:13px;color:var(--ra-muted)}.ra-summary a{display:inline-block;margin-top:20px;color:var(--ra-purple);font-size:12px;font-weight:650}
+.ra-shell .sticky-filter{position:relative;top:auto;z-index:2;padding:10px;max-width:1280px;margin:0 auto 36px!important;border-radius:16px!important}
+.ra-shell .chipbar{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.ra-shell .chip{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid transparent;background:transparent;color:var(--ra-muted);font-size:12px;font-weight:650;border-radius:10px;cursor:pointer;transition:background .2s,transform .2s}.ra-shell .chip.active{background:var(--ra-glass);border-color:var(--ra-border);color:var(--ra-purple);box-shadow:0 4px 12px #44335b15}.ra-shell .chip:hover{background:var(--ra-glass);transform:translateY(-1px)}
+.ra-shell #accomplishment-grid{max-width:1280px;margin:0 auto;--bs-gutter-x:18px;--bs-gutter-y:18px}.ra-shell #accomplishment-grid .activity-card{height:100%;padding:26px;min-height:0;transition:transform .2s,box-shadow .2s}.ra-shell #accomplishment-grid .activity-card:hover{transform:translateY(-2px)}
+.ra-shell #accomplishment-grid .pr-editorial{padding:clamp(22px,3.5vw,44px)}.ra-shell #accomplishment-grid .pr-editorial .pr-feature-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);margin-top:22px}.ra-shell #accomplishment-grid .pr-editorial .pr-title{font-size:clamp(24px,2.8vw,42px);line-height:1.12;letter-spacing:-.045em;font-weight:800;color:var(--ra-ink)}
+.ra-shell #accomplishment-grid .pr-book-evidence img{width:100%;height:auto;object-fit:contain;max-height:none}.ra-shell #accomplishment-grid .pr-book-evidence a{background:var(--ra-glass);border:1px solid var(--ra-border);padding:8px;box-shadow:var(--ra-shadow)}
+.ra-shell #accomplishment-grid .pr-section-heading{padding:24px 0 6px}.ra-shell #accomplishment-grid .pr-section-heading h3{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em;font-weight:750;color:var(--ra-ink)}
+.ra-shell #accomplishment-grid .pr-review{min-height:185px}.ra-shell #accomplishment-grid .pr-count{border:0;background:linear-gradient(135deg,#f2b47738,#ad83d938);color:var(--ra-ink);border-radius:12px}.ra-shell #accomplishment-grid .pr-title{color:var(--ra-ink);letter-spacing:-.025em}.ra-shell #accomplishment-grid .pr-meta{color:var(--ra-muted);opacity:1}.ra-shell #accomplishment-grid .pr-link{color:var(--ra-purple);text-decoration:none}.ra-shell #accomplishment-grid .pr-action{background:linear-gradient(110deg,#ffb36b,#f47e32);border:1px solid #ffbd87;color:#342215;box-shadow:0 8px 20px #ed92543d;border-radius:11px;padding:12px 17px}.ra-shell #accomplishment-grid .pr-annual-figure{max-width:none}.ra-shell #accomplishment-grid .pr-annual-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
+.ra-shell .ac-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.ra-shell .ac-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaa76c32;color:#b76c38;font-size:18px}.ra-shell .ac-badge{background:transparent!important;color:var(--ra-purple)!important;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.ra-shell .ac-body strong,.ra-shell .ac-body strong a{color:var(--ra-ink)!important;font-size:16px;font-weight:750;text-decoration:none}.ra-shell .ac-desc{font-size:14px;margin:8px 0 0;color:var(--ra-muted)!important;opacity:1}
+.ra-shell #credential-registry{--cr-text:var(--ra-ink);--cr-glass:var(--ra-glass);--cr-border:var(--ra-border);--muted:var(--ra-muted);--ink:var(--ra-ink);background:transparent;border:0;padding:32px 0;color:var(--ra-ink)}.ra-shell #credential-registry .cr-overview,.ra-shell #credential-registry .cr-index,.ra-shell #credential-registry .cr-viewer,.ra-shell #credential-registry .cr-show{background:var(--ra-glass);border:1px solid var(--ra-border);box-shadow:var(--ra-shadow)}
+.ra-shell :is(a,button,input,select):focus-visible{outline:2px solid var(--ra-purple);outline-offset:4px}
+@@media(max-width:900px){.ra-shell .ra-hero,.ra-shell #accomplishment-grid .pr-editorial .pr-feature-layout,.ra-shell #accomplishment-grid .pr-annual-layout{grid-template-columns:1fr}.ra-shell .ra-hero{margin-bottom:30px}.ra-shell{padding:24px}.ra-shell #accomplishment-grid .pr-annual-figure{justify-self:start}}
+@@media(max-width:575px){.ra-shell{padding:16px;border-radius:18px}.ra-shell #accomplishment-grid .activity-card{padding:18px}.ra-shell .ra-summary{padding:20px}.ra-shell #accomplishment-grid{--bs-gutter-x:0px}.ra-shell .ra-intro h2{overflow-wrap:anywhere}}
+@@media(prefers-reduced-motion:reduce){.ra-shell *{transition:none!important;animation:none!important}}
 </style>
