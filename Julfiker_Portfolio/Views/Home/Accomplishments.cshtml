@@ -276,6 +276,29 @@
                 </div>
             </div>
         </div>
+        <!-- Publisher-documented annual reviewer report -->
+        <div class="col-12 peerreview" data-ac-card>
+            <article class="activity-card pr-feature pr-annual" aria-labelledby="pr-annual-title">
+                <div class="pr-kicker">ANNUAL REVIEWER REPORT · 2026</div>
+                <div class="pr-annual-layout">
+                    <div class="pr-content">
+                        <h3 class="pr-title" id="pr-annual-title">Springer Nature</h3>
+                        <p class="pr-book-title">Plant Methods · 2026 in review</p>
+                        <p class="ac-desc">Publisher-reported scholarly peer review contributions and research integrity.</p>
+                        <div class="pr-metrics pr-annual-metrics" aria-label="2026 reviewer statistics">
+                            <div><strong>4</strong><span>Manuscripts reviewed</span></div>
+                            <div><strong>25</strong><span>Authors benefited</span></div>
+                            <div><strong>9 days</strong><span>Average review turnaround</span></div>
+                        </div>
+                        <p class="pr-meta">One resulting article published · Report dated December 23, 2026</p>
+                        <a class="pr-link pr-action" href="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.pdf")" target="_blank" rel="noopener noreferrer">View annual report (PDF) ↗</a>
+                    </div>
+                    <a class="pr-annual-preview" href="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.pdf")" target="_blank" rel="noopener noreferrer" aria-label="Open Springer Nature annual reviewer report PDF">
+                        <img src="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.jpg")" alt="Springer Nature 2026 reviewer report showing review statistics and Plant Methods" loading="lazy" />
+                    </a>
+                </div>
+            </article>
+        </div>
         <div class="col-12 peerreview" data-ac-card>
             <div class="activity-card pr-feature">
                 <div class="pr-kicker">FEATURED CONTRIBUTION · SPRINGER NATURE / APRESS</div>
@@ -664,3 +687,20 @@ function show(n,initial=false){index=(n+slides.length)%slides.length;const s=sli
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+s.title);b.addEventListener('click',()=>show(i));dots.append(b);});root.querySelector('#cr-show-prev').addEventListener('click',()=>show(index-1));root.querySelector('#cr-show-next').addEventListener('click',()=>show(index+1));toggle.addEventListener('click',()=>{paused=!paused;sync();});root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync();}});root.addEventListener('pointerleave',()=>{hover=false;sync();});root.addEventListener('focusin',()=>{focused=true;sync();});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focused=false;sync();}});document.addEventListener('visibilitychange',sync);registry.querySelector('#cr-dialog').addEventListener('close',sync);if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.25}).observe(root);}else visible=true;show(0,true);
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initShow);else initShow();})();
 </script>
+
+<style>
+    #accomplishment-grid .pr-annual { border-top-color: #0d9488; background-image: radial-gradient(ellipse at top right, rgba(13,148,136,.12), transparent 65%); }
+    #accomplishment-grid .pr-annual-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: center; gap: clamp(16px, 3vw, 32px); }
+    #accomplishment-grid .pr-annual-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #accomplishment-grid .pr-annual-metrics strong { font-size: clamp(1.25rem, 2.5vw, 1.8rem); }
+    #accomplishment-grid .pr-annual-preview { display: block; border: 1px solid rgba(120,120,140,.3); border-radius: 12px; overflow: hidden; background: #f4f6f7; }
+    #accomplishment-grid .pr-annual-preview img { display: block; width: 100%; height: auto; }
+    #accomplishment-grid .pr-annual-preview:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    @@media (max-width: 767px) {
+        #accomplishment-grid .pr-annual-layout { grid-template-columns: 1fr; }
+        #accomplishment-grid .pr-annual-preview { max-width: 360px; }
+    }
+    @@media (max-width: 420px) {
+        #accomplishment-grid .pr-annual-metrics { grid-template-columns: 1fr; }
+    }
+</style>
