@@ -1,55 +1,1212 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{ ViewData["Title"] = "Contact"; }
-<section class="rd-contact">
-    <div class="rd-contact-grid">
-        <div class="rd-intro">
-            <span class="rd-kicker"><i></i> PROFESSIONAL CONNECTIONS</span>
-            <h2>Great ideas begin with<br /><em>a conversation.</em></h2>
-            <p class="rd-lead">Let's connect about software engineering, artificial intelligence, cybersecurity research and meaningful collaborations.</p>
-            <div class="rd-direct"><span><i class="bi bi-envelope"></i> Direct email</span><div><a href="mailto:jewelsheikh2013@gmail.com">jewelsheikh2013@gmail.com</a><a class="rd-email-action" href="mailto:jewelsheikh2013@gmail.com">Email me <i class="bi bi-arrow-up-right"></i></a></div></div>
-            <p class="rd-note"><i class="bi bi-geo-alt"></i> Charleston, WV, USA <span>·</span> Open to collaboration</p>
-            <div class="rd-social"><a href="https://www.linkedin.com/in/md-julfiker-ali-jewel-7b1442a9/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i> LinkedIn <i class="bi bi-arrow-up-right"></i></a><a href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub <i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-        <div class="rd-form-wrap">
-            <div class="rd-float"><span class="rd-icon peach"><i class="bi bi-chat-dots"></i></span><span><strong>Direct connection</strong><small>Research &amp; professional inquiries</small></span></div>
-            <div class="rd-form-panel">
-                <span class="rd-kicker">START A CONVERSATION</span>
-                <h3>Send me a message</h3>
-                <p>Share a few details about your inquiry.</p>
-                @if (TempData["SuccessMessage"] is string sm && !string.IsNullOrEmpty(sm)) { <div class="alert alert-success" role="status">@sm</div> }
-                @if (TempData["ErrorMessage"] is string em && !string.IsNullOrEmpty(em)) { <div class="alert alert-danger" role="alert">@em</div> }
-                <form asp-controller="Home" asp-action="Contact" asp-antiforgery="true" method="post" id="contactForm">
-                    <input type="hidden" name="_subject" value="New Portfolio Contact" />
-                    <input type="hidden" name="_template" value="table" />
-                    <input type="hidden" name="_captcha" value="false" />
-                    <div class="rd-fields">
-                        <div><label for="Name">Full name</label><input id="Name" name="Name" type="text" required maxlength="100" autocomplete="name" placeholder="Your full name" /></div>
-                        <div><label for="Email">Email address</label><input id="Email" name="Email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" /></div>
+<div class="rpc-shell">
+    <div class="rpc-light rpc-light-mint" aria-hidden="true"></div>
+    <div class="rpc-light rpc-light-lilac" aria-hidden="true"></div>
+    <div class="rpc-noise" aria-hidden="true"></div>
+    <div class="rpc-wrap">
+        <div class="rpc-hero">
+            <div class="rpc-intro">
+                <span class="rpc-eyebrow"><span class="rpc-live-dot"></span> PROFESSIONAL CONNECTIONS</span>
+                <h2>Great ideas begin with <em>a conversation.</em></h2>
+                <p class="rpc-lead">Let's connect about software engineering, artificial intelligence, cybersecurity research and meaningful collaborations.</p>
+                <div class="rpc-search rpc-glass">
+                    <div class="rpc-search-label"><i class="bi bi-envelope" aria-hidden="true"></i> Direct email</div>
+                    <div class="rpc-search-line">
+                        <span class="rpc-email">jewelsheikh2013@gmail.com</span>
+                        <a class="rpc-action" href="mailto:jewelsheikh2013@gmail.com">Email me <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                     </div>
-                    <label for="Message">Your message</label>
-                    <textarea id="Message" name="Message" rows="6" required maxlength="5000" placeholder="Tell me what you have in mind..."></textarea>
-                    <div hidden aria-hidden="true"><label for="Website">Website</label><input id="Website" name="Website" tabindex="-1" autocomplete="off" /><label for="ContactHoney">Leave empty</label><input id="ContactHoney" name="_honey" tabindex="-1" autocomplete="off" /></div>
-                    <button type="submit" id="sendBtn"><span>Send message</span><i class="bi bi-arrow-up-right"></i></button>
-                    <p class="rd-privacy"><i class="bi bi-shield-check"></i> Your details are used to respond to your inquiry. <a href="/#privacy">Privacy policy</a></p>
-                </form>
+                </div>
+                <div class="rpc-under-input"><i class="bi bi-geo-alt" aria-hidden="true"></i> Charleston, WV, USA <span class="rpc-separator">·</span> Open to collaboration</div>
+                <a class="rpc-text-link" href="https://www.linkedin.com/in/md-julfiker-ali-jewel-7b1442a9/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <a class="rpc-text-link" href="https://github.com/Jewel777" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="rpc-visual">
+                <div class="rpc-orbit rpc-orbit-one" aria-hidden="true"></div>
+                <div class="rpc-orbit rpc-orbit-two" aria-hidden="true"></div>
+                <div class="rpc-floating rpc-floating-top rpc-glass"><span class="rpc-floating-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></span><span><strong>Direct connection</strong><small>Research &amp; professional inquiries</small></span></div>
+                <div class="rpc-dashboard rpc-glass">
+                    <span class="rpc-kicker">START A CONVERSATION</span>
+                    <h3>Send me a message</h3>
+                    <p>Share a few details about your inquiry.</p>
+                    @if (TempData["SuccessMessage"] is string sm && !string.IsNullOrEmpty(sm)) { <div class="alert alert-success" role="status">@sm</div> }
+                    @if (TempData["ErrorMessage"] is string em && !string.IsNullOrEmpty(em)) { <div class="alert alert-danger" role="alert">@em</div> }
+                    <form asp-controller="Home" asp-action="Contact" asp-antiforgery="true" method="post" id="contactForm">
+                        <input type="hidden" name="_subject" value="New Portfolio Contact" />
+                        <input type="hidden" name="_template" value="table" />
+                        <input type="hidden" name="_captcha" value="false" />
+                        <div class="rpc-fields">
+                            <div><label for="Name">Full name</label><input class="rpc-field" id="Name" name="Name" required maxlength="100" autocomplete="name" placeholder="Your full name" /></div>
+                            <div><label for="Email">Email address</label><input class="rpc-field" type="email" id="Email" name="Email" required maxlength="254" autocomplete="email" placeholder="you@example.com" /></div>
+                        </div>
+                        <div class="rpc-message"><label for="Message">Your message</label><textarea class="rpc-field" id="Message" name="Message" required maxlength="5000" placeholder="Tell me what you have in mind..."></textarea></div>
+                        <div class="rpc-hidden" aria-hidden="true"><label for="Website">Website</label><input id="Website" name="Website" tabindex="-1" autocomplete="off" /><label for="ContactHoney">Leave this field empty</label><input id="ContactHoney" name="_honey" tabindex="-1" autocomplete="off" /></div>
+                        <button class="rpc-action rpc-submit" id="sendBtn" type="submit"><span>Send message</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                        <p class="rpc-privacy"><i class="bi bi-shield-check" aria-hidden="true"></i> Your details are used to respond to your inquiry. <a href="/#privacy">Privacy policy</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="rpc-bottom">
+            <div class="rpc-section-caption"><span>AREAS OF COLLABORATION</span><h2>Build something meaningful together.</h2></div>
+            <div class="rpc-feature-grid">
+                <article class="rpc-feature rpc-glass"><span class="rpc-feature-icon mint"><i class="bi bi-code-slash" aria-hidden="true"></i></span><span class="rpc-feature-number">01 / ENGINEERING</span><h3>Software &amp; enterprise systems</h3><p>Modernization, application development and reliable software architecture.</p></article>
+                <article class="rpc-feature rpc-glass"><span class="rpc-feature-icon lavender"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span class="rpc-feature-number">02 / RESEARCH</span><h3>AI &amp; cybersecurity</h3><p>Intelligent security systems, machine learning and critical infrastructure.</p></article>
+                <article class="rpc-feature rpc-glass"><span class="rpc-feature-icon mint"><i class="bi bi-journal-text" aria-hidden="true"></i></span><span class="rpc-feature-number">03 / ACADEMIA</span><h3>Scholarly collaboration</h3><p>Research partnerships, peer review and academic exchange.</p></article>
             </div>
         </div>
     </div>
-    <div class="rd-bottom"><span class="rd-kicker">AREAS OF COLLABORATION</span><h3>Build something meaningful together.</h3><div class="rd-topics">
-        <article><span class="rd-icon peach"><i class="bi bi-code-slash"></i></span><small>01 / ENGINEERING</small><h4>Software &amp; enterprise systems</h4><p>Modernization, application development and reliable software architecture.</p></article>
-        <article><span class="rd-icon purple"><i class="bi bi-shield-check"></i></span><small>02 / RESEARCH</small><h4>AI &amp; cybersecurity</h4><p>Intelligent security systems, machine learning and critical infrastructure.</p></article>
-        <article><span class="rd-icon peach"><i class="bi bi-journal-text"></i></span><small>03 / ACADEMIA</small><h4>Scholarly collaboration</h4><p>Research partnerships, peer review and academic exchange.</p></article>
-    </div></div>
-</section>
+</div>
 <style>
-#contact .rd-contact,.rd-contact{--rd-ink:#263043;--rd-muted:#667080;--rd-purple:#8766ad;--rd-glass:rgba(255,255,255,.48);--rd-edge:rgba(255,255,255,.8);position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;border-radius:26px;padding:clamp(28px,5vw,80px) clamp(22px,5.5vw,90px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--rd-ink);background:radial-gradient(ellipse at 0% 0%,#f2d9c8 0%,transparent 53%),radial-gradient(ellipse at 100% 0%,#d9c8ed 0%,transparent 58%),linear-gradient(145deg,#f5f1ee,#eeedf3 65%,#f1eef2);}
-.rd-contact *{box-sizing:border-box}.rd-contact-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(30px,6vw,90px);align-items:center;min-height:450px}.rd-contact .rd-kicker{display:block;font-size:10px;font-weight:750;letter-spacing:.19em;color:var(--rd-purple);line-height:1.6}.rd-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef9a55;box-shadow:0 0 10px #ef9a55;margin-right:6px}
-#contact .rd-contact .rd-intro h2,.rd-contact .rd-intro h2{font-size:clamp(38px,4.5vw,68px);font-weight:750;line-height:1.06;letter-spacing:-.065em;margin:23px 0!important;padding:0!important;border:0!important;color:var(--rd-ink);text-align:left}.rd-intro h2::before,.rd-intro h2::after{display:none!important}.rd-intro h2 em{font-style:normal;background:linear-gradient(100deg,#d98450,#9a6cbd 90%);background-clip:text;-webkit-background-clip:text;color:transparent}.rd-contact p{color:var(--rd-muted);line-height:1.75;margin:0}.rd-contact .rd-lead{font-size:14px;max-width:490px;margin-bottom:28px}
-.rd-direct,.rd-form-panel,.rd-float,.rd-topics article{background:var(--rd-glass);border:1px solid var(--rd-edge);box-shadow:0 18px 38px rgba(63,47,82,.10),inset 0 1px 0 rgba(255,255,255,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.rd-direct{padding:16px;border-radius:20px;max-width:540px}.rd-direct>span{display:block;font-size:11px;font-weight:650;margin-bottom:10px}.rd-direct>div{display:flex;gap:8px;align-items:center}.rd-direct>div>a:first-child{flex:1;min-width:0;overflow-wrap:anywhere;padding:13px 10px;border-radius:10px;background:rgba(255,255,255,.42);color:var(--rd-muted);font-size:12px;text-decoration:none;box-shadow:inset 0 1px 5px #9992}.rd-contact .rd-email-action,.rd-contact #sendBtn{background:linear-gradient(120deg,#ffb56d,#f47b30);color:#fff;border:1px solid #ffc38a;border-radius:12px;padding:12px 16px;font-weight:700;font-size:12px;white-space:nowrap;text-decoration:none;box-shadow:0 7px 18px #f58b4255,inset 0 1px 1px #fff7;cursor:pointer}.rd-contact .rd-note{font-size:11px;margin:14px 0}.rd-note i,.rd-note span{color:var(--rd-purple)}.rd-social{display:flex;gap:10px;flex-wrap:wrap}.rd-social a{font-size:12px;font-weight:650;color:var(--rd-purple);background:var(--rd-glass);border:1px solid var(--rd-edge);padding:9px 12px;border-radius:10px;text-decoration:none}
-.rd-form-wrap{position:relative;min-width:0;margin:20px 0}.rd-form-panel{border-radius:26px;padding:clamp(22px,3vw,36px)}.rd-float{position:absolute;right:-12px;top:-24px;z-index:2;display:flex;gap:10px;align-items:center;padding:9px 13px;border-radius:16px;background:rgba(250,247,252,.86)}.rd-float strong{display:block;font-size:11px}.rd-float small{font-size:9px;color:var(--rd-muted)}.rd-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;flex-shrink:0;font-size:17px}.rd-icon.peach{background:#f7e5d9;color:#d88b52}.rd-icon.purple{background:#e9e0f4;color:#936abf}.rd-form-panel h3{font-size:24px;font-weight:720;letter-spacing:-.04em;margin:12px 0 5px;color:var(--rd-ink)}.rd-form-panel>p{font-size:12px;margin-bottom:22px}.rd-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.rd-fields>div{min-width:0}.rd-form-panel label{display:block;font-size:11px;font-weight:650;margin-bottom:7px}.rd-form-panel input:not([type=hidden]),.rd-form-panel textarea{width:100%;min-width:0;background:rgba(255,255,255,.43);border:1px solid var(--rd-edge);border-radius:11px;padding:12px;color:var(--rd-ink);font:inherit;font-size:12px;box-shadow:inset 0 2px 7px #45365a0a}.rd-form-panel input::placeholder,.rd-form-panel textarea::placeholder{color:var(--rd-muted);opacity:.85}.rd-form-panel textarea{resize:vertical;min-height:125px}.rd-contact #sendBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:43px}.rd-contact #sendBtn:disabled{opacity:.65;cursor:wait}.rd-contact .rd-privacy{font-size:10px;margin-top:12px}.rd-privacy a{color:inherit;text-decoration:underline}.rd-contact a:focus-visible,.rd-contact button:focus-visible,.rd-contact input:focus-visible,.rd-contact textarea:focus-visible{outline:2px solid #a77bd0;outline-offset:3px}
-.rd-bottom{max-width:1200px;margin:clamp(48px,6vw,80px) auto 0;text-align:center}.rd-bottom h3{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.045em;font-weight:720;margin:12px 0 25px;color:var(--rd-ink)}.rd-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;text-align:left}.rd-topics article{border-radius:20px;padding:23px}.rd-topics small{display:block;margin-top:18px;font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--rd-purple)}.rd-topics h4{font-size:15px;font-weight:700;margin:9px 0;color:var(--rd-ink)}.rd-topics p{font-size:12px}.rd-contact a,.rd-contact button{transition:transform .2s,box-shadow .2s}.rd-social a:hover,.rd-email-action:hover,.rd-contact #sendBtn:hover{transform:translateY(-2px)}
-html[data-theme="dark"] .rd-contact,body[data-theme="dark"] .rd-contact,html[data-bs-theme="dark"] .rd-contact,body.dark .rd-contact,body.dark-mode .rd-contact{--rd-ink:#f1edf8;--rd-muted:#c1b9ce;--rd-purple:#c5a8ed;--rd-glass:rgba(255,255,255,.07);--rd-edge:rgba(255,255,255,.15);background:radial-gradient(ellipse at 0 0,#47332f,transparent 55%),radial-gradient(ellipse at 100% 0,#403255,transparent 60%),#20212c}.rd-contact .rd-form-panel input:not([type=hidden]),.rd-contact .rd-form-panel textarea,.rd-contact .rd-direct>div>a:first-child{background:var(--rd-glass)}html[data-theme="dark"] .rd-float,body[data-theme="dark"] .rd-float,html[data-bs-theme="dark"] .rd-float,body.dark .rd-float,body.dark-mode .rd-float{background:#393346}
-@@media(max-width:900px){.rd-contact-grid{grid-template-columns:1fr;min-height:0}.rd-form-wrap{margin-top:24px}.rd-float{right:0}.rd-topics{grid-template-columns:1fr}}@@media(max-width:540px){.rd-contact{padding:24px 16px}.rd-fields{grid-template-columns:1fr}.rd-intro h2 br{display:none}.rd-direct>div{flex-wrap:wrap}.rd-direct>div>a:first-child{flex-basis:100%}.rd-form-panel{padding:20px}.rd-float{position:relative;top:auto;margin-bottom:10px;width:fit-content}}@@media(prefers-reduced-motion:reduce){.rd-contact *{transition:none!important}}
+/* =========================================
+   01. SHARED LIQUID GLASS BACKGROUND
+   ========================================= */
+
+.rpc-shell,
+.rpc-results {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--rpc-ink);
+
+  background:
+    radial-gradient(
+      ellipse 39% 45% at 3% 8%,
+      rgba(242, 174, 119, .19),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 43% 51% at 99% 11%,
+      rgba(174, 143, 229, .35),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 35% 40% at 57% 78%,
+      rgba(194, 180, 225, .18),
+      transparent 90%
+    ),
+    #f2f0f4;
+}
+
+.rpc-light,
+.rpc-noise {
+  pointer-events: none;
+}
+
+.rpc-light {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(85px);
+}
+
+.rpc-light-mint {
+  width: 430px;
+  height: 430px;
+  top: -160px;
+  left: -180px;
+  background: rgba(245, 186, 130, .13);
+}
+
+.rpc-light-lilac {
+  width: 540px;
+  height: 540px;
+  top: -180px;
+  right: -170px;
+  background: rgba(175, 145, 225, .23);
+}
+
+.rpc-light-blue {
+  display: none;
+}
+
+.rpc-noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   02. GLASS SURFACES
+   ========================================= */
+
+.rpc-glass {
+  position: relative;
+
+  background: var(--rpc-glass);
+  border: 1px solid var(--rpc-glass-border);
+
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+  box-shadow: var(--rpc-glass-shadow);
+}
+
+/* =========================================
+   03. CONTAINER AND NAVIGATION
+   ========================================= */
+
+.rpc-wrap {
+  position: relative;
+  width: min(1380px, calc(100% - 76px));
+  margin: 0 auto;
+}
+
+.rpc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  min-height: 78px;
+  margin-top: 22px;
+  padding: 14px 24px;
+  border-radius: 23px;
+}
+
+.rpc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--rpc-ink);
+  text-decoration: none;
+}
+
+.rpc-brand strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.rpc-brand-dot {
+  color: var(--rpc-orange);
+}
+
+.rpc-brand small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--rpc-muted);
+}
+
+.rpc-logo {
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+
+  color: #694596;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.85),
+    rgba(212,190,239,.65)
+  );
+
+  border: 1px solid white;
+
+  box-shadow:
+    inset 1px 2px 3px white,
+    5px 6px 14px rgba(93,77,135,.13);
+}
+
+.rpc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================
+   04. UNIVERSAL BUTTON APPEARANCE
+   ========================================= */
+
+/* Secondary buttons are visibly raised even
+   when the cursor is not over them. */
+
+.rpc-nav-links a,
+.rpc-results header a[class*="rounded"],
+.rpc-results a[class*="rounded-xl"],
+.rpc-results a[class*="rounded-2xl"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 41px;
+  padding: 10px 17px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.92);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.70),
+    rgba(237,230,248,.52)
+  );
+
+  color: #35405c;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow:
+    inset 0 1px 2px white,
+    0 4px 10px rgba(76,68,114,.10),
+    0 1px 3px rgba(76,68,114,.08);
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.rpc-nav-links a:hover,
+.rpc-results header a[class*="rounded"]:hover,
+.rpc-results a[class*="rounded-xl"]:hover,
+.rpc-results a[class*="rounded-2xl"]:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255,255,255,.83);
+
+  box-shadow:
+    inset 0 1px 2px white,
+    0 9px 19px rgba(76,68,114,.17);
+}
+
+/* Tertiary links also look interactive */
+
+.rpc-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 38px;
+  padding: 8px 13px;
+  margin: 9px 0;
+
+  background: rgba(255,255,255,.38);
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 11px;
+
+  box-shadow: 0 3px 10px rgba(99,80,132,.07);
+
+  color: #7950ad;
+  font-weight: 750;
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: background .2s, transform .2s;
+}
+
+.rpc-text-link:hover {
+  background: rgba(255,255,255,.75);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   05. HOMEPAGE HERO
+   Wider left column and URL form
+   ========================================= */
+
+.rpc-hero {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.12fr)
+    minmax(0, .88fr);
+
+  align-items: center;
+  gap: clamp(35px, 4vw, 66px);
+
+  min-height: 690px;
+  padding: 70px 0 58px;
+}
+
+.rpc-intro {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.rpc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #885bb0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.rpc-live-dot,
+.rpc-healthy span {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #e58c4e;
+
+  box-shadow: 0 0 0 4px rgba(229,140,78,.12);
+}
+
+.rpc-intro h2 {
+  margin: 25px 0;
+
+  color: #253249;
+  font-size: clamp(48px, 4.6vw, 76px);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -.065em;
+}
+
+.rpc-intro h2 em {
+  font-style: normal;
+
+  background: linear-gradient(
+    105deg,
+    #e07b42 0%,
+    #bc7e9d 45%,
+    #8155b5 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rpc-lead {
+  max-width: 610px;
+  margin-bottom: 35px;
+
+  font-size: 17px;
+  line-height: 1.8;
+  color: #59667e;
+}
+
+/* =========================================
+   06. WIDER REPOSITORY URL FORM
+   ========================================= */
+
+.rpc-search {
+  width: 100%;
+  max-width: 700px;
+  padding: 19px;
+  border-radius: 25px;
+
+  isolation: isolate;
+  overflow: visible;
+}
+
+.rpc-search-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 13px;
+  padding-left: 4px;
+
+  color: #4d5870;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.rpc-search-line {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.rpc-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+
+  height: 61px;
+  padding: 0 19px;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: #253249;
+
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.84);
+
+  background: rgba(232,231,242,.48);
+
+  box-shadow:
+    inset 4px 4px 10px rgba(91,84,127,.11),
+    inset -4px -4px 9px rgba(255,255,255,.81);
+
+  outline: none;
+
+  transition:
+    border-color .2s,
+    box-shadow .2s;
+}
+
+.rpc-search input::placeholder {
+  color: #8990a3;
+  font-weight: 400;
+}
+
+.rpc-search input:focus {
+  border-color: rgba(151,103,209,.65);
+
+  box-shadow:
+    inset 3px 3px 8px rgba(91,84,127,.08),
+    0 0 0 4px rgba(160,119,210,.13);
+}
+
+/* =========================================
+   07. ORANGE PRIMARY ACTION BUTTONS
+   ========================================= */
+
+.rpc-search button,
+.rpc-results button[type="submit"] {
+  position: relative;
+  isolation: isolate;
+
+  flex: 0 0 auto;
+  min-width: 168px;
+  min-height: 61px;
+  padding: 0 23px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.52);
+
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    135deg,
+    #ffb66e,
+    #ff8c35 45%,
+    #f26726
+  ) !important;
+
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.5),
+    inset 0 -2px 3px rgba(155,64,18,.18),
+    0 7px 15px rgba(241,112,43,.24),
+    0 17px 32px rgba(241,112,43,.25) !important;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s,
+    filter .2s,
+    box-shadow .2s;
+}
+
+.rpc-search button::after,
+.rpc-results button[type="submit"]::after {
+  content: "";
+  position: absolute;
+
+  left: 14%;
+  right: 14%;
+  bottom: -12px;
+  height: 19px;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: rgba(240,116,49,.68);
+  border-radius: 50%;
+  filter: blur(17px);
+}
+
+.rpc-search button:hover,
+.rpc-results button[type="submit"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.055);
+
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.55),
+    0 11px 22px rgba(241,112,43,.34),
+    0 22px 42px rgba(241,112,43,.3) !important;
+}
+
+.rpc-search button:active,
+.rpc-results button[type="submit"]:active {
+  transform: translateY(1px);
+  filter: brightness(.97);
+}
+
+.rpc-under-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 15px 2px 8px;
+
+  font-size: 12px;
+  color: #697387;
+}
+
+.rpc-under-input svg {
+  color: #8a63ba;
+}
+
+.rpc-separator {
+  color: #9b91af;
+}
+
+.rpc-error {
+  margin: 11px 4px;
+  font-size: 13px;
+  color: #b2354e;
+}
+
+/* =========================================
+   08. REPOSITORY DASHBOARD
+   ========================================= */
+
+.rpc-visual {
+  position: relative;
+  min-width: 0;
+  padding: 26px 15px;
+}
+
+.rpc-dashboard {
+  position: relative;
+  padding: 30px;
+  border-radius: 31px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,.33);
+
+  box-shadow:
+    inset 0 2px 2px white,
+    0 27px 58px rgba(83,74,129,.15),
+    0 8px 22px rgba(83,74,129,.06);
+}
+
+.rpc-dashboard::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 9%;
+  width: 82%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    white,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.rpc-dashboard-head,
+.rpc-dashboard-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rpc-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: #756687;
+}
+
+.rpc-dashboard h2 {
+  margin-top: 10px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #253249;
+}
+
+.rpc-preview {
+  padding: 7px 11px;
+
+  border-radius: 30px;
+  border: 1px solid white;
+
+  background: rgba(255,255,255,.52);
+
+  color: #756687;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.rpc-dashboard-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 28px 0;
+}
+
+.rpc-score-circle {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 148px;
+  height: 148px;
+  padding: 11px;
+
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #e58e57 0deg,
+    #a584d0 305deg,
+    #e6e1eb 305deg
+  );
+
+  box-shadow: 0 10px 20px rgba(106,82,145,.11);
+}
+
+.rpc-score-circle > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+
+  width: 100%;
+  height: 100%;
+  padding-top: 28px;
+
+  border-radius: 50%;
+  background: rgba(250,249,252,.94);
+
+  box-shadow: inset 3px 4px 10px rgba(94,83,124,.1);
+}
+
+.rpc-score-circle strong {
+  color: #253249;
+  font-size: 51px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.rpc-score-circle span {
+  color: #74758b;
+  font-size: 12px;
+}
+
+.rpc-healthy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 6px 11px;
+  border-radius: 25px;
+
+  background: rgba(233,218,245,.67);
+  color: #7650a6;
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.rpc-score-desc h3 {
+  margin: 13px 0 6px;
+  color: #253249;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.rpc-score-desc p {
+  color: #627088;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rpc-bars {
+  padding: 19px;
+  border-radius: 21px;
+
+  border: 1px solid rgba(255,255,255,.72);
+  background: rgba(225,224,239,.35);
+
+  box-shadow:
+    inset 4px 4px 11px rgba(94,83,124,.1),
+    inset -4px -4px 11px rgba(255,255,255,.72);
+}
+
+.rpc-bar-row + .rpc-bar-row {
+  margin-top: 14px;
+}
+
+.rpc-bar-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 7px;
+
+  font-size: 12px;
+  color: #59657c;
+}
+
+.rpc-bar-row strong {
+  color: #253249;
+}
+
+.rpc-track {
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(100,89,129,.14);
+}
+
+.rpc-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.rpc-fill.mint {
+  background: linear-gradient(90deg,#e19262,#f2b48a);
+}
+
+.rpc-fill.purple {
+  background: linear-gradient(90deg,#9971c5,#c4a1e4);
+}
+
+.rpc-dashboard-bottom {
+  margin-top: 20px;
+  color: #6b7086;
+  font-size: 11px;
+}
+
+.rpc-dashboard-bottom span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rpc-dashboard-bottom svg {
+  color: #976abc;
+}
+
+/* =========================================
+   09. FLOATING GLASS WIDGETS
+   ========================================= */
+
+.rpc-floating {
+  position: absolute;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.55);
+  border: 1px solid white;
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    inset 0 1px 1px white,
+    0 11px 28px rgba(84,73,128,.14);
+}
+
+.rpc-floating-top {
+  top: 5px;
+  right: -2px;
+}
+
+.rpc-floating-bottom {
+  bottom: 0;
+  left: -15px;
+}
+
+.rpc-floating-icon {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+
+  background: #eee1f8;
+  color: #8758b1;
+}
+
+.rpc-floating-icon.lilac {
+  background: #fbe6d9;
+  color: #d7783e;
+}
+
+.rpc-floating strong {
+  display: block;
+  font-size: 12px;
+  color: #253249;
+}
+
+.rpc-floating small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #6d7388;
+}
+
+.rpc-green {
+  color: #9264bd;
+}
+
+.rpc-orbit {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(25px);
+}
+
+.rpc-orbit-one {
+  top: -40px;
+  right: -30px;
+  width: 410px;
+  height: 410px;
+  background: rgba(185,154,227,.17);
+}
+
+.rpc-orbit-two {
+  left: -40px;
+  bottom: -30px;
+  width: 310px;
+  height: 310px;
+  background: rgba(236,174,139,.13);
+}
+
+/* =========================================
+   10. FEATURE CARDS
+   ========================================= */
+
+.rpc-bottom {
+  padding: 30px 0 70px;
+}
+
+.rpc-section-caption {
+  text-align: center;
+  margin-bottom: 29px;
+}
+
+.rpc-section-caption > span {
+  color: #835cac;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.rpc-section-caption h2 {
+  margin-top: 12px;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  color: #253249;
+}
+
+.rpc-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.rpc-feature {
+  min-height: 230px;
+  padding: 26px;
+  border-radius: 26px;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.rpc-feature:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    inset 0 2px 2px white,
+    0 24px 47px rgba(92,75,131,.17);
+}
+
+.rpc-feature-icon {
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+  margin-bottom: 19px;
+  border-radius: 14px;
+}
+
+.rpc-feature-icon.mint {
+  background: #f8e3d7;
+  color: #d87743;
+}
+
+.rpc-feature-icon.lavender {
+  background: #eadef7;
+  color: #8356af;
+}
+
+.rpc-feature-number {
+  color: #8b6caa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.rpc-feature h3 {
+  margin: 10px 0;
+  color: #253249;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.rpc-feature p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #647088;
+}
+
+@@media (max-width: 1100px) {
+  .rpc-wrap {
+    width: calc(100% - 48px);
+  }
+
+  .rpc-hero {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 30px;
+  }
+
+  .rpc-intro h2 {
+    font-size: clamp(44px, 5vw, 62px);
+  }
+
+  .rpc-search {
+    padding: 15px;
+  }
+
+  .rpc-search button {
+    min-width: 135px;
+    padding: 0 15px;
+  }
+
+  .rpc-dashboard {
+    padding: 23px;
+  }
+
+  .rpc-score-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .rpc-score-circle strong {
+    font-size: 42px;
+  }
+
+  .rpc-score-circle > div {
+    padding-top: 22px;
+  }
+}
+
+@@media (max-width: 820px) {
+  .rpc-wrap {
+    width: calc(100% - 30px);
+  }
+
+  .rpc-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 28px;
+    padding: 65px 0 45px;
+  }
+
+  .rpc-intro {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .rpc-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .rpc-search {
+    max-width: 700px;
+    margin: auto;
+    text-align: left;
+  }
+
+  .rpc-under-input {
+    justify-content: center;
+  }
+
+  .rpc-visual {
+    width: 100%;
+    max-width: 590px;
+    margin: 35px auto 0;
+  }
+
+  .rpc-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rpc-feature {
+    min-height: 0;
+  }
+}
+
+@@media (max-width: 520px) {
+  .rpc-nav {
+    padding: 12px;
+    min-height: 66px;
+  }
+
+  .rpc-brand strong {
+    font-size: 15px;
+  }
+
+  .rpc-brand small {
+    font-size: 10px;
+  }
+
+  .rpc-nav-links {
+    gap: 5px;
+  }
+
+  .rpc-nav-links a {
+    padding: 10px;
+    font-size: 11px;
+    min-height: 38px;
+  }
+
+  .rpc-intro h2 {
+    font-size: clamp(40px, 10vw, 51px);
+  }
+
+  .rpc-lead {
+    font-size: 15px;
+  }
+
+  .rpc-search-line {
+    flex-direction: column;
+  }
+
+  .rpc-search input {
+    height: 54px;
+  }
+
+  .rpc-search button {
+    width: 100%;
+    height: 54px;
+    min-height: 54px;
+  }
+
+  .rpc-visual {
+    padding: 10px 0 25px;
+  }
+
+  .rpc-dashboard {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .rpc-dashboard-main {
+    gap: 12px;
+  }
+
+  .rpc-dashboard h2 {
+    font-size: 19px;
+  }
+
+  .rpc-score-circle {
+    width: 105px;
+    height: 105px;
+    padding: 8px;
+  }
+
+  .rpc-score-circle strong {
+    font-size: 35px;
+  }
+
+  .rpc-score-circle > div {
+    padding-top: 20px;
+  }
+
+  .rpc-score-desc h3 {
+    font-size: 16px;
+  }
+
+  .rpc-floating {
+    display: none;
+  }
+
+  .rpc-bars {
+    padding: 13px;
+  }
+
+  .rpc-footer {
+    flex-direction: column;
+  }
+}
+
+
+.rpc-shell { --rpc-ink:#253249; --rpc-muted:#657188; --rpc-orange:#f47a35; --rpc-glass:rgba(255,255,255,.3); --rpc-glass-border:rgba(255,255,255,.86); --rpc-glass-shadow:inset 0 2px 2px rgba(255,255,255,.95),0 18px 42px rgba(79,72,112,.11),0 4px 12px rgba(79,72,112,.04); font-family:Arial,Helvetica,sans-serif !important; min-height:0; border-radius:0; text-align:left; }
+.rpc-shell *, .rpc-shell *::before,.rpc-shell *::after {box-sizing:border-box;}
+.rpc-shell :is(h2,h3,p,button,input,textarea,a,label,small,strong,span) {font-family:Arial,Helvetica,sans-serif !important;}
+#contact .rpc-shell .rpc-intro h2,.rpc-shell .rpc-intro h2 {font-size:clamp(48px,4.6vw,76px) !important;font-weight:800 !important;line-height:1.07 !important;letter-spacing:-.065em !important;margin:25px 0 !important;padding:0 !important;border:0 !important;text-align:inherit !important;color:#253249 !important;}
+.rpc-shell h2::before,.rpc-shell h2::after {content:none !important;}
+.rpc-shell .rpc-lead {font-size:17px;line-height:1.8;margin:0 0 35px;color:#59667e;}
+.rpc-shell .rpc-search-line .rpc-email {display:flex;align-items:center;flex:1;min-width:0;min-height:64px;padding:0 19px;border-radius:15px;border:1px solid rgba(255,255,255,.84);background:rgba(232,231,242,.48);box-shadow:inset 4px 4px 10px rgba(91,84,127,.11),inset -4px -4px 9px rgba(255,255,255,.81);color:#253249;font-size:15px;overflow-wrap:anywhere;}
+.rpc-shell .rpc-action {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:61px;padding:0 23px;border-radius:15px;border:1px solid rgba(255,255,255,.52);color:white !important;font-size:14px;font-weight:800;text-decoration:none;background:linear-gradient(110deg,#ffb46b,#ff8b32 45%,#f56a24) !important;box-shadow:inset 0 2px 2px rgba(255,255,255,.5),inset 0 -2px 3px rgba(155,64,18,.18),0 7px 15px rgba(241,112,43,.24),0 17px 32px rgba(241,112,43,.25);transition:transform .2s,filter .2s;}
+.rpc-shell .rpc-action:hover {transform:translateY(-2px);filter:brightness(1.055);}
+.rpc-shell .rpc-dashboard h3 {font-size:23px;font-weight:800;color:#253249;margin:10px 0;}
+.rpc-shell .rpc-dashboard p {color:#59667e;font-size:13px;line-height:1.7;}
+.rpc-shell .rpc-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;}
+.rpc-shell label {display:block;font-size:13px;font-weight:750;color:#4d5870;margin-bottom:9px;}
+.rpc-shell .rpc-field {width:100%;min-width:0;height:55px;padding:0 14px;font-size:15px;color:#253249;border-radius:15px;border:1px solid rgba(255,255,255,.84);background:rgba(232,231,242,.48);box-shadow:inset 4px 4px 10px rgba(91,84,127,.11),inset -4px -4px 9px rgba(255,255,255,.81);outline:none;}
+.rpc-shell textarea.rpc-field {height:170px;padding:15px;resize:vertical;}
+.rpc-shell .rpc-field:focus {border-color:rgba(151,103,209,.65);box-shadow:inset 3px 3px 8px rgba(91,84,127,.08),0 0 0 4px rgba(160,119,210,.13);}
+.rpc-shell .rpc-message {margin-top:18px;}
+.rpc-shell .rpc-submit {width:100%;margin-top:20px;cursor:pointer;}
+.rpc-shell .rpc-submit:disabled {opacity:.65;cursor:not-allowed;}
+.rpc-shell .rpc-privacy {margin-top:16px;font-size:11px !important;}
+.rpc-shell .rpc-privacy a {color:#7950ad;}
+.rpc-shell .rpc-section-caption h2 {font-size:clamp(23px,3vw,34px) !important;font-weight:800 !important;letter-spacing:-.7px !important;color:#253249 !important;border:0 !important;padding:0 !important;margin:12px 0 0 !important;}
+.rpc-shell .rpc-feature h3 {font-size:19px;font-weight:800;color:#253249;margin:10px 0;}
+.rpc-shell .rpc-feature p {font-size:13px;line-height:1.7;color:#647088;}
+.rpc-shell a:focus-visible,.rpc-shell button:focus-visible {outline:3px solid #9465c5;outline-offset:4px;}
+.rpc-shell .rpc-hidden {display:none;}
+@@media(max-width:1100px){#contact .rpc-shell .rpc-intro h2,.rpc-shell .rpc-intro h2{font-size:clamp(44px,5vw,62px) !important;}}
+@@media(max-width:520px){#contact .rpc-shell .rpc-intro h2,.rpc-shell .rpc-intro h2{font-size:clamp(40px,10vw,51px) !important;}.rpc-shell .rpc-fields{grid-template-columns:1fr;}.rpc-shell .rpc-search-line .rpc-action{width:100%;}}
+@@media(prefers-reduced-motion:reduce){.rpc-shell *{transition:none !important;animation:none !important;}}
 </style>
 <script>
 (function(){const form=document.getElementById('contactForm'),button=document.getElementById('sendBtn');if(!form||!button)return;const label=button.querySelector('span');form.addEventListener('submit',function(){if(!form.checkValidity())return;button.disabled=true;label.textContent='Sending…';});window.addEventListener('pageshow',function(){button.disabled=false;label.textContent='Send message';});})();
