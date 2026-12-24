@@ -279,23 +279,21 @@
         <!-- Publisher-documented annual reviewer report -->
         <div class="col-12 peerreview" data-ac-card>
             <article class="activity-card pr-feature pr-annual" aria-labelledby="pr-annual-title">
-                <div class="pr-kicker">ANNUAL REVIEWER REPORT · 2026</div>
+                <div class="pr-kicker">SCHOLARLY SERVICE · 2026</div>
                 <div class="pr-annual-layout">
                     <div class="pr-content">
                         <h3 class="pr-title" id="pr-annual-title">Springer Nature</h3>
-                        <p class="pr-book-title">Plant Methods · 2026 in review</p>
-                        <p class="ac-desc">Publisher-reported scholarly peer review contributions and research integrity.</p>
-                        <div class="pr-metrics pr-annual-metrics" aria-label="2026 reviewer statistics">
-                            <div><strong>4</strong><span>Manuscripts reviewed</span></div>
-                            <div><strong>25</strong><span>Authors benefited</span></div>
-                            <div><strong>9 days</strong><span>Average review turnaround</span></div>
-                        </div>
-                        <p class="pr-meta">One resulting article published · Report dated December 23, 2026</p>
-                        <a class="pr-link pr-action" href="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.pdf")" target="_blank" rel="noopener noreferrer">View annual report (PDF) ↗</a>
+                        <p class="pr-book-title">2026 Annual Reviewer Report</p>
+                        <p class="ac-desc">Publisher-reported peer review contributions to <em>Plant Methods</em>, supporting scholarly publishing and research integrity.</p>
+                        <p class="pr-meta">December 2026 · Annual report excerpt</p>
+                        <a class="pr-link pr-action" href="@Url.Content("~/files/Springer_year-review.webp")" target="_blank" rel="noopener noreferrer">View report excerpt ↗</a>
                     </div>
-                    <a class="pr-annual-preview" href="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.pdf")" target="_blank" rel="noopener noreferrer" aria-label="Open Springer Nature annual reviewer report PDF">
-                        <img src="@Url.Content("~/files/Springer_Nature_2026_Annual_Reviewer_Report.jpg")" alt="Springer Nature 2026 reviewer report showing review statistics and Plant Methods" loading="lazy" />
-                    </a>
+                    <figure class="pr-annual-figure">
+                        <a class="pr-annual-preview" href="@Url.Content("~/files/Springer_year-review.webp")" target="_blank" rel="noopener noreferrer" aria-label="View full-size annual reviewer report excerpt">
+                            <img src="@Url.Content("~/files/Springer_year-review.webp")" alt="2026 reviewer report: 4 manuscripts reviewed, 1 resulting article published, 25 authors benefited, 1 journal, 9-day average turnaround and 1 reviewer certificate" width="1450" height="772" loading="lazy" decoding="async" />
+                        </a>
+                        <figcaption>Source: Springer Nature · 2026 in review (excerpt)</figcaption>
+                    </figure>
                 </div>
             </article>
         </div>
@@ -689,18 +687,14 @@ slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
 </script>
 
 <style>
-    #accomplishment-grid .pr-annual { border-top-color: #0d9488; background-image: radial-gradient(ellipse at top right, rgba(13,148,136,.12), transparent 65%); }
-    #accomplishment-grid .pr-annual-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); align-items: center; gap: clamp(16px, 3vw, 32px); }
-    #accomplishment-grid .pr-annual-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #accomplishment-grid .pr-annual-metrics strong { font-size: clamp(1.25rem, 2.5vw, 1.8rem); }
+    #accomplishment-grid .pr-annual { border-top-color: #0d9488; }
+    #accomplishment-grid .pr-annual-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 4vw, 40px); }
+    #accomplishment-grid .pr-annual-figure { margin: 0; min-width: 0; }
     #accomplishment-grid .pr-annual-preview { display: block; border: 1px solid rgba(120,120,140,.3); border-radius: 12px; overflow: hidden; background: #f4f6f7; }
     #accomplishment-grid .pr-annual-preview img { display: block; width: 100%; height: auto; }
     #accomplishment-grid .pr-annual-preview:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    #accomplishment-grid .pr-annual-figure figcaption { font-size: .78rem; opacity: .75; margin-top: 10px; line-height: 1.5; }
     @@media (max-width: 767px) {
         #accomplishment-grid .pr-annual-layout { grid-template-columns: 1fr; }
-        #accomplishment-grid .pr-annual-preview { max-width: 360px; }
-    }
-    @@media (max-width: 420px) {
-        #accomplishment-grid .pr-annual-metrics { grid-template-columns: 1fr; }
     }
 </style>
