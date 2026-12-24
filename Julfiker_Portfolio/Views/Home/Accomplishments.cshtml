@@ -279,14 +279,14 @@
         <!-- Publisher-documented annual reviewer report -->
         <div class="col-12 peerreview" data-ac-card>
             <article class="activity-card pr-feature pr-annual" aria-labelledby="pr-annual-title">
-                <div class="pr-kicker">SCHOLARLY SERVICE · 2026</div>
                 <div class="pr-annual-layout">
                     <div class="pr-content">
-                        <h3 class="pr-title" id="pr-annual-title">Springer Nature</h3>
-                        <p class="pr-book-title">2026 Annual Reviewer Report</p>
-                        <p class="ac-desc">Publisher-reported peer review contributions to <em>Plant Methods</em>, supporting scholarly publishing and research integrity.</p>
+                        <div class="pr-kicker">PUBLISHER-DOCUMENTED SCHOLARLY SERVICE</div>
+                        <h3 class="pr-title" id="pr-annual-title">2026 Annual Reviewer Report</h3>
+                        <p class="pr-book-title">Springer Nature · <em>Plant Methods</em></p>
+                        <p class="ac-desc">Publisher-documented contributions to scholarly peer review, scientific publishing and research integrity.</p>
                         <p class="pr-meta">December 2026 · Annual report excerpt</p>
-                        <a class="pr-link pr-action" href="@Url.Content("~/files/Springer_year-review.png")" target="_blank" rel="noopener noreferrer">View report excerpt ↗</a>
+                        <a class="pr-link pr-action" href="@Url.Content("~/files/Springer_year-review.png")" target="_blank" rel="noopener noreferrer">View full-size report ↗</a>
                     </div>
                     <figure class="pr-annual-figure">
                         <a class="pr-annual-preview" href="@Url.Content("~/files/Springer_year-review.png")" target="_blank" rel="noopener noreferrer" aria-label="View full-size annual reviewer report excerpt">
@@ -687,14 +687,18 @@ slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
 </script>
 
 <style>
-    #accomplishment-grid .pr-annual { border-top-color: #0d9488; }
-    #accomplishment-grid .pr-annual-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 4vw, 40px); }
+    #accomplishment-grid .pr-annual { border-top-color: #0d9488; padding: clamp(18px, 2.2vw, 28px); }
+    #accomplishment-grid .pr-annual .pr-content { align-self: start; padding-top: 4px; }
+    #accomplishment-grid .pr-annual .pr-kicker { margin-bottom: 12px; }
+    #accomplishment-grid .pr-annual .pr-title { margin: 0 0 10px; line-height: 1.18; }
+    #accomplishment-grid .pr-annual .pr-book-title { margin-bottom: 12px; }
+    #accomplishment-grid .pr-annual-layout { display: grid; grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr); align-items: start; gap: clamp(18px, 2.5vw, 30px); }
     #accomplishment-grid .pr-annual-figure { margin: 0; min-width: 0; }
-    #accomplishment-grid .pr-annual-preview { display: block; border: 1px solid rgba(120,120,140,.3); border-radius: 12px; overflow: hidden; background: #f4f6f7; }
+    #accomplishment-grid .pr-annual-preview { display: block; border: 1px solid rgba(120,120,140,.3); border-radius: 12px; overflow: hidden; background: #f4f6f7; cursor: zoom-in; }
     #accomplishment-grid .pr-annual-preview img { display: block; width: 100%; height: auto; }
     #accomplishment-grid .pr-annual-preview:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     #accomplishment-grid .pr-annual-figure figcaption { font-size: .78rem; opacity: .75; margin-top: 10px; line-height: 1.5; }
-    @@media (max-width: 767px) {
+    @@media (max-width: 900px) {
         #accomplishment-grid .pr-annual-layout { grid-template-columns: 1fr; }
     }
 </style>
