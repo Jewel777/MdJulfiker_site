@@ -30,8 +30,9 @@
             <div class="ra-kicker"><i></i> PROFESSIONAL &amp; SCHOLARLY CONTRIBUTIONS</div>
             <h2>Accomplishments.<br/><span>Beyond the code.</span></h2>
             <p>Peer review, technical publishing, professional development and contributions to the research community.</p>
+            <div class="rd-glass ra-action-panel"><span class="rd-search-label"><i class="bi bi-journal-check"></i> Scholarly contributions</span><div class="ra-action-row"><span>Explore my peer review record</span><a href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">View profile ↗</a></div></div>
         </div>
-        <aside class="ra-summary" aria-label="Contribution overview">
+        <div class="rd-visual"><aside class="ra-summary" aria-label="Contribution overview">
             <div class="ra-kicker">CONTRIBUTION OVERVIEW</div>
             <h3>Scholarly &amp; professional activity</h3>
             <div class="ra-stat"><strong>@totalReviews</strong><span>Papers reviewed</span></div>
@@ -39,6 +40,9 @@
             <div class="ra-stat"><strong>46</strong><span>Credential records</span></div>
             <a href="https://www.webofscience.com/wos/author/record/ODK-3934-2025" target="_blank" rel="noopener noreferrer">Web of Science profile ↗</a>
         </aside>
+        <div class="rd-floating rd-floating-top"><span class="rd-floating-icon"><i class="bi bi-shield-check"></i></span><div><strong>Scholarly service</strong><small>IEEE &amp; Springer Nature</small></div></div>
+        <div class="rd-floating rd-floating-bottom"><span class="rd-floating-icon lilac"><i class="bi bi-book"></i></span><div><strong>Technical publishing</strong><small>Apress · 15 chapters reviewed</small></div></div>
+        </div>
     </header>
 
     <!-- Filter (chip buttons on desktop, dropdown on mobile) -->
@@ -776,4 +780,82 @@ font-family:Arial,Helvetica,sans-serif!important; padding:0 0 70px; border-radiu
 @@media(max-width:1100px){.ra-shell .ra-hero,.ra-shell .sticky-filter,.ra-shell #accomplishment-grid{width:calc(100% - 48px)}.ra-shell .ra-hero{gap:30px}#accomplishments .ra-shell .ra-intro h2{font-size:clamp(44px,5vw,62px)!important}}
 @@media(max-width:820px){.ra-shell .ra-hero,.ra-shell .sticky-filter,.ra-shell #accomplishment-grid{width:calc(100% - 30px)}.ra-shell .ra-hero{grid-template-columns:1fr;min-height:0;padding:65px 0 45px;gap:28px}.ra-shell .ra-intro{text-align:center}.ra-shell .ra-intro p{margin-left:auto;margin-right:auto}#accomplishments .ra-shell .ra-intro h2{text-align:center!important}}
 @@media(max-width:520px){#accomplishments .ra-shell .ra-intro h2{font-size:clamp(40px,10vw,51px)!important}.ra-shell .ra-summary{padding:18px}}
+</style>
+
+<style>
+.ra-shell .rd-floating {
+  position: absolute;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.55);
+  border: 1px solid white;
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    inset 0 1px 1px white,
+    0 11px 28px rgba(84,73,128,.14);
+}
+
+.ra-shell .rd-floating-top {
+  top: 5px;
+  right: -2px;
+}
+
+.ra-shell .rd-floating-bottom {
+  bottom: 0;
+  left: -15px;
+}
+
+.ra-shell .rd-floating-icon {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+
+  background: #eee1f8;
+  color: #8758b1;
+}
+
+.ra-shell .rd-floating-icon.lilac {
+  background: #fbe6d9;
+  color: #d7783e;
+}
+
+.ra-shell .rd-floating strong {
+  display: block;
+  font-size: 12px;
+  color: #253249;
+}
+
+.ra-shell .rd-floating small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #6d7388;
+}
+
+
+#accomplishments .ra-shell {padding:0 0 70px;border-radius:0;font-family:Arial,Helvetica,sans-serif!important;overflow:hidden;}
+#accomplishments .ra-shell .ra-hero {margin:0 auto!important;min-height:690px;padding:70px 0 58px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);}
+.ra-shell .rd-visual{position:relative;min-width:0;padding:26px 15px;}
+.ra-shell .ra-summary{min-height:440px;display:flex;flex-direction:column;justify-content:center;}
+.ra-shell .ra-stat{padding:22px 0!important;}
+.ra-shell .ra-action-panel{padding:19px;border-radius:25px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(28px) saturate(160%);}
+.ra-shell .rd-search-label{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:#4d5870;font-size:13px;font-weight:750;}
+.ra-shell .ra-action-row{display:flex;align-items:center;gap:12px;}
+.ra-shell .ra-action-row>span{flex:1;min-width:0;padding:18px;border-radius:15px;background:rgba(232,231,242,.48);box-shadow:inset 4px 4px 10px rgba(91,84,127,.11),inset -4px -4px 9px rgba(255,255,255,.81);font-size:14px;}
+.ra-shell .ra-action-row>a{display:inline-flex;align-items:center;justify-content:center;min-height:61px;padding:0 23px;border-radius:15px;background:linear-gradient(135deg,#ffb66e,#ff8c35 45%,#f26726);color:white!important;font-size:14px;font-weight:800;text-decoration:none;box-shadow:inset 0 2px 2px rgba(255,255,255,.5),0 7px 15px rgba(241,112,43,.24),0 17px 32px rgba(241,112,43,.25);}
+#accomplishments .ra-shell .sticky-filter{margin:0 auto 36px!important;}
+@@media(max-width:900px){#accomplishments .ra-shell .ra-hero{grid-template-columns:1fr;min-height:0;padding:48px 0 32px}.ra-shell .ra-summary{min-height:0}.ra-shell .rd-floating{display:none}}
+@@media(max-width:520px){.ra-shell .ra-action-row{flex-direction:column;align-items:stretch}}
 </style>
