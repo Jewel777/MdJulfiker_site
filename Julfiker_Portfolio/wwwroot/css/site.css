@@ -609,3 +609,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
     #software .software-links a { transition: none; }
 }
+/* RepoDoctor section: remove parent framing only for Accomplishments. */
+#accomplishments.page-section { margin-inline: calc(-1 * var(--bs-gutter-x, 1.5rem) / 2); }
+#accomplishments.page-section::before { display:none !important; }
+@media(min-width:768px){#accomplishments.page-section{margin-inline:-1.5rem}}
+@media(max-width:767.98px){#accomplishments.page-section{margin-inline:-1rem}}
