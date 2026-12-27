@@ -104,7 +104,13 @@
                 <span class="brand-mark">MJ</span><span class="brand-name">Julfiker Ali Jewel</span>
             </a>
 
-            <button class="navbar-toggler" style="color: var(--ink, #101827) !important; border: 1px solid currentColor; min-width: 44px; min-height: 44px;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+                <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+                <span class="theme-label" aria-hidden="true"><span>Night</span><span>Day</span></span>
+            </button>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
                     aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                      viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -131,13 +137,6 @@
                             <i class="bi bi-search" aria-hidden="true"></i>
                             <span>Explore</span>
                             <kbd>Ctrl K</kbd>
-                        </button>
-                    </li>
-                    <li class="nav-item">
-                        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-                            <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
-                            <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
-                            <span class="theme-label">Night</span>
                         </button>
                     </li>
                     <li class="nav-item">
