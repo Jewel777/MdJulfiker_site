@@ -660,6 +660,23 @@ body.rd-global::after {display:none;}
   min-height: 0;
   padding-top: clamp(20px, 2vw, 32px);
 }
+/* Share an outer measure across the site while preserving prose line lengths. */
+body.rd-global { --portfolio-width: clamp(1320px, 80vw, 3072px); }
+.rd-global .page-section:not(.home-section),
+.rd-global #accomplishments.page-section {
+  max-width: var(--portfolio-width);
+}
+.rd-global #home .sj-shell {
+  width: 100%;
+  max-width: var(--portfolio-width);
+}
+.rd-global #software > .container,
+.rd-global #software .software-content,
+.rd-global #contact .rpc-wrap,
+.rd-global #accomplishments .ra-shell :is(.ra-hero, .sticky-filter, #accomplishment-grid) {
+  max-width: none;
+  width: 100%;
+}
 .rd-global #home.home-section::before {background:none;}
 .rd-global :is(#accomplishments .ra-shell,#contact .rpc-shell) {background:transparent!important;box-shadow:none!important;border:0!important;}
 .rd-global :is(.ra-shell,.rpc-shell) :is(.rd-light,.rpc-light,.rd-noise,.rpc-noise) {display:none!important;}
