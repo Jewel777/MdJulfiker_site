@@ -14,9 +14,6 @@
     function syncThemeControl() {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       toggle.setAttribute("aria-pressed", String(dark));
-      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      const label = toggle.querySelector(".theme-label");
-      if (label) label.textContent = dark ? "Day" : "Night";
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) themeMeta.setAttribute("content", dark ? "#090d16" : "#edf1f7");
     }
@@ -347,25 +344,28 @@
       if (!menu || typeof bootstrap === "undefined") return;
       if (!menu.classList.contains("show") && !menu.classList.contains("collapsing")) return;
       const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
-      // Defer the close until Bootstrap has finished processing the triggering click.
-      window.requestAnimationFrame(() => collapse.hide());
-      // A cached/slow Bootstrap transition can occasionally restore `show` after
-      // hide() runs. Normalize the final state once that transition window ends.
-      window.setTimeout(() => {
-        menu.classList.remove("show", "collapsing");
-        menu.style.height = "";
-        const toggle = document.querySelector('[data-bs-target="#navbarContent"]');
-        toggle?.classList.add("collapsed");
-        toggle?.setAttribute("aria-expanded", "false");
-      }, 500);
+      const toggle = document.querySelector('[data-bs-target="#navbarContent"]');
+      if (menu.classList.contains("collapsing")) {
+        if (toggle?.getAttribute("aria-expanded") === "true") {
+          menu.addEventListener("shown.bs.collapse", hideMobileMenu, { once: true });
+        }
+        return;
+      }
+      hideMobileMenu();
+
+      function hideMobileMenu() {
+        collapse.hide();
+      }
     }
 
     // Treat the collapsed navigation like a temporary panel: Escape, tapping
     // outside it, or returning to the desktop breakpoint should dismiss it.
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !menu?.classList.contains("show")) return;
+      if (event.key !== "Escape" || document.querySelector("dialog[open], .modal.show")) return;
+      const toggle = document.querySelector('[data-bs-target="#navbarContent"]');
+      if (toggle?.getAttribute("aria-expanded") !== "true") return;
       closeMobileMenu();
-      document.querySelector('[data-bs-target="#navbarContent"]')?.focus();
+      toggle.focus();
     });
 
     document.addEventListener("pointerdown", (event) => {
