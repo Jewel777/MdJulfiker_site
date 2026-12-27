@@ -654,6 +654,12 @@ body.rd-global::after {display:none;}
 .rd-global #accomplishments .ra-shell :is(.ra-hero, .sticky-filter, #accomplishment-grid) {
   width: 100%;
 }
+.rd-global #accomplishments .ra-shell { padding-bottom: 22px; }
+.rd-global #accomplishments .ra-shell .ra-hero {
+  align-items: start;
+  min-height: 0;
+  padding-top: clamp(20px, 2vw, 32px);
+}
 .rd-global #home.home-section::before {background:none;}
 .rd-global :is(#accomplishments .ra-shell,#contact .rpc-shell) {background:transparent!important;box-shadow:none!important;border:0!important;}
 .rd-global :is(.ra-shell,.rpc-shell) :is(.rd-light,.rpc-light,.rd-noise,.rpc-noise) {display:none!important;}
