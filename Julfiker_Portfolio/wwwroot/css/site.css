@@ -646,7 +646,11 @@ body.rd-global::after {display:none;}
 .rd-global .nav-contact {background:linear-gradient(135deg,#d46c25,#b84d12);color:white!important;box-shadow:0 8px 20px #e8793938,inset 0 1px 2px #ffffff70;}
 .rd-global .page-section:not(.home-section) > .container > .glass {background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:clamp(1rem,2.5vw,2.5rem) 0!important;}
 .rd-global .page-section:not(.home-section) + .page-section::before {opacity:.5;}
-.rd-global #accomplishments.page-section {margin-inline:0;}
+.rd-global #accomplishments.page-section,
+.rd-global #software.page-section {
+  max-width: 1320px;
+  margin-inline: auto;
+}
 .rd-global #home.home-section::before {background:none;}
 .rd-global :is(#accomplishments .ra-shell,#contact .rpc-shell) {background:transparent!important;box-shadow:none!important;border:0!important;}
 .rd-global :is(.ra-shell,.rpc-shell) :is(.rd-light,.rpc-light,.rd-noise,.rpc-noise) {display:none!important;}
