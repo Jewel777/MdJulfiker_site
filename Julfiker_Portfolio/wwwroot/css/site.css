@@ -678,6 +678,15 @@ body.rd-global { --portfolio-width: clamp(1320px, 80vw, 3072px); }
   width: 100%;
 }
 .rd-global #home.home-section::before {background:none;}
+@media (min-width: 1920px) {
+  .rd-global #mainNavbar { width: min(1760px, var(--portfolio-width)); }
+  .rd-global #mainNavbar .nav-link { padding-inline: 14px !important; }
+  .rd-global #software .software-feature { align-items: start; }
+  .rd-global #software .software-copy > p { max-width: 70ch; }
+  .rd-global #contact .rpc-wrap {
+    padding-inline: clamp(24px, 2vw, 56px);
+  }
+}
 .rd-global :is(#accomplishments .ra-shell,#contact .rpc-shell) {background:transparent!important;box-shadow:none!important;border:0!important;}
 .rd-global :is(.ra-shell,.rpc-shell) :is(.rd-light,.rpc-light,.rd-noise,.rpc-noise) {display:none!important;}
 .rd-global #accomplishments .ra-shell {--ra-ink:#253249;--ra-muted:#657188;--ra-glass:rgba(255,255,255,.44);--ra-border:rgba(255,255,255,.88);--ra-shadow:0 18px 42px rgba(79,72,112,.11),0 4px 12px rgba(79,72,112,.04),inset 0 2px 2px rgba(255,255,255,.9);--glass:var(--ra-glass);--glass-border:var(--ra-border);--glass-shadow:var(--ra-shadow);}
