@@ -700,8 +700,22 @@ body.rd-global { --portfolio-width: clamp(1320px, 80vw, 3072px); }
 [data-theme="dark"] .rd-global #accomplishments .ra-shell {--ra-ink:#f2f5fa;--ra-muted:#c6cfdd;--ra-glass:rgba(27,36,53,.76);--ra-border:rgba(255,255,255,.13);--ra-shadow:0 18px 42px #0004;--ra-purple:#c4a5f4;--ink:#f2f5fa;--muted:#c6cfdd;}
 [data-theme="dark"] .rd-global #accomplishments .ra-shell :is(.ra-intro h2,.rd-search-label,.ra-action-row>span) {color:#f2f5fa!important;}
 [data-theme="dark"] .rd-global #accomplishments .ra-shell .ra-action-row>span {background:#202a3a;box-shadow:inset 0 1px 5px #0003;}
-/* Contact has its own hard-coded light palette; retain a readable light glass island in dark mode. */
-[data-theme="dark"] .rd-global #contact .rpc-shell {background:#f2f0f4!important;}
-[data-theme="dark"] .rd-global #contact .rpc-shell :is(.rpc-dashboard,.rpc-search,.rpc-feature,.rpc-floating) {background:rgba(255,255,255,.55)!important;border-color:#ffffffd9!important;}
+[data-theme="dark"] .rd-global #contact .rpc-shell {
+  --rpc-ink: var(--ink);
+  --rpc-muted: var(--ink-soft);
+  --rpc-glass: var(--surface);
+  --rpc-glass-border: var(--line);
+  --rpc-glass-shadow: var(--shadow), var(--inset);
+}
+[data-theme="dark"] .rd-global #contact .rpc-shell :is(h2, h3, strong, label) { color: var(--ink) !important; }
+[data-theme="dark"] .rd-global #contact .rpc-shell :is(p, small) { color: var(--ink-soft); }
+[data-theme="dark"] .rd-global #contact .rpc-shell :is(.rpc-field, .rpc-search-line .rpc-email) {
+  color: var(--ink);
+  background: var(--bg-deep);
+  border-color: var(--line);
+  box-shadow: var(--inset);
+}
+[data-theme="dark"] .rd-global #contact .rpc-shell :is(.rpc-kicker, .rpc-privacy a, .rpc-feature-number, .rpc-section-caption > span) { color: var(--accent); }
+[data-theme="dark"] .rd-global #contact .rpc-shell .rpc-field::placeholder { color: var(--muted); }
 @media(max-width:1199.98px){.rd-global #mainNavbar {top:9px;width:calc(100% - 18px);}}
 @media(prefers-reduced-motion:reduce){body.rd-global {transition:none;}}
