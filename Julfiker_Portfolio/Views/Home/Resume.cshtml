@@ -201,15 +201,13 @@
 
             </div>
 
-            <iframe id="cvFrame"
-                    class="cv-frame"
-                    src="@($"{academicPath}#page=1&view=FitH&toolbar=0&navpanes=0")"
-                    title="Academic CV PDF preview"
-                    loading="lazy">
-            </iframe>
+            <div class="cv-frame">
+                <img id="cvFrame" src="@Url.Content("~/images/academic-cv-preview.png")"
+                     alt="First page of the academic CV" loading="lazy" />
+            </div>
 
             <div class="cv-preview-footer">
-                Preview unavailable?
+                First page preview.
                 <a id="cvFallback"
                    href="@academicPath"
                    target="_blank"
@@ -501,6 +499,19 @@
     font-size: .78rem;
     opacity: .85;
 }
+.cv-hub .cv-frame {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: clamp(380px, 65vh, 820px);
+    overflow: auto;
+}
+.cv-hub .cv-frame img {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin-inline: auto;
+}
 
 /* Responsive layout */
 
@@ -511,7 +522,7 @@
     }
 
     .cv-hub .cv-frame {
-        min-height: 560px;
+        min-height: 0;
     }
 }
 
@@ -533,7 +544,7 @@
     }
 
     .cv-hub .cv-frame {
-        min-height: 380px;
+        min-height: 0;
     }
 
     .cv-hub .cv-actions .btn {
@@ -566,6 +577,7 @@
 
         academic: {
             path: hub.dataset.academicUrl,
+            image: '@Url.Content("~/images/academic-cv-preview.png")',
             type: "ACADEMIC CV / PDF",
             role: "AI & Cybersecurity Researcher<br>Software Programmer Analyst",
             description: "Research experience, peer-reviewed publications, scholarly service, teaching and academic contributions.",
@@ -575,6 +587,7 @@
 
         industry: {
             path: hub.dataset.industryUrl,
+            image: '@Url.Content("~/images/industry-resume-preview.png")',
             type: "INDUSTRY RÉSUMÉ / PDF",
             role: "Software Programmer Analyst<br>Full-Stack & Enterprise Software Engineering",
             description: "Professional experience, enterprise software development, system management, technical expertise and open-source engineering.",
@@ -642,12 +655,11 @@
 
         previewTitle.textContent = selected.preview;
 
-        frame.title = selected.preview;
+        frame.alt = "First page of the " + selected.preview.replace(" preview", "");
         fullscreen.setAttribute("aria-label", "Open " + selected.preview.replace(" preview", ""));
 
-        frame.src =
-            selected.path +
-            "#page=1&view=FitH&toolbar=0&navpanes=0";
+        frame.src = selected.image;
+        frame.parentElement.scrollTop = 0;
     }
 
     buttons.forEach(function (button) {
