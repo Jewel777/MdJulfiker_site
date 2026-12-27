@@ -189,11 +189,10 @@
   // ---------- Portfolio command center ----------
   document.addEventListener("DOMContentLoaded", function () {
     const dialog = $("portfolioFinder");
-    const trigger = $("finderTrigger");
     const close = $("finderClose");
     const input = $("finderInput");
     const status = $("finderStatus");
-    if (!dialog || !trigger || !input) return;
+    if (!dialog || !input) return;
 
     const results = Array.from(dialog.querySelectorAll("[data-finder-keywords]"));
     let visibleResults = results.slice();
@@ -237,7 +236,6 @@
       if (dialog.open) dialog.close();
     }
 
-    trigger.addEventListener("click", openFinder);
     if (close) close.addEventListener("click", closeFinder);
     input.addEventListener("input", filterResults);
 
